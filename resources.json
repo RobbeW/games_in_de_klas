@@ -1,0 +1,214 @@
+{
+  "name": "Games in de Klas",
+  "nameEn": "Games in the Classroom",
+  "author": "Robbe Wulgaert",
+  "authorUrl": "https://robbew.github.io/aiindeklas/",
+  "url": "https://robbew.github.io/games_in_de_klas/",
+  "urlEn": "https://robbew.github.io/games_in_de_klas/en.html",
+  "description": {
+    "nl": "Games in de Klas is een browserleeromgeving waarin leerlingen van 12 tot 14 jaar hun eigen game bouwen, eerst met blokken en daarna met JavaScript.",
+    "en": "Games in the Classroom is a browser learning environment where students aged 12 to 14 build their own game, first with blocks and then with JavaScript. The platform is in Dutch."
+  },
+  "inLanguage": "nl-BE",
+  "ageRange": "12-14",
+  "free": true,
+  "account": false,
+  "installation": false,
+  "license": "https://robbew.github.io/games_in_de_klas/LICENSE.md",
+  "teaches": {
+    "nl": [
+      "Sequentie, selectie en herhaling",
+      "Variabelen en voorwaarden in een eigen game",
+      "Code lezen, testen en herstellen"
+    ],
+    "en": [
+      "Sequence, selection and loops",
+      "Variables and conditions in a game of your own",
+      "Reading, testing and fixing code"
+    ]
+  },
+  "pages": [
+    {
+      "title": "Leerplatform · Games in de Klas",
+      "url": "https://robbew.github.io/games_in_de_klas/platform.html",
+      "description": "Het leerplatform van Games in de Klas: 31 vaardigheden met voorbeeld, oefening en je eigen game, met blokken en JavaScript."
+    },
+    {
+      "title": "Lessen · Games in de Klas",
+      "url": "https://robbew.github.io/games_in_de_klas/platform/lessons/",
+      "description": "Tien lessen voor leerkrachten bij Games in de Klas, met doelen, voorbeelden in blokken en code, en vragen voor de klas."
+    },
+    {
+      "title": "Klasarcade · Games in de Klas",
+      "url": "https://robbew.github.io/games_in_de_klas/platform/arcade/",
+      "description": "Speel de games uit de klasarcade van Games in de Klas in de browser, zonder account of installatie."
+    }
+  ],
+  "lessons": [
+    {
+      "position": 1,
+      "id": "held",
+      "url": "https://robbew.github.io/games_in_de_klas/platform.html#les-held",
+      "nl": {
+        "title": "Teken je eigen held",
+        "description": "Je tekent een speler en kiest hoe groot en hoe snel die is."
+      },
+      "en": {
+        "title": "Draw your own hero",
+        "description": "Draw a player and choose its size and speed."
+      },
+      "goals": [
+        "Een eigen wereld ontwerpen"
+      ]
+    },
+    {
+      "position": 2,
+      "id": "springen",
+      "url": "https://robbew.github.io/games_in_de_klas/platform.html#les-springen",
+      "nl": {
+        "title": "Springen en zwaartekracht",
+        "description": "Je onderzoekt hoe Marcus springt en herstelt een fout in zijn sprong."
+      },
+      "en": {
+        "title": "Jumping and gravity",
+        "description": "Investigate how Marcus jumps and fix a fault in his jump."
+      },
+      "goals": [
+        "Voorspellen en vergelijken",
+        "Code lezen en herstellen"
+      ]
+    },
+    {
+      "position": 3,
+      "id": "wereld",
+      "url": "https://robbew.github.io/games_in_de_klas/platform.html#les-wereld",
+      "nl": {
+        "title": "Bouw je level",
+        "description": "Je bouwt een level en programmeert wat er gebeurt als je speler iets raakt."
+      },
+      "en": {
+        "title": "Build your level",
+        "description": "Build a level and program what happens when the player touches something."
+      },
+      "goals": [
+        "Een eigen wereld ontwerpen"
+      ]
+    },
+    {
+      "position": 4,
+      "id": "regels",
+      "url": "https://robbew.github.io/games_in_de_klas/platform.html#les-regels",
+      "nl": {
+        "title": "Keuzes en lussen",
+        "description": "Je laat je game verschillend reageren en je zet met een lus veel dingen tegelijk neer."
+      },
+      "en": {
+        "title": "Choices and loops",
+        "description": "Make the game respond in different ways and place many things at once with a loop."
+      },
+      "goals": [
+        "Code lezen en herstellen",
+        "Een eigen wereld ontwerpen"
+      ]
+    },
+    {
+      "position": 5,
+      "id": "vijanden",
+      "url": "https://robbew.github.io/games_in_de_klas/platform.html#les-vijanden",
+      "nl": {
+        "title": "Vijanden en gevaar",
+        "description": "Je geeft vijanden gedrag en bouwt gevaar dat een speler eerlijk kan ontwijken."
+      },
+      "en": {
+        "title": "Enemies and danger",
+        "description": "Give enemies behaviour and build danger that a player can fairly avoid."
+      },
+      "goals": [
+        "Code lezen en herstellen",
+        "Een eigen wereld ontwerpen"
+      ]
+    },
+    {
+      "position": 6,
+      "id": "leven",
+      "url": "https://robbew.github.io/games_in_de_klas/platform.html#les-leven",
+      "nl": {
+        "title": "Beeld, tekst en geluid",
+        "description": "Je laat je game tonen en horen wat er gebeurt."
+      },
+      "en": {
+        "title": "Images, text and sound",
+        "description": "Let the game show and sound what happens."
+      },
+      "goals": [
+        "Code lezen en herstellen",
+        "Een eigen wereld ontwerpen"
+      ]
+    },
+    {
+      "position": 7,
+      "id": "groter",
+      "url": "https://robbew.github.io/games_in_de_klas/platform.html#les-groter",
+      "nl": {
+        "title": "Een grotere game",
+        "description": "Je breidt je game uit met levels en een eindbaas, en je herstelt echte fouten uit Super Marcus."
+      },
+      "en": {
+        "title": "A bigger game",
+        "description": "Add levels and a final boss, and fix real faults from Super Marcus."
+      },
+      "goals": [
+        "Code lezen en herstellen",
+        "Een eigen wereld ontwerpen"
+      ]
+    },
+    {
+      "position": 8,
+      "id": "pagina",
+      "url": "https://robbew.github.io/games_in_de_klas/platform.html#les-pagina",
+      "nl": {
+        "title": "Maak je spelpagina",
+        "description": "Je legt op je eigen webpagina uit hoe je de game speelt."
+      },
+      "en": {
+        "title": "Make your game page",
+        "description": "Explain on your own web page how to play the game."
+      },
+      "goals": [
+        "Je game tonen"
+      ]
+    },
+    {
+      "position": 9,
+      "id": "voorstel",
+      "url": "https://robbew.github.io/games_in_de_klas/platform.html#les-voorstel",
+      "nl": {
+        "title": "Test een voorstel",
+        "description": "Je vergelijkt een voorstel met je eigen versie en kiest met een reden."
+      },
+      "en": {
+        "title": "Test a suggestion",
+        "description": "Compare a suggestion with your own version and choose with a reason."
+      },
+      "goals": [
+        "Hulp beoordelen"
+      ]
+    },
+    {
+      "position": 10,
+      "id": "tentoonstelling",
+      "url": "https://robbew.github.io/games_in_de_klas/platform.html#les-tentoonstelling",
+      "nl": {
+        "title": "Naar de klasarcade",
+        "description": "Je controleert wat openbaar wordt en toont je game."
+      },
+      "en": {
+        "title": "To the class arcade",
+        "description": "Check what becomes public and show your game."
+      },
+      "goals": [
+        "Je game tonen"
+      ]
+    }
+  ]
+}

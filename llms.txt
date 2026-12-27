@@ -1,0 +1,38 @@
+# Games in de Klas (Games in the Classroom)
+
+> Games in the Classroom is a browser learning environment where students aged 12 to 14 build their own game, first with blocks and then with JavaScript. The platform is in Dutch.
+
+Made by Robbe Wulgaert, AI in de Klas (https://robbew.github.io/aiindeklas/). Free for education with attribution to "Robbe Wulgaert – AI in de Klas"; no commercial use without written permission.
+
+- Language: the platform and teacher pages are in Dutch (Flanders). Only the landing page also exists in English.
+- Runs in the browser, also offline after download. No account or installation. Work is saved in the browser on the device.
+- Every skill has three steps: an example from Super Marcus, an exercise, and use in the student's own game.
+- Blocks come first and look like MakeCode Arcade. The matching JavaScript is shown next to them.
+- Place in the learning path: after Blockly, JavaScript and HTML in de Klas, before Project Delphi (Python).
+
+## Pages
+
+- [Landing page (Dutch)](https://robbew.github.io/games_in_de_klas/): what students do, for teachers, privacy and licence
+- [Landing page (English)](https://robbew.github.io/games_in_de_klas/en.html): the same page in English
+- [Leerplatform](https://robbew.github.io/games_in_de_klas/platform.html): learning platform with 31 skills and the student's own game
+- [Lessen](https://robbew.github.io/games_in_de_klas/platform/lessons/): ten lesson plans for teachers, with goals and class questions
+- [Klasarcade](https://robbew.github.io/games_in_de_klas/platform/arcade/): class arcade with playable games
+
+## Lessons
+
+1. [Teken je eigen held](https://robbew.github.io/games_in_de_klas/platform.html#les-held): Draw your own hero. Draw a player and choose its size and speed.
+2. [Springen en zwaartekracht](https://robbew.github.io/games_in_de_klas/platform.html#les-springen): Jumping and gravity. Investigate how Marcus jumps and fix a fault in his jump.
+3. [Bouw je level](https://robbew.github.io/games_in_de_klas/platform.html#les-wereld): Build your level. Build a level and program what happens when the player touches something.
+4. [Keuzes en lussen](https://robbew.github.io/games_in_de_klas/platform.html#les-regels): Choices and loops. Make the game respond in different ways and place many things at once with a loop.
+5. [Vijanden en gevaar](https://robbew.github.io/games_in_de_klas/platform.html#les-vijanden): Enemies and danger. Give enemies behaviour and build danger that a player can fairly avoid.
+6. [Beeld, tekst en geluid](https://robbew.github.io/games_in_de_klas/platform.html#les-leven): Images, text and sound. Let the game show and sound what happens.
+7. [Een grotere game](https://robbew.github.io/games_in_de_klas/platform.html#les-groter): A bigger game. Add levels and a final boss, and fix real faults from Super Marcus.
+8. [Maak je spelpagina](https://robbew.github.io/games_in_de_klas/platform.html#les-pagina): Make your game page. Explain on your own web page how to play the game.
+9. [Test een voorstel](https://robbew.github.io/games_in_de_klas/platform.html#les-voorstel): Test a suggestion. Compare a suggestion with your own version and choose with a reason.
+10. [Naar de klasarcade](https://robbew.github.io/games_in_de_klas/platform.html#les-tentoonstelling): To the class arcade. Check what becomes public and show your game.
+
+## More
+
+- [Catalogue as JSON](https://robbew.github.io/games_in_de_klas/resources.json): pages and lessons in Dutch and English
+- [Licence](https://robbew.github.io/games_in_de_klas/LICENSE.md)
+- [All learning paths by Robbe Wulgaert](https://robbew.github.io/aiindeklas/projects): Blockly, JavaScript, HTML, Python and AI literacy

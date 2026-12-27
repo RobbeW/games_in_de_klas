@@ -82,6 +82,7 @@ Op GitHub zie je achter deze links de broncode. Open de pagina's vanuit de uitge
 ```text
 index.html           # startpagina
 en.html              # startpagina in het Engels
+robots.txt, sitemap.xml, llms.txt, resources.json  # voor zoekmachines en AI-assistenten
 platform.html        # Game Studio voor leerlingen
 platform/studio/     # opmaak en scripts van startpagina en Studio
 platform/skills/     # vaardigheden, oefeningen en blokken

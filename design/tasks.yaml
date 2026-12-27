@@ -255,3 +255,12 @@ tasks:
     depends_on: [P27]
     deliverable: "English landing page en.html with a language switch. Waiting for teacher review."
     checks: [T6]
+  - id: P29
+    status: done
+    evidence: platform/evidence/P29.md
+    write: [platform/studio/, platform/lessons/, platform/arcade/, platform/exhibition/, platform/pilot/]
+    owner: teaching
+    read: [interface.md]
+    depends_on: [P28]
+    deliverable: "Search tags, structured data, robots.txt, sitemap.xml, llms.txt, resources.json and preview images. Waiting for teacher review."
+    checks: [T6]
