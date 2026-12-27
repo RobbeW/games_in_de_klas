@@ -59,7 +59,8 @@ De leerlijn telt 31 vaardigheden in één vaste volgorde. Elke vaardigheid heeft
 | [Lessen](platform/lessons/index.html) | Lesplan met doelen en vragen voor de klas |
 | [Nakijken](platform/lessons/nakijken.html) | Projectbestanden openen en per doel bekijken wat een leerling toonde |
 | [Tentoonstelling](platform/exhibition/index.html) | Games goedkeuren en er één klasarcade van maken |
-| [Klasarcade](platform/arcade/index.html) | Een voorbeeld met vier games |
+| [Klasarcade](arcade/index.html) | Tien retrogames om te spelen |
+| [Voorbeeld van een tentoonstelling](platform/arcade/index.html) | Vier games zoals leerlingen ze inleveren |
 | [Proefles](platform/pilot/index.html) | Toestellen testen en twee lessen proberen met één klas |
 
 Op GitHub zie je achter deze links de broncode. Open de pagina's vanuit de uitgepakte map.
@@ -87,7 +88,8 @@ platform.html        # Game Studio voor leerlingen
 platform/studio/     # opmaak en scripts van startpagina en Studio
 platform/skills/     # vaardigheden, oefeningen en blokken
 platform/lessons/    # lessen en nakijken
-platform/arcade/     # klasarcade
+arcade/              # klasarcade met tien retrogames
+platform/arcade/     # speler voor games van leerlingen, gebruikt door de tentoonstelling
 platform/exhibition/ # tentoonstelling samenstellen
 platform/pilot/      # proefles en toestelcheck
 super_marcus-main/   # oorspronkelijke MakeCode-versie van Super Marcus

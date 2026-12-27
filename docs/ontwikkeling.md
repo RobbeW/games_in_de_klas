@@ -28,7 +28,8 @@ The planner reads [the task queue](../design/tasks.yaml), checks dependencies an
 | Game Studio (P6) | [Open the Studio](../platform.html) · [notes](../platform/studio/README.md) | T1, T2 and T6 pass in Edge and Chrome. Teacher review pending |
 | Sprites and levels (P7) | [Open the Studio](../platform.html), then Mijn game · [notes](../platform/assets/README.md) | T2, T3 and T6 pass in Edge and Chrome. Teacher review pending |
 | Website and export (P8) | [Open the Studio](../platform.html), then Mijn game · [website](../platform/website/README.md) · [export](../platform/export/README.md) | T2, T3, T4 and T6 pass in Edge and Chrome. Teacher review pending |
-| Class arcade (P4) | [Open the arcade](../platform/arcade/index.html) · [notes](../platform/arcade/README.md) | T4 and T6 pass in Edge and Chrome. Teacher review pending |
+| Class arcade | [Open the arcade](../arcade/index.html) | Ten remasters in one file. The site links here |
+| Student release player (P4) | [Open the example](../platform/arcade/index.html) · [notes](../platform/arcade/README.md) | T4 and T6 pass in Edge and Chrome. Teacher review pending |
 | Compare a proposal (P5) | [Open the Studio](../platform.html), then Mijn game · [notes](../platform/reflection/README.md) | T4 and T5 pass in Edge and Chrome. Teacher review pending |
 | Lessons and review (P9) | [Lessons](../platform/lessons/index.html) · [review](../platform/lessons/nakijken.html) · [notes](../platform/lessons/README.md) | Software checks pass in Edge and Chrome. Teacher review pending |
 | Exhibition builder (P9) | [Make an exhibition](../platform/exhibition/index.html) · [notes](../platform/exhibition/README.md) | Software checks pass in Edge and Chrome. Teacher review pending |
@@ -38,7 +39,7 @@ The planner reads [the task queue](../design/tasks.yaml), checks dependencies an
 | Interface | [Stitch review](../design/review-v2.md) | Visual evidence only |
 | Build decisions | [Architecture](../design/architecture.md) | Web export, portable project recovery and optional hardware profile |
 
-The `arcade/` folder with the classroom collection is not in the Git repository, apart from its README, catalogue and `selector.md`: it holds student games whose permissions still have to be checked. `python arcade/verify.py` therefore only works on a computer that has that folder.
+The site links to the retro arcade in `arcade/index.html`. The teacher approved all ten games for publication on 2026-12-27. The rest of `arcade/` (source archives, inventories and work files) stays out of the Git repository, apart from its README, catalogue and `selector.md`. After `python arcade/shared/library.py`, run `node platform/studio/vindbaar.cjs` and `node platform/pilot/pakket.cjs`. `python arcade/verify.py` therefore only works on a computer that has that folder.
 
 Keep the games, archives, existing design evidence and release files intact during platform work. Keep real student submissions, credentials and raw run logs out of the platform tree. Publishing requires separate authorization.
 

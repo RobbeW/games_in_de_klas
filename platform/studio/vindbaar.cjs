@@ -11,9 +11,9 @@ const ENGLISH = { held: ["Draw your own hero", "Draw a player and choose its siz
 const PAGES = [
   { file: "platform.html", url: "platform.html", title: "Leerplatform · Games in de Klas", description: "Het leerplatform van Games in de Klas: 31 vaardigheden met voorbeeld, oefening en je eigen game, met blokken en JavaScript." },
   { file: "platform/lessons/index.html", url: "platform/lessons/", title: "Lessen · Games in de Klas", description: "Tien lessen voor leerkrachten bij Games in de Klas, met doelen, voorbeelden in blokken en code, en vragen voor de klas." },
-  { file: "platform/arcade/index.html", url: "platform/arcade/", title: "Klasarcade · Games in de Klas", description: "Speel de games uit de klasarcade van Games in de Klas in de browser, zonder account of installatie." }];
+  { file: "arcade/index.html", url: "arcade/", title: "Klasarcade · Games in de Klas", description: "Speel tien retrogames in de klasarcade van Games in de Klas, in de browser, zonder account of installatie." }];
 /* Werkbladen voor de leerkracht en oude adressen: bruikbaar, maar geen zoekresultaat. */
-const HIDDEN = ["platform/lessons/nakijken.html", "platform/exhibition/index.html", "platform/pilot/index.html", "platform/pilot/toestel.html", "platform/studio/index.html"];
+const HIDDEN = ["platform/arcade/index.html", "platform/lessons/nakijken.html", "platform/exhibition/index.html", "platform/pilot/index.html", "platform/pilot/toestel.html", "platform/studio/index.html"];
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"), meta = (k, v, a = "name") => `<meta ${a}="${k}" content="${esc(v)}">`;
 const person = { "@type": "Person", "@id": ME, name: "Robbe Wulgaert", url: HUB };
 function graph(p) { return { "@context": "https://schema.org", "@graph": [

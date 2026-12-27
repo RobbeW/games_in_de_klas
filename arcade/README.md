@@ -3,7 +3,7 @@
 [Open de lokale arcade](index.html) · Kies met de pijltjestoetsen en Enter of tik op de cover. Terug via Arcade. Geluid bedient de muziek en effecten in de arcade en de remasters. Als de browser muziek blokkeert, kies je Start geluid of gebruik je een pijltjestoets. Bij pauze stopt de muziek. Het bestand werkt zelfstandig en staat ook in de hoofdmap van de collectie-ZIP. Bouw de bibliotheek met `python arcade/shared/library.py` en test met `node arcade/shared/library.cjs` en `node arcade/shared/check-audio.cjs`.
 
 
-Start with [the platform design](../design/README.md), then [the platform work queue](../design/tasks.yaml). This folder is a local research collection. It does not publish games, enable launch or replace the student project format.
+Start with [the platform design](../design/README.md), then [the platform work queue](../design/tasks.yaml). This folder is a local research collection. The built `index.html` is the public Klasarcade: the teacher approved all ten games on 2026-12-27. Archives, sources and work files stay local.
 
 ## Source and coverage
 

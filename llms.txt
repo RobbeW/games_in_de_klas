@@ -16,7 +16,7 @@ Made by Robbe Wulgaert, AI in de Klas (https://robbew.github.io/aiindeklas/). Fr
 - [Landing page (English)](https://robbew.github.io/games_in_de_klas/en.html): the same page in English
 - [Leerplatform](https://robbew.github.io/games_in_de_klas/platform.html): learning platform with 31 skills and the student's own game
 - [Lessen](https://robbew.github.io/games_in_de_klas/platform/lessons/): ten lesson plans for teachers, with goals and class questions
-- [Klasarcade](https://robbew.github.io/games_in_de_klas/platform/arcade/): class arcade with playable games
+- [Klasarcade](https://robbew.github.io/games_in_de_klas/arcade/): class arcade with playable games
 
 ## Lessons
 

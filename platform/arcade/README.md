@@ -1,4 +1,6 @@
-# Klasarcade · P4
+# Speler voor games van leerlingen · P4
+
+De link Klasarcade op de site opent de [retro-arcade](../../arcade/index.html). Deze map blijft nodig voor de tentoonstelling.
 
 Open `index.html` door te dubbelklikken. Er staan vier voorbeeldgames in: Super Marcus en Crashing Astromo uit de lessen, en twee zelfgemaakte games met verzonnen makers.
 
@@ -17,7 +19,7 @@ Open `index.html` door te dubbelklikken. Er staan vier voorbeeldgames in: Super 
 - Zonder `src` staat er “Nog niet speelbaar”. Zonder cover toont de kaart de titel.
 - Terug naar de lijst sluit de game volledig af, met toetsen en geluid.
 
-De tien remasters staan er niet in: hun goedkeuring staat op `pending` in `arcade/candidate-catalog.json`.
+De tien remasters staan in de retro-arcade, niet hier.
 
 ## Testen
 

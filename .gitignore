@@ -8,11 +8,12 @@ __pycache__/
 /platform/coverage/
 /pocket/built/
 /pocket/pxt_modules/
-# Student games stay local until permission and image origin are checked
+# The built arcade is public, approved by the teacher on 2026-12-27. Sources and work files stay local
 /arcade/*
 !/arcade/selector.md
 !/arcade/catalog.json
 !/arcade/README.md
+!/arcade/index.html
 # BEGIN AI IN DE KLAS LOCAL HARNESS
 /.harness/
 /HARNESS_START_HERE.md
