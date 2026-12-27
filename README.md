@@ -1,42 +1,110 @@
 # Games in de Klas
 
-Dutch game development for ages 12–14 after Blockly, JavaScript and HTML. Students change one mechanic, make their own game and website, then review AI suggestions and exhibit selected work in a class arcade.
+Auteur: Robbe Wulgaert · AI in de Klas · [robbewulgaert.be](https://www.robbewulgaert.be)  
+© 2026 Robbe Wulgaert
 
-## Start a build session
+Leerlingen van 12 tot 14 jaar bouwen hun eigen game, eerst met blokken en daarna met JavaScript.
 
-Follow the local assistant instructions first. The [design brief](design/README.md) distinguishes teacher decisions from proposals. The [platform workspace](platform/README.md) describes the first build. The Studio has no installed framework or development server yet.
+![Startpagina van Games in de Klas](docs/beeld/start.png)
 
-Run from this directory with Python 3 and PyYAML (install with `python -m pip install PyYAML` if missing).
+## Doel
 
-    python scripts/plan.py
-    python scripts/plan.py P1
-    python arcade/verify.py
+Games in de Klas volgt op Blockly, JavaScript en HTML in de Klas. Leerlingen:
 
-The planner reads [the task queue](design/tasks.yaml), checks dependencies and prints one assignment. It never starts workers or runs submitted code. The archive verifier needs the local source archives and release ZIP. A successful check confirms preparation, not student outcomes.
+- programmeren met blokken die op MakeCode Arcade lijken en zien meteen de JavaScript erbij;
+- oefenen met opeenvolging, keuzes (`if`, `else if`, `else`), lussen (`for`, `while`) en eigen variabelen;
+- tekenen hun eigen held, tegels en levels;
+- maken in HTML en CSS een webpagina bij hun game;
+- testen een voorstel voor hun game en beslissen zelf of ze het overnemen.
 
-## Existing work
+## Openen
 
-| Area | Entry | Use |
-| --- | --- | --- |
-| Original | [MakeCode source](super_marcus-main/main.ts) | Preserve Blocks, maps and Latin |
-| Browser | [Super Marcus Remastered](remastered/index.html) | Open offline. Rebuild with `python remastered/build.py` only when changing the game |
-| Hardware | [Pocket](pocket/README.md) | Manual TypeScript port. Physical board validation pending |
-| Jump exercise (P1) | [Springen](platform/jump/README.md) | Open platform/jump/index.html offline. Approved by the teacher on 2026-12-24 |
-| Twin output (P11) | [Web and Meowbit](platform/portable/README.md) | One room, two outputs. Board test pending |
-| Project saving (P2) | [Save and recover](platform/storage/README.md) | T2 passes, second computer confirmed by the teacher |
-| Safe running and web export (P3) | [Run, stop and export](platform/runtime/README.md) | T1 and T3 pass in Edge and Chrome |
-| Game Studio (P6) | [Open the Studio](platform/studio/index.html) · [notes](platform/studio/README.md) | T1, T2 and T6 pass in Edge and Chrome. Teacher review pending |
-| Sprites and levels (P7) | [Open the Studio](platform/studio/index.html), then Mijn game · [notes](platform/assets/README.md) | T2, T3 and T6 pass in Edge and Chrome. Teacher review pending |
-| Website and export (P8) | [Open the Studio](platform/studio/index.html), then Mijn game · [website](platform/website/README.md) · [export](platform/export/README.md) | T2, T3, T4 and T6 pass in Edge and Chrome. Teacher review pending |
-| Class arcade (P4) | [Open the arcade](platform/arcade/index.html) · [notes](platform/arcade/README.md) | T4 and T6 pass in Edge and Chrome. Teacher review pending |
-| Compare a proposal (P5) | [Open the Studio](platform/studio/index.html), then Mijn game · [notes](platform/reflection/README.md) | T4 and T5 pass in Edge and Chrome. Teacher review pending |
-| Lessons and review (P9) | [Lessons](platform/lessons/index.html) · [review](platform/lessons/nakijken.html) · [notes](platform/lessons/README.md) | Software checks pass in Edge and Chrome. Teacher review pending |
-| Exhibition builder (P9) | [Make an exhibition](platform/exhibition/index.html) · [notes](platform/exhibition/README.md) | Software checks pass in Edge and Chrome. Teacher review pending |
-| Classroom pilot (P10) | [Pilot lessons](platform/pilot/index.html) · [device check](platform/pilot/toestel.html) · [notes](platform/pilot/README.md) | Prepared. Blocked until a class and school devices have tried it |
-| Classroom collection | [Inventory and pipeline](arcade/README.md) | Ten local source snapshots. Use synthetic releases for the first selector test |
-| Interface | [Stitch review](design/review-v2.md) | Visual evidence only |
-| Build decisions | [Architecture](design/architecture.md) | Web export, portable project recovery and optional hardware profile |
+1. Kies op GitHub **Code** en daarna **Download ZIP**.
+2. Pak de hele map uit. Openen vanuit de zip werkt niet.
+3. Dubbelklik op `index.html`.
 
-The `arcade/` folder with the classroom collection is not in the Git repository, apart from its README, catalogue and `selector.md`: it holds student games whose permissions still have to be checked. `python arcade/verify.py` therefore only works on a computer that has that folder.
+Een installatie, account of internetverbinding is niet nodig. Gebruik een recente versie van Chrome of Edge.
 
-Keep the games, archives, existing design evidence and release files intact during platform work. Keep real student submissions, credentials and raw run logs out of the platform tree. Publishing requires separate authorization.
+## Zo werkt een vaardigheid
+
+De leerlijn telt 31 vaardigheden in één vaste volgorde. Elke vaardigheid heeft drie stappen:
+
+| Stap | Wat de leerling doet |
+| --- | --- |
+| **Voorbeeld** | Bekijkt een stukje van Super Marcus en voorspelt wat er gebeurt |
+| **Oefening** | Bouwt het na met blokken en past daarna de code aan, met hints en een controle |
+| **Mijn game** | Gebruikt het in de eigen game, met blokken of met JavaScript |
+
+![Blokken met een eigen variabele in Mijn game](docs/beeld/blokken.png)
+
+## Tien lessen
+
+| Les | Titel |
+| --- | --- |
+| 1 | Teken je eigen held |
+| 2 | Springen en zwaartekracht |
+| 3 | Bouw je level |
+| 4 | Keuzes en lussen |
+| 5 | Vijanden en gevaar |
+| 6 | Beeld, tekst en geluid |
+| 7 | Een grotere game |
+| 8 | Maak je spelpagina |
+| 9 | Test een voorstel |
+| 10 | Naar de klasarcade |
+
+## Voor leerkrachten
+
+| Onderdeel | Waarvoor |
+| --- | --- |
+| [Lessen](platform/lessons/index.html) | Lesplan met doelen en vragen voor de klas |
+| [Nakijken](platform/lessons/nakijken.html) | Projectbestanden openen en per doel bekijken wat een leerling toonde |
+| [Tentoonstelling](platform/exhibition/index.html) | Games goedkeuren en er één klasarcade van maken |
+| [Klasarcade](platform/arcade/index.html) | Een voorbeeld met vier games |
+| [Proefles](platform/pilot/index.html) | Toestellen testen en twee lessen proberen met één klas |
+
+Op GitHub zie je achter deze links de broncode. Open de pagina's vanuit de uitgepakte map.
+
+## Werk bewaren en privacy
+
+- Projecten blijven in de browser op het toestel. Er is geen account, geen advertentie en geen bezoekersteller.
+- Leerlingen downloaden hun projectbestand (`.gik`) om op een ander toestel verder te werken of om het in te dienen.
+- Laat leerlingen een makersnaam kiezen die niet hun echte naam is.
+- Zet geen projectbestanden of nakijkbladen van leerlingen in deze map.
+
+## Stand van zaken
+
+- De software is automatisch getest in Edge en Chrome, op schermen van telefoon tot digibord.
+- Nog geen klas heeft ermee gewerkt. Echte tablets en schermlezers zijn ook nog niet getest.
+- Een variabele kan enkel een getal bevatten. Voor "of" (`||`) bestaat nog geen blok.
+
+## Projectstructuur
+
+```text
+index.html           # opent de startpagina
+platform/studio/     # startpagina en Game Studio
+platform/skills/     # vaardigheden, oefeningen en blokken
+platform/lessons/    # lessen en nakijken
+platform/arcade/     # klasarcade
+platform/exhibition/ # tentoonstelling samenstellen
+platform/pilot/      # proefles en toestelcheck
+super_marcus-main/   # oorspronkelijke MakeCode-versie van Super Marcus
+remastered/          # nieuwe webversie van Super Marcus
+design/              # ontwerp en planning (Engels)
+docs/ontwikkeling.md # technische notities (Engels)
+```
+
+Wil je zelf iets aanpassen? Begin bij [de uitleg over de vaardigheden](platform/skills/README.md) en [de technische notities](docs/ontwikkeling.md).
+
+## Vragen of een fout gevonden?
+
+Stel je vraag in de [Discord-server](https://discord.com/invite/U77FKEQfC6).
+
+## Licentie
+
+Het oorspronkelijke materiaal van Robbe Wulgaert mag je gratis gebruiken, kopiëren en aanpassen voor onderwijs. Vermeld daarbij duidelijk:
+
+```text
+Robbe Wulgaert - AI in de Klas
+```
+
+Verkopen of commercieel verspreiden mag niet zonder schriftelijke toestemming. Materiaal van derden houdt zijn eigen licentie. Lees de [volledige licentie](LICENSE.md) (Engels).
