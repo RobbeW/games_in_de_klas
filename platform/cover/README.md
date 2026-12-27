@@ -1,6 +1,6 @@
 # De hoes van je game
 
-In de [Game Studio](../studio/index.html): Mijn game, tabblad Hoes. Vaardigheid 28 (Je game delen) verwijst ernaar.
+In de [Game Studio](../../platform.html): Mijn game, tabblad Hoes. Vaardigheid 28 (Je game delen) verwijst ernaar.
 
 | Bestand | Rol |
 | --- | --- |

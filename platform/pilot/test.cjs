@@ -1,5 +1,5 @@
 // node --test platform/pilot/test.cjs
-const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), { files, build } = require("./pakket.cjs"), ROOT = path.join(__dirname, "..");
+const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), { files, build } = require("./pakket.cjs"), ROOT = path.join(__dirname, "../..");
 test("pakket: elk bestand bestaat, geen testen, bewijs of bouwbestanden", () => { const all = files(); for (const f of all) { assert.ok(fs.existsSync(path.join(ROOT, f)), f); assert.doesNotMatch(f, /\.cjs$|evidence|README|\.\./); } });
 test("games-in-de-klas.zip hoort bij de huidige bestanden", () => assert.ok(Buffer.from(build()).equals(fs.readFileSync(path.join(__dirname, "games-in-de-klas.zip"))), "Voer pakket.cjs opnieuw uit"));
 test("pakket: elke verwijzing in een stylesheet of script gaat mee", () => { const all = new Set(files()); for (const f of all) if (/\.(css|js)$/.test(f)) for (const m of fs.readFileSync(path.join(ROOT, f), "utf8").matchAll(/(?:url\(|\.src = )["']?([\w./-]+\.(?:png|svg|woff2?|js))/g)) if (!/bundle\.js$/.test(f)) assert.ok(all.has(path.posix.join(path.posix.dirname(f), m[1])), `${f}: ${m[1]}`); });

@@ -16,5 +16,5 @@
   $("try-form").onsubmit = e => { e.preventDefault(); cancelAnimationFrame(frame); /* anders overschrijft de vorige sprong de foutmelding */ const box = $("try-vy"), v = Number($("try-vy").value.trim().replace("−", "-").replace(",", ".")); if (!$("try-vy").value.trim() || !Number.isFinite(v) || Math.abs(v) > 260) { trail = []; draw(0, 0); box.setAttribute("aria-invalid", "true"); $("try-result").className = "error"; $("try-result").textContent = "Vul een getal in tussen −260 en 260."; return box.focus(); } box.removeAttribute("aria-invalid"); $("try-result").className = ""; test(v); };
   draw(0, 0);
   // Bij elke stap een beeld uit de echte games: het voorbeeld, de oefening op de maan en een verzonnen eigen game.
-  const V = root.GikVoorbeelden, pictures = { marcus: V.GAMES[0].cover(), astromo: V.GAMES[1].cover(), eigen: root.GikEigen }; document.querySelectorAll("[data-step]").forEach(c => root.GikArt.room(c, pictures[c.dataset.step]));
+  const pictures = { ...root.GikVoorkant, eigen: root.GikEigen }; document.querySelectorAll("[data-step]").forEach(c => root.GikArt.room(c, pictures[c.dataset.step]));
 })(globalThis);

@@ -80,8 +80,9 @@ Op GitHub zie je achter deze links de broncode. Open de pagina's vanuit de uitge
 ## Projectstructuur
 
 ```text
-index.html           # opent de startpagina
-platform/studio/     # startpagina en Game Studio
+index.html           # startpagina
+platform.html        # Game Studio voor leerlingen
+platform/studio/     # opmaak en scripts van startpagina en Studio
 platform/skills/     # vaardigheden, oefeningen en blokken
 platform/lessons/    # lessen en nakijken
 platform/arcade/     # klasarcade

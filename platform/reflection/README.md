@@ -1,6 +1,6 @@
 # Vergelijk met een voorstel · P5
 
-In de [Game Studio](../studio/index.html): Mijn game, onderaan de opdracht “Vergelijk met een voorstel”. De knop verschijnt zodra de game een sprong heeft, want daarover gaan de voorstellen.
+In de [Game Studio](../../platform.html): Mijn game, onderaan de opdracht “Vergelijk met een voorstel”. De knop verschijnt zodra de game een sprong heeft, want daarover gaan de voorstellen.
 
 | Bestand | Rol |
 | --- | --- |

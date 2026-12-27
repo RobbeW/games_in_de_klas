@@ -1,15 +1,17 @@
 # Game Studio · P6
 
-Open `index.html` door te dubbelklikken. Geen installatie of internet nodig. Hou de map `platform` samen: de Studio gebruikt onderdelen uit `jump`, `contracts`, `storage`, `runtime`, `portable`, `assets` ([Sprites en Wereld](../assets/README.md)), `website` ([Website](../website/README.md)) en `export` ([Exporteer](../export/README.md)).
+De Studio staat in [`platform.html`](../../platform.html), de startpagina in [`index.html`](../../index.html), allebei in de hoofdmap. Open ze door te dubbelklikken. Geen installatie of internet nodig. `studio/index.html` is het oude adres en stuurt door. Hou de map `platform` erbij: de Studio gebruikt onderdelen uit `jump`, `contracts`, `storage`, `runtime`, `portable`, `assets` ([Sprites en Wereld](../assets/README.md)), `website` ([Website](../website/README.md)) en `export` ([Exporteer](../export/README.md)).
 
 | Bestand | Rol |
 | --- | --- |
-| `app.js` | Start, projecten, bewaren, downloaden, openen, terugknop |
+| `app.js` | Projecten, bewaren, downloaden, openen, terugknop |
 | `workspace.js` | Voorbeeld, Oefening en Mijn game, testen en kopiëren |
 | `editor.js` | Ongedaan maken per bestand en plaatsing van blokken |
 | `lessons.js` | Lesteksten, hints, startcode, blokken en de kamer van Marcus |
 | `blocks.js` | Lijst, paneel en getekende blokken zoals in MakeCode en Blockly in de Klas |
 | `home.js`, `art.js` | Sprongproef op de startpagina en tekeningen |
+| `launch.js`, `launch.css` | Openingsbeeld van de startpagina |
+| `voorkant.js` | De twee gamebeelden op de startpagina. Maak ze opnieuw met `node platform/studio/voorkant.cjs` als een voorbeeldgame verandert |
 
 - Code van leerlingen draait enkel via `GikPreview` (P3). Laad ze nooit rechtstreeks in de pagina.
 - Een andere les krijgt nieuwe oefening-ID's. Hernoem bestaande ID's niet, want bewaarde projecten gebruiken ze.

@@ -5,12 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games in de Klas</title>
 <meta name="description" content="Leerlingen van 12 tot 14 jaar bouwen hun eigen game, eerst met blokken en daarna met JavaScript. Zonder account of installatie.">
+<meta name="author" content="Robbe Wulgaert, AI in de Klas, robbewulgaert.be">
 <link rel="icon" type="image/png" href="favicon.png">
-<script>location.replace("platform/studio/index.html" + location.hash);</script>
-<noscript><meta http-equiv="refresh" content="0; url=platform/studio/index.html"></noscript>
-<style>body { margin: 48px 24px; background: #F8F7F4; color: #160032; font: 18px/1.6 Roboto, Arial, sans-serif; } a { color: #5200FF; }</style>
+<link rel="stylesheet" href="platform/studio/style.css">
+<link rel="stylesheet" href="platform/studio/launch.css">
 </head>
-<body>
-<p><a href="platform/studio/index.html">Open Games in de Klas</a></p>
+<body data-view="start">
+<script src="platform/studio/launch.js"></script>
+<a class="skip" href="#hoofd">Naar de inhoud</a>
+
+<header id="site">
+  <div class="brand"><svg width="32" height="20" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5200FF" d="M2 0h4v1h-4zM10 0h4v1h-4zM1 1h14v1h-14zM0 2h4v1h-4zM5 2h6v1h-6zM13 2h3v1h-3zM0 3h3v1h-3zM6 3h5v1h-5zM13 3h3v1h-3zM0 4h4v1h-4zM5 4h3v1h-3zM10 4h6v1h-6zM0 5h8v1h-8zM10 5h6v1h-6zM0 6h16v1h-16zM0 7h5v1h-5zM11 7h5v1h-5zM0 8h4v1h-4zM12 8h4v1h-4zM1 9h2v1h-2zM13 9h2v1h-2z"/><path fill="#C9BFFF" d="M11 2h2v1h-2zM11 3h2v1h-2zM8 4h2v1h-2zM8 5h2v1h-2z"/></svg><strong>Games in de Klas</strong></div>
+  <nav aria-label="Hoofdmenu"><a class="navlink" href="platform/arcade/index.html">Klasarcade</a><a class="navlink jump" href="#leerlijn">Leerlijn</a><a class="navlink jump" href="#leerkrachten">Leerkrachten</a><a class="knop primary" id="to-projects" href="platform.html">Start leerplatform</a></nav>
+</header>
+
+<main id="hoofd" tabindex="-1">
+<div id="start">
+  <section class="hero">
+    <div><h1 tabindex="-1">Bouw je eigen game met JavaScript</h1>
+      <p class="intro">Teken je eigen held en bouw je game met blokken. Daarna pas je de code aan en maak je eigen levels.</p>
+      <p><a class="knop primary" id="begin" href="platform.html">Start leerplatform</a></p>
+      <p class="muted">Je hebt geen account of installatie nodig. Je werk blijft op dit toestel.</p></div>
+    <section class="card" aria-labelledby="try-title">
+      <h2 id="try-title">Haalt Marcus de overkant?</h2>
+      <canvas id="try-canvas" width="640" height="480" aria-hidden="true"></canvas>
+      <form id="try-form" novalidate><label for="try-vy"><code>player.vy =</code></label><input id="try-vy" type="text" inputmode="text" value="-120" autocomplete="off" spellcheck="false" aria-describedby="try-result"><button type="submit">Test de sprong</button></form>
+      <p id="try-result" role="status">Verander het getal en test de sprong.</p>
+    </section>
+  </section>
+  <section class="steps-home" aria-labelledby="steps-title"><h2 id="steps-title">Van speler tot spelmaker</h2>
+    <ol><li><canvas data-step="marcus" aria-hidden="true"></canvas><h3>Voorbeeld</h3><p>Bekijk hoe Super Marcus werkt en voorspel wat er verandert.</p></li><li><canvas data-step="astromo" aria-hidden="true"></canvas><h3>Oefening</h3><p>Bouw het na met blokken op de maan. Pas daarna de code aan.</p></li><li><canvas data-step="eigen" aria-hidden="true"></canvas><h3>Mijn game</h3><p>Gebruik het in je eigen game, op jouw manier.</p></li></ol></section>
+  <section class="home" id="leerlijn" aria-labelledby="leerlijn-title"><h2 id="leerlijn-title" tabindex="-1">Drie leerlijnen</h2>
+    <p>Oefen computationeel denken, bouw een STEaM-project of vergelijk hoe AI leert uit voorbeelden en beloningen.</p>
+    <!-- Zelfde boom als op de andere sites van Robbe Wulgaert. Bron: https://robbew.github.io/Blockly/, blok generated:tree. -->
+    <div class="tree"><a class="tree-node root" href="https://robbew.github.io/aiindeklas/leerlijn" target="_blank" rel="noopener"><strong>Robbe Wulgaert</strong><span>Drie leerlijnen</span></a>
+      <div class="branches"><div class="branch"><h3><a href="https://robbew.github.io/aiindeklas/computationeel-denken" target="_blank" rel="noopener">Computationeel denken</a></h3><ul>
+        <li><a class="tree-node" href="https://robbew.github.io/Blockly/" target="_blank" rel="noopener"><strong>Blockly</strong><span>Raakt je figuurtje uit het doolhof? Klik de blokken in elkaar en je ziet meteen waar je redenering spaak loopt.</span></a></li>
+        <li><div class="tree-node planned"><strong>Arduino in de Klas</strong><span>In ontwikkeling · Nog even geduld! Straks programmeer je hier je eerste elektronische schakelingen.</span></div></li>
+        <li><a class="tree-node" href="https://robbew.github.io/jsindeklas/" target="_blank" rel="noopener"><strong>JavaScript</strong><span>Dezelfde logica als bij je blokken, maar nu typ je alles zelf. Haakje vergeten? De foutmelding zet je weer op weg.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/htmlindeklas/" target="_blank" rel="noopener"><strong>HTML</strong><span>Bouw je eerste webpagina en zie ze verschijnen terwijl je typt.</span></a></li>
+        <li><div class="tree-node current" aria-current="page"><strong>Games in de Klas</strong><span>Bouw je eigen game én de website die erbij hoort.</span></div></li>
+        <li><a class="tree-node" href="https://robbew.github.io/delphi/" target="_blank" rel="noopener"><strong>Project Delphi</strong><span>Python leer je door het te doen. Hier wachten meer dan 200 oefeningen die je meteen laten weten of je code klopt.</span></a></li>
+        <li><a class="tree-node" href="https://dodona.be/nl/courses/2641/" target="_blank" rel="noopener"><strong>Dodona</strong><span>Klaar voor het echte werk? Op Dodona los je Python-oefeningen op, terwijl je leerkracht over je schouder meekijkt.</span></a></li></ul></div>
+      <div class="branch"><h3><a href="https://robbew.github.io/aiindeklas/steam-projecten" target="_blank" rel="noopener">STEaM-projecten</a></h3><ul>
+        <li><a class="tree-node" href="https://robbew.github.io/smartplants/" target="_blank" rel="noopener"><strong>Smart Plants</strong><span>Hoe weet je of een plant dorst heeft? Meten is weten! Steek een sensor in de potgrond en bouw je eigen plantmeter met Arduino.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/robothand/" target="_blank" rel="noopener"><strong>Robothand</strong><span>Buig je vinger en de robothand buigt mee. Daarvoor bouw je eerst zelf een handschoen vol sensoren.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/projectwind/" target="_blank" rel="noopener"><strong>Project Wind</strong><span>Welke windmolen wekt de meeste energie op? Bouw er zelf een, zet hem in de wind en reken het na met een micro:bit.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/slimme_vuilnisbak/" target="_blank" rel="noopener"><strong>Slimme Vuilnisbak</strong><span>Plastic of papier? Leer een vuilnisbak afval herkennen aan de hand van foto’s. Zo ontdek je meteen hoe supervised learning werkt.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/projectfijnstof/" target="_blank" rel="noopener"><strong>Project Fijnstof</strong><span>Hoe gezond is de lucht aan de schoolpoort? Ga zelf op onderzoek met een fijnstofsensor en verdedig je resultaten met een poster.</span></a></li></ul></div>
+      <div class="branch"><h3><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid" target="_blank" rel="noopener">AI-geletterdheid</a></h3><ul>
+        <li><a class="tree-node" href="https://robbew.github.io/projectsocialmedia/" target="_blank" rel="noopener"><strong>Sociale media</strong><span>Waarom krijg jij net die post te zien? Scrol door een feed, bekijk je dataspoor en reken het zelf na.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/aiindeklas/zelflerende-games/" target="_blank" rel="noopener"><strong>Zelflerende Games</strong><span>Kan jij een computer Flappy Bird leren spelen? Doe het eerst zelf voor. Daarna oefent hij verder met beloningen en straffen. Dat heet reinforcement learning.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/slimme_vuilnisbak/" target="_blank" rel="noopener"><strong>Slimme Vuilnisbak</strong><span>Plastic of papier? Leer een vuilnisbak afval herkennen aan de hand van foto’s. Zo ontdek je meteen hoe supervised learning werkt.</span></a></li>
+        <li><div class="tree-node topics"><strong>Taaltechnologie</strong><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid/sentimentanalyse" target="_blank" rel="noopener">Sentimentanalyse</a><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid/stemklonen" target="_blank" rel="noopener">Stemklonen</a></div></li>
+        <li><div class="tree-node topics"><strong>Klassieke talen</strong><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid/romeinse-keizers" target="_blank" rel="noopener">Romeinse keizers</a><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid/tacitus" target="_blank" rel="noopener">Tacitus</a><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid/aeneas" target="_blank" rel="noopener">Aeneas</a></div></li></ul></div></div></div></section>
+  <section class="home" id="leerkrachten" aria-labelledby="teachers-title"><h2 id="teachers-title" tabindex="-1">Voor leerkrachten</h2>
+    <p>Leerlingen werken op hun eigen tempo. Jij kijkt hun projectbestanden na en kiest welke games in de klasarcade komen.</p>
+    <ul class="teachers"><li><h3><a href="platform/lessons/index.html">Lessen</a></h3><p>Lesplan per vaardigheid, met doelen en vragen voor de klas.</p></li><li><h3><a href="platform/lessons/nakijken.html">Nakijken</a></h3><p>Open projectbestanden en bekijk per doel wat een leerling toonde.</p></li><li><h3><a href="platform/exhibition/index.html">Tentoonstelling</a></h3><p>Keur games goed en maak er één klasarcade van.</p></li><li><h3><a href="platform/pilot/index.html">Proefles</a></h3><p>Test je toestellen en probeer twee lessen met één klas.</p></li></ul></section>
+  <section class="home" aria-labelledby="privacy-title"><h2 id="privacy-title">Privacy en licentie</h2>
+    <h3>Privacy</h3>
+    <p>Games in de Klas gebruikt geen cookies voor advertenties en houdt geen bezoekcijfers bij. Projecten blijven in de browser op dit toestel. Een bestand downloaden of exporteren gebeurt alleen als je dat zelf doet.</p>
+    <h3>Licentie</h3>
+    <p>Het oorspronkelijke projectmateriaal van Robbe Wulgaert mag gratis worden gebruikt, gekopieerd en aangepast voor onderwijs, op voorwaarde dat “Robbe Wulgaert – AI in de Klas” duidelijk zichtbaar wordt vermeld, waar redelijkerwijs mogelijk met een link naar het oorspronkelijke project. Commerciële verkoop, betaalde verspreiding, sublicentiëring of herverpakking als commercieel product is niet toegestaan zonder voorafgaande schriftelijke toestemming. Voor ander gebruik buiten onderwijs is ook voorafgaande schriftelijke toestemming nodig. Componenten van derden blijven onder hun eigen licenties vallen.</p>
+    <p><a href="LICENSE.md" target="_blank" rel="noopener">Lees de volledige licentievoorwaarden (Engels)</a></p></section>
+  <footer class="maker"><div><strong>Games in de Klas</strong><p>AI in de Klas · Robbe Wulgaert</p></div><nav aria-label="Andere sites"><a href="https://www.robbewulgaert.be" target="_blank" rel="noopener">robbewulgaert.be</a><a href="https://robbew.github.io/aiindeklas/" target="_blank" rel="noopener">AI in de Klas</a><a href="https://robbew.github.io/Blockly/" target="_blank" rel="noopener">Blockly in de Klas</a><a href="https://robbew.github.io/jsindeklas/" target="_blank" rel="noopener">JS in de Klas</a><a href="https://robbew.github.io/delphi/" target="_blank" rel="noopener">Project Delphi</a></nav></footer>
+</div>
+</main>
+<script src="platform/skills/kit.js"></script><script src="platform/arcade/scene.js"></script><script src="platform/studio/art.js"></script><script src="platform/studio/eigen.js"></script><script src="platform/studio/voorkant.js"></script><script src="platform/studio/home.js"></script>
 </body>
 </html>

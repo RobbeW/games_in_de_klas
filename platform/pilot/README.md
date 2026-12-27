@@ -4,7 +4,7 @@
 | --- | --- |
 | [Proefles](index.html) | Verloop van twee lessen, observatieblad, vragen en beslissing. Om af te drukken |
 | [Toestelcheck](toestel.html) | Test in vijf minuten of een toestel en browser geschikt zijn |
-| `games-in-de-klas.zip` | Alles voor een schoollaptop. Uitpakken en `start.html` openen |
+| `games-in-de-klas.zip` | Alles voor een schoollaptop. Uitpakken en `index.html` openen |
 
 ## Zo begin je
 

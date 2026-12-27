@@ -1,6 +1,6 @@
 # Sprites en Wereld · P7
 
-Tekenen, animeren en een level bouwen in de Studio. Open [de Studio](../studio/index.html), kies Mijn game en daarna Sprites of Wereld.
+Tekenen, animeren en een level bouwen in de Studio. Open [de Studio](../../platform.html), kies Mijn game en daarna Sprites of Wereld.
 
 | Bestand | Rol |
 | --- | --- |

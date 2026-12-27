@@ -3,6 +3,8 @@
 Use the existing brand tokens. Use the pixel controller as the logo (32 by 20 px, white on dark; chosen by the teacher on 2026-12-27, replaces the stepped flag) and keep the warm light Home/Studio, dark Player/Arcade split. Roboto for reading, monospace for code, pixel type only for short titles. White accent, 10–16 px radii, visible focus, flat active fill with inset straight bar. Preserve the RW favicon. Use real sprite thumbnails.
 
 ## Home → project
+The landing page is `index.html`, the Studio is `platform.html`, as on the sibling sites (teacher decision, 2026-12-27).
+
 “Bouw je eigen game met JavaScript” with a working jump preview. “Begin met bouwen” offers Nieuw project, Ga verder (local draft with timestamp) and Open projectbestand. “Bekijk de klasarcade” goes directly to the collection. Provide an empty first visit and a recoverable invalid-file message. Avoid exposing another student’s work on shared devices.
 
 ## Studio → test → save
