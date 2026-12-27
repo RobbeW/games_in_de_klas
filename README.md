@@ -3,7 +3,7 @@
 Auteur: Robbe Wulgaert · AI in de Klas · [robbewulgaert.be](https://www.robbewulgaert.be)  
 © 2026 Robbe Wulgaert
 
-Leerlingen van 12 tot 14 jaar bouwen hun eigen game, eerst met blokken en daarna met JavaScript.
+Leerlingen van 12 tot 14 jaar bouwen hun eigen game, eerst met blokken en daarna met JavaScript. De startpagina bestaat ook in het Engels, het leerplatform is in het Nederlands.
 
 ![Startpagina van Games in de Klas](docs/beeld/start.png)
 
@@ -81,6 +81,7 @@ Op GitHub zie je achter deze links de broncode. Open de pagina's vanuit de uitge
 
 ```text
 index.html           # startpagina
+en.html              # startpagina in het Engels
 platform.html        # Game Studio voor leerlingen
 platform/studio/     # opmaak en scripts van startpagina en Studio
 platform/skills/     # vaardigheden, oefeningen en blokken

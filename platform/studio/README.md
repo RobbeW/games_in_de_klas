@@ -1,6 +1,6 @@
 # Game Studio · P6
 
-De Studio staat in [`platform.html`](../../platform.html), de startpagina in [`index.html`](../../index.html), allebei in de hoofdmap. Open ze door te dubbelklikken. Geen installatie of internet nodig. `studio/index.html` is het oude adres en stuurt door. Hou de map `platform` erbij: de Studio gebruikt onderdelen uit `jump`, `contracts`, `storage`, `runtime`, `portable`, `assets` ([Sprites en Wereld](../assets/README.md)), `website` ([Website](../website/README.md)) en `export` ([Exporteer](../export/README.md)).
+De Studio staat in [`platform.html`](../../platform.html), de startpagina in [`index.html`](../../index.html) en in het Engels in [`en.html`](../../en.html), alle drie in de hoofdmap. Verander je iets op de ene startpagina, doe het dan ook op de andere: een test vergelijkt de opbouw. Open ze door te dubbelklikken. Geen installatie of internet nodig. `studio/index.html` is het oude adres en stuurt door. Hou de map `platform` erbij: de Studio gebruikt onderdelen uit `jump`, `contracts`, `storage`, `runtime`, `portable`, `assets` ([Sprites en Wereld](../assets/README.md)), `website` ([Website](../website/README.md)) en `export` ([Exporteer](../export/README.md)).
 
 | Bestand | Rol |
 | --- | --- |

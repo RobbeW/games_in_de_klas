@@ -246,3 +246,12 @@ tasks:
     depends_on: [P26]
     deliverable: "Landing page in the root index.html and Studio in the root platform.html, like the sibling sites. Waiting for teacher review."
     checks: [T2, T6]
+  - id: P28
+    status: done
+    evidence: platform/evidence/P28.md
+    write: [platform/studio/, platform/pilot/]
+    owner: teaching
+    read: [interface.md]
+    depends_on: [P27]
+    deliverable: "English landing page en.html with a language switch. Waiting for teacher review."
+    checks: [T6]
