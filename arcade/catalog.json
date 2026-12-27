@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "wall": "https://www.robbewulgaert.be/onderwijs/wall-of-game",
+  "games": [
+    {
+      "id": "king_midas",
+      "title": "King Midas",
+      "inventory": "inventory/king_midas.json",
+      "source": "https://github.com/robbew/king_midas",
+      "original": "https://robbew.github.io/king_midas/",
+      "cover": null,
+      "launch": null,
+      "review": "source-only",
+      "visibility": "local-test"
+    },
+    {
+      "id": "super_marcus",
+      "title": "Super Marcus",
+      "inventory": "inventory/super_marcus.json",
+      "source": "https://github.com/robbew/super_marcus",
+      "original": "https://robbew.github.io/super_marcus/",
+      "cover": null,
+      "launch": null,
+      "review": "source-only",
+      "visibility": "local-test"
+    },
+    {
+      "id": "geometry_zeus",
+      "title": "Geometry Zeus",
+      "inventory": "inventory/geometry_zeus.json",
+      "source": "https://github.com/robbew/geometry_zeus",
+      "original": "https://robbew.github.io/geometry_zeus/",
+      "cover": null,
+      "launch": null,
+      "review": "source-only",
+      "visibility": "local-test"
+    },
+    {
+      "id": "slc_acts",
+      "title": "SLC · A Clone Trooper Story",
+      "inventory": "inventory/slc_acts.json",
+      "source": "https://github.com/robbew/slc_acts",
+      "original": "https://robbew.github.io/slc_acts/",
+      "cover": null,
+      "launch": null,
+      "review": "source-only",
+      "visibility": "local-test"
+    },
+    {
+      "id": "nicolai_klimii_iter_subterraneum",
+      "title": "Nicolai Klimii Iter Subterraneum",
+      "inventory": "inventory/nicolai_klimii_iter_subterraneum.json",
+      "source": "https://github.com/robbew/nicolai_klimii_iter_subterraneum",
+      "original": "https://robbew.github.io/nicolai_klimii_iter_subterraneum/",
+      "cover": null,
+      "launch": null,
+      "review": "source-only",
+      "visibility": "local-test"
+    },
+    {
+      "id": "mario_slc_edition",
+      "title": "Mario SLC Edition",
+      "inventory": "inventory/mario_slc_edition.json",
+      "source": "https://github.com/robbew/mario_slc_edition",
+      "original": "https://robbew.github.io/mario_slc_edition/",
+      "cover": null,
+      "launch": null,
+      "review": "source-only",
+      "visibility": "local-test"
+    },
+    {
+      "id": "teacher_hop",
+      "title": "Teacher Hop",
+      "inventory": "inventory/teacher_hop.json",
+      "source": "https://github.com/robbew/teacher_hop",
+      "original": "https://robbew.github.io/teacher_hop/",
+      "cover": null,
+      "launch": null,
+      "review": "source-only",
+      "visibility": "local-test"
+    },
+    {
+      "id": "fire_skull",
+      "title": "Fire Skull",
+      "inventory": "inventory/fire_skull.json",
+      "source": "https://github.com/robbew/fire_skull",
+      "original": "https://robbew.github.io/fire_skull/",
+      "cover": null,
+      "launch": null,
+      "review": "source-only",
+      "visibility": "local-test"
+    },
+    {
+      "id": "crashing_astromo",
+      "title": "Crashing Astromo",
+      "inventory": "inventory/crashing_astromo.json",
+      "source": "https://github.com/robbew/crashing_astromo",
+      "original": "https://robbew.github.io/crashing_astromo/",
+      "cover": null,
+      "launch": null,
+      "review": "source-only",
+      "visibility": "local-test"
+    },
+    {
+      "id": "space_shooter",
+      "title": "Space Shooter",
+      "inventory": "inventory/space_shooter.json",
+      "source": "https://github.com/robbew/space_shooter",
+      "original": "https://robbew.github.io/space_shooter/",
+      "cover": null,
+      "launch": null,
+      "review": "source-only",
+      "visibility": "local-test"
+    }
+  ]
+}

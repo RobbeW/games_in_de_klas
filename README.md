@@ -37,6 +37,6 @@ The planner reads [the task queue](design/tasks.yaml), checks dependencies and p
 | Interface | [Stitch review](design/review-v2.md) | Visual evidence only |
 | Build decisions | [Architecture](design/architecture.md) | Web export, portable project recovery and optional hardware profile |
 
-The `arcade/` folder with the classroom collection is not in the Git repository, apart from `arcade/selector.md`: it holds student games whose permissions still have to be checked. `python arcade/verify.py` therefore only works on a computer that has that folder.
+The `arcade/` folder with the classroom collection is not in the Git repository, apart from its README, catalogue and `selector.md`: it holds student games whose permissions still have to be checked. `python arcade/verify.py` therefore only works on a computer that has that folder.
 
 Keep the games, archives, existing design evidence and release files intact during platform work. Keep real student submissions, credentials and raw run logs out of the platform tree. Publishing requires separate authorization.

@@ -11,6 +11,8 @@ __pycache__/
 # Student games stay local until permission and image origin are checked
 /arcade/*
 !/arcade/selector.md
+!/arcade/catalog.json
+!/arcade/README.md
 # BEGIN AI IN DE KLAS LOCAL HARNESS
 /.harness/
 /HARNESS_START_HERE.md
