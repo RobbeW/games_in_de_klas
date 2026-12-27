@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Schets: hoes van je game</title>
+<style>
+:root{--p:#5200FF;--ink:#160033;--bg:#F8F7F3;--line:#E2DDEA;--edge:#8B8299;--soft:#F1EBFF;--muted:#625B70}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Roboto,"Segoe UI",system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:28px 20px 60px}h1{font-size:1.75rem;margin:0 0 20px}h2{font-size:1.25rem;margin:44px 0 14px}h3{font-size:1rem;margin:0 0 8px}p{margin:0}
+canvas{display:block;image-rendering:pixelated}
+.wrap{display:grid;grid-template-columns:130fr 14fr 130fr;aspect-ratio:274/183;box-shadow:0 14px 40px rgb(22 0 51/.25);border-radius:4px;overflow:hidden;color:#fff;container-type:inline-size}
+.back{background:var(--ink);padding:5%;display:flex;flex-direction:column;gap:2.4cqw;font-size:1.65cqw;line-height:1.4}.back strong{font-size:2.6cqw;line-height:1.15}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}.shots canvas{width:100%;border:.25cqw solid #fff}
+.keys{display:flex;flex-wrap:wrap;gap:1cqw 1.6cqw}.keys b{border:1px solid #C9BFFF;border-radius:.6cqw;padding:0 .8cqw;margin-right:.4cqw}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:end;color:#C9BFFF}.stamp{border:.3cqw solid #fff;color:#fff;font-weight:700;padding:.3cqw 1cqw;font-size:2.2cqw}
+.spine{background:var(--p);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:2.3cqw}.spine span{writing-mode:vertical-rl;white-space:nowrap}
+.front{position:relative;overflow:hidden;background:#87F2FF}.front canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.studio{display:grid;grid-template-columns:230px 1fr 250px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.studio>div{padding:16px}.studio>div+div{border-left:1px solid var(--line)}
+.b{display:block;width:100%;min-height:44px;margin-top:8px;padding:8px 14px;border:1px solid var(--edge);border-radius:10px;background:#fff;color:var(--ink);font:500 .9375rem/1.4 inherit;text-align:left}.b.on{background:var(--soft);border-color:var(--p)}.b.go{background:var(--p);border-color:var(--p);color:#fff;border-radius:99px;text-align:center}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-16px -16px 16px;padding:0 10px}.tabs span{padding:11px 12px;font-size:.9375rem;color:var(--muted)}.tabs .on{color:var(--ink);background:var(--soft);box-shadow:inset 0 -3px var(--p)}
+.face{position:relative;aspect-ratio:130/183;max-width:270px;margin:0 auto;overflow:hidden;border-radius:4px;box-shadow:0 8px 24px rgb(22 0 51/.2)}.face canvas{width:100%;height:100%;object-fit:cover}
+.sel{position:absolute;border:2px dashed var(--p);box-shadow:0 0 0 2px #fff}
+.step{color:var(--p);font-weight:700;font-size:.8125rem;margin-bottom:6px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}.card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}.card .face{max-width:none;margin-bottom:14px}
+.prompt{padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.9375rem;margin:10px 0}.empty{display:grid;place-items:center;text-align:center;padding:20px;background:var(--soft);border:2px dashed var(--p);box-shadow:none;color:var(--muted)}
+.shelf{display:flex;flex-wrap:wrap;gap:26px;padding:26px;border-radius:14px;background:var(--ink);color:#fff}.shelf figure{margin:0;width:170px}.shelf .face{border-left:7px solid #3a2a55}.shelf figcaption{margin-top:10px;font-weight:700}
+@media(max-width:900px){.studio,.three{grid-template-columns:1fr}.studio>div+div{border-left:0;border-top:1px solid var(--line)}.tabs{flex-wrap:wrap}}
+</style></head><body><main>
+<h1>Schets: de hoes van je game</h1>
+<h2>De volledige hoes</h2>
+<div class="wrap"><div class="back"><strong>Vijf levels. Eén legionair. Veel te veel barbaren.</strong><p>Blandius is ontvoerd. Klim langs de kolommen, raap je speren op en versla de barbarenkoning.</p><div class="shots"><canvas data-shot="0"></canvas><canvas data-shot="1"></canvas></div><div class="keys"><span><b>← →</b>lopen</span><span><b>A</b>springen</span><span><b>B</b>speer</span></div><div class="foot"><span>Gemaakt door Nova</span><span class="stamp">12+</span></div></div><div class="spine"><span>Super Marcus</span></div><div class="front"><canvas data-face="held"></canvas></div></div>
+<h2>Stap 1: de leerling ontwerpt</h2>
+<div class="studio"><div><p class="step">Je game delen · Mijn game</p><h3>Ontwerp de voorkant</h3><p>Wat moet iemand zien om jouw game te willen spelen?</p><button class="b on">Held groot</button><button class="b">Held tegen vijand</button><button class="b">Wereld eerst</button><button class="b go">Volgende: achterkant</button></div>
+<div><div class="tabs"><span>Programmeer</span><span>Sprites</span><span>Wereld</span><span>Website</span><span class="on">Hoes</span></div><div class="face"><canvas data-face="held"></canvas><span class="sel" style="left:29%;top:43%;width:42%;height:41%"></span></div></div>
+<div><h3>Lagen</h3><button class="b">Titel</button><button class="b on">Marcus</button><button class="b">Barbaar</button><button class="b">Lucht</button><h3 style="margin-top:20px">Marcus</h3><button class="b">Groter</button><button class="b">Kleiner</button><button class="b">Spiegel</button></div></div>
+<h2>Stap 2: test een voorstel</h2>
+<div class="three"><div class="card"><div class="face"><canvas data-face="held"></canvas></div><h3>Mijn hoes</h3><p>Altijd bewaard en altijd te kiezen.</p></div>
+<div class="card"><h3>Mijn opdracht aan de AI</h3><p class="prompt">Teken een hoes voor een platformgame. Een Romeinse legionair met een rood schild springt over een kloof. Achter hem staat een barbarenkoning. Stijl: affiche van een oude avonturenfilm. Zet geen tekst in het beeld.</p><p>De leerling schrijft dit zelf: wie, waar, wat gebeurt er, welke stijl.</p><button class="b">Kopieer mijn opdracht</button><button class="b">Kies een afbeelding</button></div>
+<div class="card"><div class="face empty"><p>Hier komt het beeld van de AI. Titel, rug en achterkant blijven van de leerling.</p></div><h3>Het voorstel</h3><p>Klopt het met de game? Wat is er verzonnen? Welke hoes kies je?</p></div></div>
+<h2>Stap 3: op het schap</h2>
+<div class="shelf"><figure><div class="face"><canvas data-face="held"></canvas></div><figcaption>Super Marcus</figcaption></figure><figure><div class="face"><canvas data-face="duel"></canvas></div><figcaption>Held tegen vijand</figcaption></figure><figure><div class="face"><canvas data-face="wereld"></canvas></div><figcaption>Wereld eerst</figcaption></figure></div>
+</main>
+<script src="../../platform/skills/kit.js"></script><script src="../../platform/arcade/scene.js"></script><script src="../../platform/contracts/portable-room.js"></script><script src="../../platform/arcade/collection.js"></script>
+<script>
+const K=GikKit,S=K.marcus.sprites,put=(c,art,x,y,s)=>art.forEach((r,j)=>[...r].forEach((k,i)=>{if(k!=="."){c.fillStyle=K.palette[parseInt(k,16)];c.fillRect(Math.round(x+i*s),Math.round(y+j*s),Math.ceil(s),Math.ceil(s))}}));
+const sky=document.createElement("canvas");GikScene.room(sky,{palette:K.palette,background:9,backdrop:K.marcus.backdrop,tileSize:16,map:Array(8).fill(".".repeat(10)),tiles:{},sprites:{n:["."]},player:{sprite:"n",col:0,row:6},actors:[]});
+const tile=id=>Object.values(K.marcus.tiles).find(t=>t.id===id).art,mid=(c,a,x,floor,s)=>put(c,a,x-a[0].length*s/2,floor-a.length*s,s);
+function face(v,kind){v.width=390;v.height=549;const c=v.getContext("2d");c.imageSmoothingEnabled=false;c.drawImage(sky,30,0,85.2,120,0,0,390,549);
+ const words=(t,y,s)=>{c.font=`900 ${s}px Roboto,"Segoe UI",sans-serif`;c.textAlign="center";c.lineJoin="round";c.lineWidth=s/4;c.strokeStyle="#160033";c.strokeText(t,195,y);c.fillStyle="#FFF609";c.fillText(t,195,y)},floor=(y,s)=>{for(let x=0;x<390;x+=16*s)put(c,tile("marmer"),x,y,s);c.fillStyle="#91463D";c.fillRect(0,y+16*s,390,549)};
+ if(kind==="held"){floor(455,3);mid(c,S["marcus-spring"]||S.marcus,195,455,6.6);mid(c,S.barbaar,345,455,1.8);words("SUPER",80,76);words("MARCUS",152,76)}
+ if(kind==="duel"){floor(455,3);mid(c,S.marcus,105,455,4.6);const b=S.baas||S.blandius||S.barbaar;mid(c,b,285,455,5);words("SUPER",80,76);words("MARCUS",152,76)}
+ if(kind==="wereld"){floor(400,2);for(const x of[60,195,330])for(let y=430;y<549;y+=32)put(c,tile("kolom"),x-16,y,2);mid(c,S.marcus,195,400,2.4);words("SUPER",130,84);words("MARCUS",212,84)}}
+document.querySelectorAll("[data-face]").forEach(v=>face(v,v.dataset.face));
+const cover=GikCollection.games[0].editions[0].cover;document.querySelectorAll("[data-shot]").forEach((v,i)=>{const r=structuredClone(cover);if(i){r.player.col=Math.min(r.map[0].length-4,r.player.col+9);while(r.player.row<r.map.length-2&&!r.tiles[r.map[r.player.row+1][r.player.col]]?.solid)r.player.row++}GikScene.room(v,r)});
+</script></body></html>

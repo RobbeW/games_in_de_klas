@@ -1,0 +1,13 @@
+// node --test platform/website/test.cjs
+const test = require("node:test"), assert = require("node:assert/strict"); require("./check.js"); const { html, css } = globalThis.GikPage, G = '\n<div id="game"></div>';
+const first = r => r[0] && `${r[0].line}: ${r[0].text}`;
+test("goede pagina's geven geen melding", () => {
+  for (const h of ["<h1>Hoi</h1>", "<p>Een\n<p>Twee", "<ul><li>a<li>b</ul>", '<p title="a > b">x<br>y</p><hr>', "<!-- <h1> --><strong>3 < 5 & 7 > 2</strong>", "<section>\n<h2>Uitleg</h2>\n</section>", '<svg viewBox="0 0 1 1"><path d="M0 0"/></svg>', "<style>p > b { color: red }</style>"]) assert.deepEqual(html(h + G), [], h);
+  for (const c of ["", "body { color: red }", "h1 {\n  color: gold;\n  background: rgb(1, 2, 3);\n}", "@media (max-width: 400px) {\n  p { color: red; }\n}", 'p::before { content: "a;b}"; }', "/* { */ a:hover { color: red; }", "p { transition: color .2s,\n    opacity .2s; }", "p { background: url(data:image/png;base64,AAAA); }"]) assert.deepEqual(css(c), [], c);
+});
+test("fouten in HTML krijgen de juiste regel", () => {
+  for (const [h, re] of [["<p>a</p>\n<h1>Titel", /^2: <h1> is niet gesloten/], ["<h1>Titel</h2>", /^1: /], ["<h1>Titel</h1", /^1: De tag <\/h1 mist/], ["\n<strong>a<em>b</strong>", /^2: <em> is niet gesloten/], ['<p class="a>x</p>', /aanhalingsteken/], ["<!-- open", /^1: Dit commentaar/], ["<script>alert(1)</script>", /game\.js/], ['<img src="foto.png">', /Teken je beeld/], ["<link rel=stylesheet href=x>", /style\.css/], ["<iframe></iframe>", /Andere websites/]]) assert.match(first(html(h + G)), re, h);
+  assert.match(html("<h1>x</h1>")[0].text, /geen <div id="game">/); assert.match(first(html(G + G)), /^3: .*twee keer/);
+});
+test("fouten in CSS krijgen de juiste regel", () => { for (const [c, re] of [["body {\n  color: red\n  background: blue;\n}", /^2: Hier mist een puntkomma/], ["body {\n  color red;\n}", /^2: Hier mist een dubbelpunt/], ["h1 {\n  color: red;\n\np {\n  color: blue;\n}", /^1: Deze \{ is niet gesloten/], ["h1 { color: red; }\n}", /^2: Deze \} is er te veel/], ["a { color: red; }\n/* open", /^2: Dit commentaar/], ["@import 'x.css';", /internet/], ["p { background: url(foto.png); }", /laden niet/]]) assert.match(first(css(c)) || "geen", re, c); });
+test("elke onaffe tekst geeft een antwoord, geen fout of vastloper", () => { const h = '<section class="a">\n<h1>Titel</h1><!-- x --><img src="a">\n</section>' + G, c = 'h1 { color: "x"; } /* a */ @media (a) { p { b: c } }'; for (let i = 0; i <= h.length; i++) html(h.slice(0, i)); for (let i = 0; i <= c.length; i++) css(c.slice(0, i)); const t = Date.now(); html("<".repeat(50000)); html('<a "'.repeat(20000)); css("{:".repeat(40000)); assert.ok(Date.now() - t < 1500, `${Date.now() - t} ms`); });

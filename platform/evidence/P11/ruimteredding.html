@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Ruimteredding</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;justify-items:center;align-content:center;gap:12px;padding:16px;background:#160033;color:#fff;font:16px/1.5 Roboto,"Segoe UI",system-ui,sans-serif}h1{margin:0;font-size:1.5rem;line-height:1.25;text-align:center;text-wrap:balance;overflow-wrap:anywhere}p{margin:0;text-align:center}#stage{position:relative;width:min(100%,640px,calc((100dvh - 230px)*4/3));min-width:240px;outline-offset:3px}canvas{display:block;width:100%;image-rendering:pixelated;border:1px solid #8E7BB8;border-radius:10px}button{min-width:56px;min-height:48px;padding:8px 18px;border:1px solid #C9BFFF;border-radius:10px;background:#23084D;color:#fff;font:inherit;font-weight:600;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}button:active{background:#5200FF}#play{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#5200FF;border-color:#fff;border-radius:999px;white-space:nowrap}:focus-visible{outline:3px solid #fff}#touch{display:flex;justify-content:space-between;gap:8px;width:min(100%,640px)}#touch div{display:flex;gap:8px}#status{min-height:1.5em}#count{font-variant-numeric:tabular-nums}[hidden]{display:none!important}</style>
+</head>
+<body>
+<h1>Ruimteredding</h1>
+<p>Kristallen: <span id="count">0 van 2</span></p>
+<div id="stage" tabindex="0" role="group" aria-label="Speelveld. Beweeg met de pijltjes en spring met A.">
+<canvas id="canvas" width="160" height="120" aria-hidden="true"></canvas>
+<button type="button" id="play">Speel</button>
+</div>
+<p id="status" role="status"></p>
+<div id="touch" role="group" aria-label="Knoppen"><div><button type="button" data-button="left" aria-label="Naar links">←</button><button type="button" data-button="right" aria-label="Naar rechts">→</button></div><button type="button" data-button="a">A · Spring</button></div>
+<p>Beweeg met de pijltjes. Spring met A. Esc pauzeert.</p>
+<script type="application/json" id="project">{"format":"gik-web","version":1,"room":{"format":"gik-room","version":1,"id":"maanbasis","title":"Ruimteredding","texts":{"intro":"Pak 2 kristallen en ga naar het schip.","win":"Je bent veilig thuis!","lose":"De robot heeft je geraakt."},"screen":{"width":160,"height":120},"tileSize":8,"palette":["#000000","#FFFFFF","#FF2121","#E5DEFF","#FF8135","#F5B82E","#249CA3","#78DC52","#003FAD","#38E8FF","#5200FF","#D8D3E6","#625B70","#C9BFFF","#4A4456","#160033"],"background":15,"tiles":{"m":{"id":"maan","solid":true,"art":["bbbbbbbb","cccccccc","cccceecc","cccceecc","cccccccc","ceeccccc","ceeccccc","cccccccc"]},"r":{"id":"rand","solid":true,"art":["bbbbbbbb","cccccccc","eeeeeeee",".e.ee.e.","........","........","........","........"]}},"map":["....................","....................","....................","....................","....................","....................","....................","....................","....................","....................","......rrrrr.........","....................","....................","mmmmmmmmmmmmmmmmmmmm","mmmmmmmmmmmmmmmmmmmm"],"sprites":{"held":["..111111..",".11111111.","1111555511","1111555511","1111555511",".11111111.","..bbbbbb..",".bbbbbbbb.","bbbabbabbb",".bbbbbbbb.","..bbbbbb..","..11..11..","..11..11..",".111..111."],"kristal":["..99..",".9119.","991999","999999","999999",".9999.",".9999.","..99.."],"robot":["...22...","..cccc..",".cccccc.","cc5cc5cc","cccccccc","c2222222",".cccccc.",".cc..cc."],"schip":["....aa....","...aaaa...","..bbbbbb..",".bbbbbbbb.",".bb9999bb.",".bb9999bb.",".bbbbbbbb.",".bbbbbbbb.",".bbbbbbbb.",".bbbbbbbb.","bbbbbbbbbb","bb.bbbb.bb","aa..55..aa","a...55...a"]},"player":{"id":"held","sprite":"held","col":1,"row":12,"speed":60,"gravity":350},"actors":[{"id":"kristal-1","kind":"pickup","sprite":"kristal","col":8,"row":9},{"id":"kristal-2","kind":"pickup","sprite":"kristal","col":15,"row":12},{"id":"robot-1","kind":"enemy","sprite":"robot","col":13,"row":12,"bounce":90},{"id":"schip","kind":"goal","sprite":"schip","col":18,"row":12}],"win":{"type":"reach-goal","pickups":2}},"source":"// Ruimteredding: spring alleen vanaf de grond\nplayer.gravity = 350;\nconst sprong = -150;\n\ngame.onPress(\"A\", () => {\n  if (player.onGround()) {\n    player.vy = sprong;\n  }\n});\n"}</script>
+<script>/* Spelmotor voor de webversie. Volgt de afspraken in platform/contracts/portable-room.md. Kent geen DOM. */
+(function (root) {
+  "use strict";
+  const DT = 1 / 60, MAX = 500, T = 8;
+  const clamp = v => Math.max(-MAX, Math.min(MAX, v));
+
+  function create(room, start) {
+    const box = (thing, more) => { const art = room.sprites[thing.sprite], w = art[0].length, h = art.length; return { id: thing.id, art, w, h, x: thing.col * T + T / 2 - w / 2, y: (thing.row + 1) * T - h, ...more }; };
+    const hero = box(room.player, { vx: 0, vy: 0, gravity: room.player.gravity, ground: false });
+    const actors = room.actors.map(a => box(a, { kind: a.kind, bounce: a.bounce, gone: false }));
+    const held = new Set(), handlers = [], events = [];
+    const game = { room, hero, actors, events, pickups: 0, needed: room.win.pickups, result: null, steps: 0 };
+    const log = (type, id = "") => events.push({ t: Math.round(game.steps * DT * 1000), type, id, x: Math.round((hero.x + hero.w / 2) * 10) / 10, y: Math.round((hero.y + hero.h) * 10) / 10 });
+    const solid = (x, y) => x < 0 || y < 0 || x >= 20 || y >= 15 || !!room.tiles[room.map[y][x]]?.solid;
+    const blocked = () => {
+      for (let y = Math.floor(hero.y / T); y * T < hero.y + hero.h; y++) for (let x = Math.floor(hero.x / T); x * T < hero.x + hero.w; x++) if (solid(x, y)) return true;
+      return false;
+    };
+    // Wie op een tegel start, kan meteen springen.
+    hero.y += 1; hero.ground = blocked(); hero.y -= 1;
+    const player = {
+      get vy() { return hero.vy; }, set vy(v) { hero.vy = Number(v) || 0; },
+      get gravity() { return hero.gravity; }, set gravity(v) { hero.gravity = Number(v) || 0; },
+      onGround: () => hero.ground && hero.vy >= 0
+    };
+    start(player, { onPress(button, handler) { if (button === "A" && typeof handler === "function") handlers.push(handler); } });
+
+    function touch(a) {
+      if (a.kind === "pickup") { a.gone = true; game.pickups++; log("pickup", a.id); }
+      else if (a.kind === "goal") { if (game.pickups >= game.needed) { game.result = "win"; log("win", a.id); } }
+      else if (hero.vy > 0 && hero.y + hero.h <= a.y + a.h / 2) { a.gone = true; hero.vy = -a.bounce; log("defeat", a.id); }
+      else { game.result = "lose"; log("lose", a.id); }
+    }
+    game.button = (name, down) => {
+      if (down && !held.has(name) && name === "a" && !game.result) { const before = hero.vy; for (const h of handlers) h(); log(hero.vy === before ? "no-jump" : "jump"); }
+      down ? held.add(name) : held.delete(name);
+    };
+    game.step = () => {
+      game.steps++; // de klok loopt door, ook na het einde
+      if (game.result) return;
+      const ovy = clamp(hero.vy), wasGround = hero.ground;
+      hero.vx = ((held.has("right") ? 1 : 0) - (held.has("left") ? 1 : 0)) * room.player.speed;
+      hero.vy = clamp(hero.vy + hero.gravity * DT); hero.ground = false;
+      const dx = hero.vx * DT, dy = (ovy + hero.vy) / 2 * DT, n = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 4));
+      let goX = true, goY = true;
+      for (let i = 0; i < n && !game.result; i++) {
+        if (goX && dx) { hero.x += dx / n; if (blocked()) { hero.x = dx > 0 ? Math.floor((hero.x + hero.w) / T) * T - hero.w : Math.ceil(hero.x / T) * T; goX = false; } }
+        if (goY && dy) {
+          hero.y += dy / n;
+          if (blocked()) { hero.y = dy > 0 ? Math.floor((hero.y + hero.h) / T) * T - hero.h : Math.ceil(hero.y / T) * T; hero.ground = dy > 0; hero.vy = 0; goY = false; }
+        }
+        for (const a of actors) if (!a.gone && !game.result && hero.x < a.x + a.w && hero.x + hero.w > a.x && hero.y < a.y + a.h && hero.y + hero.h > a.y) touch(a);
+      }
+      if (hero.ground && !wasGround) log("land");
+    };
+    return game;
+  }
+
+  function replay(room, start, trace) {
+    const game = create(room, start), end = trace.at(-1).t + 500;
+    let i = 0;
+    while (game.steps * DT * 1000 < end) {
+      while (i < trace.length && trace[i].t <= game.steps * DT * 1000) { game.button(trace[i].button, trace[i].down); i++; }
+      game.step();
+    }
+    return game.events;
+  }
+  root.GikEngine = { DT, create, replay };
+})(globalThis);
+</script>
+<script>/* Schermlaag van de losse webversie: tekenen, toetsen, aanraken, pauze en herstart. */
+(() => {
+  "use strict";
+  const data = JSON.parse(document.getElementById("project").textContent), { room, source } = data;
+  const $ = id => document.getElementById(id), { DT, create, replay } = globalThis.GikEngine;
+  const ctx = $("canvas").getContext("2d"), say = text => { $("status").textContent = text; };
+  // De originele code staat ongewijzigd in #project. Ze draait enkel in dit losse bestand, niet in Studio.
+  const script = document.createElement("script");
+  addEventListener("error", e => { broken = true; pause(); say(`Je code stopt op regel ${e.lineno}: ${e.message}`); });
+  let broken = false, game = null, running = false, last = 0, left = 0;
+  script.textContent = "globalThis.gikStart = function (player, game) {" + source + "\n};";
+  document.head.append(script);
+
+  const paint = (art, x, y) => art.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] !== ".") { ctx.fillStyle = room.palette[parseInt(row[c], 16)]; ctx.fillRect(Math.round(x) + c, Math.round(y) + r, 1, 1); } });
+  function draw() {
+    ctx.fillStyle = room.palette[room.background]; ctx.fillRect(0, 0, 160, 120);
+    room.map.forEach((row, y) => [...row].forEach((c, x) => { if (c !== ".") paint(room.tiles[c].art, x * 8, y * 8); }));
+    if (!game) return;
+    for (const a of game.actors) if (!a.gone) paint(a.art, a.x, a.y);
+    paint(game.hero.art, game.hero.x, game.hero.y);
+    $("count").textContent = `${game.pickups} van ${game.needed}`;
+  }
+  function begin() { game = create(room, globalThis.gikStart); left = 0; draw(); }
+  function pause(text) { running = false; $("play").hidden = false; if (text) say(text); }
+  function play() {
+    if (broken) return;
+    if (!game || game.result) begin();
+    running = true; last = performance.now(); $("play").hidden = true; say(""); $("stage").focus({ preventScroll: true }); requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    if (!running) return;
+    left = Math.min(.25, left + (now - last) / 1000); last = now;
+    while (left >= DT) { game.step(); left -= DT; }
+    draw();
+    if (game.result) { $("play").textContent = "Speel opnieuw"; pause(game.result === "win" ? room.texts.win : room.texts.lose); $("play").focus({ preventScroll: true }); }
+    else requestAnimationFrame(tick);
+  }
+  const keys = { ArrowLeft: "left", ArrowRight: "right", a: "a", A: "a", " ": "a", ArrowUp: "a" };
+  $("stage").addEventListener("keydown", e => {
+    if (e.target !== $("stage") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Escape" && running) { $("play").textContent = "Ga verder"; pause("Gepauzeerd."); $("play").focus(); return; }
+    if (keys[e.key] && running) { e.preventDefault(); if (!e.repeat) game.button(keys[e.key], true); }
+  });
+  addEventListener("keyup", e => { if (keys[e.key] && game) game.button(keys[e.key], false); });
+  const release = () => { if (game) for (const b of ["left", "right", "a"]) game.button(b, false); };
+  addEventListener("blur", release);
+  document.addEventListener("visibilitychange", () => { if (document.hidden && running) { release(); $("play").textContent = "Ga verder"; pause("Gepauzeerd."); } });
+  document.querySelectorAll("[data-button]").forEach(b => {
+    b.addEventListener("pointerdown", e => { e.preventDefault(); b.setPointerCapture(e.pointerId); if (running) game.button(b.dataset.button, true); });
+    for (const type of ["pointerup", "pointercancel"]) b.addEventListener(type, () => game && game.button(b.dataset.button, false));
+    b.addEventListener("contextmenu", e => e.preventDefault());
+    b.addEventListener("click", e => { if (!e.detail && running) { game.button(b.dataset.button, true); setTimeout(() => game.button(b.dataset.button, false), 120); } });
+  });
+  $("play").addEventListener("click", play);
+  if (!broken) { begin(); say(room.texts.intro); }
+  // Voor de vergelijking met Arcade: speel een vaste reeks knoppen af zonder scherm.
+  globalThis.gikReplay = trace => replay(room, globalThis.gikStart, trace);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* Venster “Vergelijk met een voorstel”. Bouwt verder op ../export/export.css. */
+.compare { width: min(1100px, calc(100% - 24px)); max-width: none; } .compare h2:focus { outline: none; }
+.offer { align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); } .offer span span, .offer strong { display: block; font-weight: 400; } .offer strong { font-weight: 600; } .offer input { flex: none; margin-top: 2px; }
+.mono { font-family: var(--mono) !important; white-space: pre; overflow: auto; }
+.c-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .c-offer { border-color: var(--brand-purple); }
+.c-stage { height: 480px; border-radius: 10px; background: var(--ink); overflow: hidden; } .c-stage canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; } .c-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.compare pre { margin: 12px 0 0; padding: 10px 0; max-height: 200px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--card); font-size: .875rem; line-height: 1.6; overflow-wrap: normal; } .compare pre span { display: block; width: max-content; min-width: 100%; padding: 0 10px; } .compare pre .changed { background: #E5DEFF; }
+.tests th[scope=col] { text-align: right; font-weight: 700; } .tests .differs > * { background: #F4EEFF; } .tests .differs th::before { content: "› "; font-weight: 700; } .tests td, .tests th { padding-inline: 6px; }
+.compare [aria-pressed=true] { border-color: var(--brand-purple); background: var(--soft); position: relative; } .compare [aria-pressed=true]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; background: var(--brand-purple); }
+.compare legend { margin-bottom: 8px; }

@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Marcus · Remastered</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 46%,#351456,#10051f 76%);color:white;font:16px system-ui;min-height:100dvh;display:grid;place-items:center}
+main{width:min(1120px,96vw,calc((100dvh - 154px)*1.7778));min-width:min(96vw,480px)}
+header,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:12px 0}
+header strong{letter-spacing:.13em;font-size:13px}header b{font-size:12px;color:#edc080;letter-spacing:.16em}
+button{color:white;background:#2d1746;border:1px solid #80619e;font:600 14px system-ui;min-height:44px;padding:0 15px;border-radius:12px;cursor:pointer;touch-action:none;user-select:none}
+button:active{transform:scale(.97);background:#5200ff}button:focus-visible{outline:3px solid #ffd783;outline-offset:3px}
+#stage{position:relative;isolation:isolate;border-radius:14px;overflow:hidden;outline:1px solid #977899}
+canvas{display:block;width:100%;image-rendering:pixelated}
+#veil{position:absolute;inset:0;display:grid;align-content:center;justify-items:start;padding-left:6%;background:linear-gradient(90deg,#180e32ed,#21103e99 40%,transparent 78%)}
+#veil[hidden]{display:none}
+h1{font:900 clamp(28px,min(7.5vw,12vh),98px)/.86 Georgia,serif;color:#fff4ce;text-shadow:0 .045em #97382d,0 .085em #321532;margin:.17em 0;letter-spacing:-.05em}
+#tag{font:bold clamp(10px,1.25vw,15px) monospace;letter-spacing:.19em;color:#ffda90}
+p{margin:1em 0;max-width:36ch;line-height:1.45;font-size:clamp(12px,1.5vw,18px)}
+#go{background:#fff;color:#260748;border:0;padding:0 24px;font-size:16px}
+#hud{position:absolute;top:3%;left:2%;right:2%;display:flex;justify-content:space-between;pointer-events:none}
+#hud span,#notice{background:#170d30ee;padding:.45em .75em;font:bold clamp(10px,1.45vw,17px) monospace;border-radius:8px}
+#stats{color:#ffdc91}#notice{position:absolute;left:50%;transform:translateX(-50%);bottom:5%;text-align:center;width:max-content;max-width:94%}
+footer{color:#e1d3f0;font-size:14px}kbd{background:#39224e;border:1px solid #795f92;border-radius:5px;padding:3px 6px;color:white}
+.touch{display:none}main:fullscreen{background:#10051f;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}main:fullscreen>*{width:min(98vw,calc((100dvh - 145px)*1.7778))}
+@media(pointer:coarse),(max-width:700px){.touch{display:flex}.keys,header b{display:none}header strong{font-size:10px}button{padding:0 10px}footer{gap:4px}p{margin:.5em 0;max-width:27ch}#veil{padding-left:4%}header,footer{padding:6px 0}.row{gap:5px}}
+@media(max-height:500px) and (orientation:landscape){main,main:fullscreen>*{width:min(100vw,calc((100dvh - 60px)*1.7778));min-width:0}header{display:none}.touch{display:flex}.keys{display:none}h1{font-size:10vh}}
+@media(max-width:480px){#desc{font-size:11px;max-width:23ch}#go{min-height:44px;font-size:13px}h1{font-size:26px}#tag{font-size:9px}#hud span{padding:4px}#notice{font-size:10px}}
+#veil.talk{background:linear-gradient(90deg,#140c2bf5,#251538cf 66%,#25153855);padding:4%;align-content:center}
+#veil.talk h1{font-size:clamp(17px,3.8vw,42px);line-height:1.1;letter-spacing:0;max-width:29ch;text-shadow:none}
+#veil.talk p{max-width:48ch;margin:.5em 0 1em}
+#veil.talk #tag{font-size:clamp(10px,1.3vw,16px)}
+@media(max-width:480px){#veil.talk p{font-size:12px}#veil.talk h1{max-width:28ch}}
+</style>
+<main id="box">
+<header><strong>⚑ &nbsp; GAMES IN DE KLAS</strong><b>SUPER MARCUS · REMASTERED</b><div class="row"><button id="sound">Geluid uit</button><button id="full">Volledig scherm</button></div></header>
+<div id="stage"><canvas width="480" height="270" aria-label="Super Marcus, platformspel in Romeins Gent"></canvas>
+<div id="hud"><span id="stats"></span><span id="place"></span></div><div id="notice" role="status" hidden></div>
+<div id="veil"><div id="tag"></div><h1 id="title"></h1><p id="desc"></p><button id="go">Start spel</button></div></div>
+<footer><div class="keys"><kbd>←</kbd> <kbd>→</kbd> Bewegen &nbsp; <kbd>A</kbd> Springen &nbsp; <kbd>B</kbd> Werpen &nbsp; <kbd>Esc</kbd> Pauze</div>
+<div class="row touch"><button data-key="ArrowLeft" aria-label="Links">◀</button><button data-key="ArrowRight" aria-label="Rechts">▶</button></div>
+<div class="row"><button id="pause">Pauze</button><button id="reset">Herstart</button></div>
+<div class="row touch"><button data-key="KeyA">A ↑</button><button data-key="KeyB">B ➵</button></div></footer>
+</main>
+<script>// Pixel atelier. Every pose is drawn once on a 64 by 64 grid, feet at (32,60).
+// Opaque pixels have a one-pixel silhouette. Internal outlines are hand placed.
+const sheet = (() => {
+ const ink={k:'21162e',K:'39253d',b:'463559',m:'726090',s:'8da2bf',i:'c2d7e5',w:'fff9e4',
+ a:'703338',d:'ac5131',o:'e98738',g:'ffbf48',y:'ffeb8b',r:'851a3d',R:'d12939',v:'ff5541',
+ f:'a95244',p:'ef9760',h:'ffd397',u:'145272',t:'209498',l:'7ef4cc',q:'553078',z:'ae69cb'};
+ const frames={},N=64;let pixels,origin;
+ function put(x,y,color){x=Math.round(x)+32;y=Math.round(y)+origin;
+  if(x<=0||x>=63||y<=0||y>=63)throw Error('sprite outside frame '+x+','+y);
+  pixels[y*N+x]=color;
+ }
+ function box(x,y,w,h,col){for(let j=0;j<h;j++)for(let i=0;i<w;i++)put(x+i,y+j,col)}
+ function stroke(x,y,X,Y,size,col){
+  const n=Math.max(Math.abs(X-x),Math.abs(Y-y),1),r=size>>1;
+  for(let i=0;i<=n;i++)box(x+(X-x)*i/n-r,y+(Y-y)*i/n-r,size,size,col)
+ }
+ function stamp(x,y,rows){rows.forEach((s,j)=>[...s].forEach((col,i)=>{if(col!=='.')put(x+i,y+j,col)}))}
+ function frame(name,fn){
+  origin=/^(pila|missile|fire)/.test(name)?32:60;
+  pixels=Array(N*N).fill('');fn();
+  const a=document.createElement('canvas');a.width=a.height=N;const g=a.getContext('2d');
+  for(let j=0;j<N*N;j++){
+   let col=pixels[j];
+   if(!col&&(pixels[j+1]||pixels[j-1]||pixels[j+N]||pixels[j-N]))col='k';
+   if(col){if(!ink[col])throw Error(col);g.fillStyle='#'+ink[col];g.fillRect(j%N,j>>6,1,1)}
+  }
+  frames[name]=a;
+ }
+ const gait=[
+  [-5,-5,-9,-1, 5,-6, 7,0,0],[-5,-5,-8,-3, 3,-5, 4,0,0],
+  [-2,-6,-6,-5, 1,-5, 0,0,1],[3,-7,0,-4,-2,-6,-4,0,2],
+  [5,-6,7,0,-5,-5,-9,-1,0],[3,-5,4,0,-5,-5,-8,-3,0],
+  [1,-5,0,0,-2,-6,-6,-5,1],[-2,-6,-4,0,3,-7,0,-4,2]
+ ];
+ const idle=[-3,-5,-5,0,3,-5,4,0,0];
+ function legs(p,Y,enemy=false){
+  for(let n=0;n<2;n++){
+   const [kx,ky,x,y]=p.slice(n*4,n*4+4),hip=n?2:-2;
+   stroke(hip,Y,kx,ky,5,'k');stroke(kx,ky,x,y-2,4,'k');
+   stroke(hip,Y,kx,ky,3,n?'p':'f');stroke(kx,ky,x,y-2,2,n?'d':'a');
+   box(x-1,y-3,3,3,'a');box(x-1,y-1,5,1,'k');box(x,y-2,3,1,n?'o':'d');
+   if(n)box(kx-1,ky,3,1,enemy?'i':'g');
+  }
+ }
+ function shield(x,y){
+  stamp(x,y,[
+   '.ggyyyyg.','yovvvvRgo','gvRRRRrgo','gRyRRyRgo','gRRggRRgo','gRrkkrrgo',
+   'gykowgkyo','gRkggokgo','gRrkkrrgo','gRRggRRgo','gRyRRyRgo','gRRRRrrgo','ogrRRrrgo','.ogggggd.'
+  ]);
+ }
+ function roman(p,lean,wind,arm=0){
+  const y=-11-p[8],x=lean;
+  // Cloth trails backwards from the shoulder. The leather skirt covers hip joints.
+  for(let j=0;j<10;j++){
+   const X=x-5-Math.floor(j*(.45+wind*.14));
+   box(X,y-8+j,5,1,'r');box(X,y-8+j,2,1,j<8?'R':'o');
+  }
+  legs(p,y);
+  stamp(x-6,y-9,['...rrrrrrr..','..iwwiisbb..','.isiiissbk..','..bmmmmmbk..',
+   '..iiisssbk..','..bsmmmbbk..','..ssssiibk..','..aaaaagak..','.kgddogdddk.',
+   '.aodadadada.','dadadadadad.','gagagagagag.']);
+  // Red horsehair crest, brass mount and silver cheek guards.
+  stamp(x-6,y-18,['...ggooo...','..wiwwiisb.','.iwiiisssbb','.iissssssbb',
+    'gyyyyggggggg','osbkkkppppp.','osaibfhkkhp.','osbisfpkkphh',
+    '.aibsffpppf.','..sbbkaaff..','...krvvrrr..']);
+  stamp(x-5-wind,y-23,['....vvvvv..','..vvRRRRRv.','.vRRRrrRRRr','vRRrr..rrr.','Rrr....go..','rr.....do..']);
+  if(wind)stroke(x+2-wind,y-19,x+1,y-18,2,'o');
+  const end=arm?x+arm:x-7;
+  if(arm){
+   stroke(x-4,y-8,end,y-10,5,'k');stroke(x-4,y-8,end,y-10,3,'p');
+   box(end-4,y-12,3,4,'a');box(end-3,y-12,1,4,'g');box(end,y-11,3,3,'h');box(x,y-11,4,1,'h');
+  }else{
+   stroke(x-4,y-7,end,y-3,4,'f');box(end-1,y-4,4,2,'g');box(end-1,y-2,3,2,'p');
+  }
+  stamp(x-7,y-10,['.iwii.','iisssb','smmmbb','kggggk']);
+  shield(x+(arm?-2:3),y+(arm?-4:-7));
+ }
+ for(let i=0;i<8;i++)frame('run'+i,()=>roman(gait[i],2,[2,2,1,1,2,2,3,3][i]));
+ for(let i=0;i<4;i++)frame('idle'+i,()=>roman([...idle.slice(0,8),i===2?1:0],0,[0,1,1,0][i]));
+ frame('rise',()=>roman([-4,-6,-7,-3,5,-9,4,-5,1],1,2));
+ frame('fall',()=>roman([-5,-5,-6,0,4,-7,7,-4,0],0,1));
+ frame('land',()=>roman([-5,-4,-6,0,6,-5,4,0,-3],3,1));
+ frame('hurt',()=>roman(idle,-3,0));
+ for(const [k,reach] of [14,11,6].entries()){
+  frame('throw'+k,()=>roman(idle,2,2,reach));
+  frame('air'+k,()=>roman([-4,-6,-7,-3,5,-9,4,-5,1],1,2,reach));
+ }
+ // The axe is drawn along its handle with a bright edge and a gold socket.
+ function axe(x,y,X,Y,big){
+  const size=big?7:5,dx=X-x,dy=Y-y,len=Math.hypot(dx,dy);
+  stroke(x,y,X,Y,4,'k');stroke(x,y,X,Y,2,'d');stroke(x,y,X,Y,1,'o');
+  for(let j=-size;j<=size;j++)for(let i=-size;i<=size;i++){
+   if(Math.abs(i)>size*.43+Math.abs(j)*.57)continue;
+   const a=Math.abs(j);
+   box(X+(dx*i-dy*j)/len,Y+(dy*i+dx*j)/len,2,2,a>=size-1?'w':a>=size-2?'i':i<0?'b':'s')
+  }
+  box(X-1,Y-2,4,5,'a');box(X,Y-2,2,4,'g');put(X,Y-2,'y')
+ }
+ function raider(p,phase){
+  const y=-11-p[8],x=phase===2?3:0;
+  legs(p,y,true);
+  stamp(x-6,y-11,['..iiiiisss..','.wssssiissb.','siibbppsisb.',
+   '.bmppppppfb.','..phhppapf..','..pppaaapf..','..faaaappf..','..aaapppff..',
+   '..uuuuuguk..','.utuuouuuu.','.uuttuuutu.','ubuuubuuubu']);
+  stamp(x-4,y-18,['..siiiss.','.iwiiissb','isssssssbb','sggggggggg',
+   'bmbpppppf.','bsbpkphkp.','bsbpkphkph','.mbadapdd.',
+   '..addrdda.','...aadaaa.','....aaa...']);
+  const [hx,hy,tx,ty]=[[5,-9,11,-18],[6,-11,11,-22],[7,-6,15,-5]][phase];
+  stroke(x-5,y-8,hx,y+hy,4,'f');stroke(x-5,y-9,hx,y+hy,2,'p');
+  axe(hx-2,y+hy+2,tx,y+ty,false);box(hx-1,y+hy,4,3,'h');
+  stamp(x-8,y-10,['.wwii.','wiissb','isbsmb','.b.mb.'])
+ }
+ for(let i=0;i<8;i++)frame('guard'+i,()=>raider(gait[i],0));
+ frame('raise',()=>raider(idle,1));frame('swing',()=>raider(idle,2));
+ function chief(phase,i){
+  const rush=phase===2,wind=phase===1, x=rush?3:wind?-3:0;
+  const y=-16+(wind?4:rush?2:0)-(i%2);
+  const a=rush?gait[i*2]:idle;
+  for(const n of [0,1]){
+   const j=n*4,X=a[j+2]*1.6,Y=a[j+3];
+   stroke(n?6:-6,y,X,Y-4,8,'k');stroke(n?6:-6,y,X,Y-4,6,n?'p':'f');
+   box(X-3,Y-7,7,6,'a');box(X-3,Y-7,7,2,'g');box(X-3,Y-3,9,3,'K');box(X-2,Y-3,6,1,'d')
+  }
+  for(let j=0;j<16;j++){
+   const w=10-Math.floor(j/5);
+   box(x-w,y-17+j,w*2,1,j<3?'f':'p');
+   box(x-w,y-17+j,3,1,'f');box(x+1,y-14+j,1,1,'f');
+  }
+  stroke(x-8,y-16,x+6,y-4,4,'a');stroke(x-8,y-17,x+6,y-5,1,'o');
+  box(x-10,y-4,21,5,'K');box(x-2,y-4,6,5,'g');box(x,y-3,3,3,'a');
+  for(let j=-9;j<=9;j+=4){box(x+j,y,4,5,'k');box(x+j,y,3,4,'u');box(x+j,y,1,3,'t')}
+  box(x-6,y-11,5,1,'f');box(x+3,y-11,4,1,'f');
+  box(x+3,y-14,4,1,'h');box(x-9,y-14,2,2,'h');
+  // Ivory horns flank the steel crown.
+  for(const side of [-1,1]){
+   stroke(x+side*6,y-24,x+side*13,y-25,5,'o');
+   stroke(x+side*7,y-25,x+side*13,y-26,3,'y');
+   stroke(x+side*13,y-26,x+side*16,y-30,3,'w');box(x+side*16,y-32,1,3,'w')
+  }
+  stamp(x-6,y-30,['.....ggg.....','...isiysisb..','..iissiysmsb.','.iisssgyssmbb',
+   '.issssgyssmbb','issmmmgymmmmb','bgggggyyggggo','bmbfppgoppffb',
+   'bmbkkpgoffkkb','bmbwykpppkywb','bsbffphhhpffa','bsadadpppadda',
+   '.addaaddaaada','..aaddddadda.','..adaaaaadaa.','...aadaddaa..','...aadaada...','....aaada....','......aa.....']);
+  stroke(x-10,y-14,x-14,y-5,6,'f');box(x-17,y-8,7,4,'K');box(x-17,y-8,7,1,'g');
+  const hand=wind?[9,-20]:rush?[14,-11]:[14,-10];
+  stroke(x+7,y-14,hand[0],y+hand[1],6,'p');
+  if(wind)axe(5,y-13,17,y-34,true);
+  else if(rush)axe(7,y-10,20,y-12,true);
+  else axe(12,y-3,18,y-25,true);
+  box(hand[0]-2,y+hand[1]-2,5,5,'f');box(hand[0]-2,y+hand[1]-2,5,3,'h');
+  stamp(x-15,y-20,['..wwiwwwii.','.wiisiissib','wiississsmb','isibssbbsb.','.sb.bb..b..']);
+ }
+ for(let i=0;i<4;i++){frame('chief'+i,()=>chief(0,i));frame('charge'+i,()=>chief(2,i))}
+ frame('wind',()=>chief(1,0));
+ // Cloaked oracle and senator in the purple-bordered toga.
+ for(let i=0;i<4;i++){
+  frame('oracle'+i,()=>{
+   const y=-30+(i===2?1:0);
+   for(let j=0;j<29;j++){
+    const w=4+Math.floor(j*.25);
+    box(-w,y+j,2*w,1,'q');box(-w,y+j,2,1,'z');box(w-3,y+j,2,1,'b');
+   }
+   stamp(-6,y,['...zziiz...','..zqqqqzz..','.zqkkkkkqz.','zqkkkkkkkqz','zqklkkklkqz','zqkkkkkkkqz','.zqkkkkkqz.','..qqkkkqq..','...ogygo...']);
+   stroke(-4,y+12,1,y+17,3,'z');stroke(5,y+13,1,y+17,3,'b');
+   box(-6,-4,12,2,'o');box(-2,y+14,5,4,'t');box(-1,y+13,3,3,'l');put(0,y+13,'w');
+   put(5,y+11-i,'y');put(-4,y+13-i,'w');
+  });
+  frame('lord'+i,()=>{
+   const y=-30+(i===2?1:0);
+   box(-5,-4,4,4,'a');box(2,-4,4,4,'a');
+   stamp(-6,y,['..iwwwwi..','.wiihhhii.','.isspppsi.','.sihkkpkh.','.sippfppph','..iwiiiiw.','..swiwwis.','...siwis..']);
+   for(let j=0;j<7;j++)box(-6+j%2,y+1+j,2,1,'g');
+   for(let j=0;j<19;j++){let w=5+Math.floor(j/7);box(-w,y+8+j,w*2,1,'i');box(0,y+8+j,4,1,'w');box(-w,y+8+j,2,1,'q')}
+   stroke(-4,y+9,4,y+18,3,'q');box(-5,y+9,3,3,'g');box(-7,y+24,14,1,'g');
+   stroke(6,y+11,10,y+15,3,'p');box(10,-29,2,29,'a');box(9,-30,4,4,'g');put(10,-30,'y')
+  })
+ }
+ frame('missile',()=>stamp(-11,-2,['..................i...','ggygooooooooooooswwwi.','aaadaaaaaaaaaaaabssssi','..................s...']));
+ for(let i=0;i<8;i++){
+  frame('pila'+i,()=>{
+   const w=[7,6,4,2,1,2,4,6][i];
+   for(const d of [-1,1]){
+    stroke(-w*d,8,w*d,-6,3,'a');stroke(-w*d,8,w*d,-6,1,'g');
+    box(w*d-1,-9,3,5,'s');box(w*d,-10,1,5,'w');box(-w*d-1,7,3,2,'o')
+   }
+   box(-2,-1,5,3,'R');box(-1,0,3,1,'y');
+   if(i<3)stamp(7,-12+i,['.y.','ywy','.y.'])
+  });
+  frame('fire'+i,()=>{
+   for(let j=0;j<19;j++){
+    const w=Math.round(j<13?1+j*.53:Math.sqrt(49-(j-12)**2));
+    const x=Math.round(Math.sin(i*.785+j*.55)*(18-j)*.19);
+    box(x-w,j-10,w*2,1,'R');if(w>=3)box(x-w+1,j-10,w*2-2,1,'o');
+    if(j>=8&&j<18)box(x-2,j-10,4,1,'y')
+   }
+   box(-1,2,3,4,'w');put(5,-9+i%3,'g')
+  })
+ }
+ // Stagger, drop the axe, buckle to a knee, fall and settle.
+ // All poses share a fixed ground line, including the detached weapon.
+ for(let phase=0;phase<5;phase++){
+  frame('guardDown'+phase,()=>{
+   const x=[-2,-4,-6,-10,-12][phase],y=[-28,-23,-17,-11,-9][phase];
+   const hip=phase<2?-10:-5;
+   stroke(-2,hip,phase<2?-6:-1,-2,4,'a');
+   stroke(1,hip,7,-2,4,'d');box(6,-2,6,2,'K');
+   stroke(0,hip,x,y+7,7,'f');stroke(0,hip,x,y+6,4,'p');
+   stroke(x-2,y+7,x-3,Math.min(-2,y+14),3,'f');
+   box(-4,hip-2,9,5,'u');box(-3,hip-2,6,1,'g');
+   stamp(x-4,y,['..iwwis..','.iwisssb.','isssssss.','sgggggggg','bspppppp.','bsfkkpkh.','.bdaappp.','..adada..','...aaa...']);
+   const ax=[9,14,18,20,20][phase],ay=[-26,-19,-10,-7,-6][phase];
+   axe(ax-10,[-13,-11,-5,-4,-4][phase],ax,ay,false);
+  });
+  frame('chiefDown'+phase,()=>{
+   const x=[-2,-4,-7,-10,-12][phase],y=[-42,-34,-26,-18,-13][phase];
+   const hip=[-16,-11,-8,-6,-6][phase];
+   stroke(-5,hip,-9,-3,6,'a');stroke(5,hip,12,-4,7,'f');
+   box(9,-4,10,4,'K');box(10,-5,7,2,'g');
+   stroke(0,hip,x,y+9,13,'f');stroke(1,hip,x+2,y+8,9,'p');
+   stroke(x-6,y+9,x-8,Math.min(-4,y+19),5,'f');
+   stroke(x+6,y+9,9,Math.min(-4,y+17),5,'p');
+   stroke(x-5,y+9,5,hip,3,'a');
+   box(-6,hip-2,13,6,'u');box(-6,hip-2,13,2,'K');box(0,hip-2,3,3,'g');
+   for(const side of [-1,1]){
+    stroke(x+side*5,y+2,x+side*11,y,3,'y');
+    stroke(x+side*11,y,x+side*14,y-4,2,'w')
+   }
+   stamp(x-6,y-3,['....iggsi...','..iiigysisb.','.iissgyssmbb','issmmgymmmmb','bgggggyygggo','bmbffgpoppfb','bmbkkppppkkb','bsbffphhhpfa','bsadadpppada','.addaaddaaa.','..aaddddada.','...aadaada..','....aaada...']);
+   axe(9,[-15,-14,-8,-6,-5][phase],18,[-32,-25,-14,-10,-8][phase],true);
+  })
+ }
+ return frames;
+})();
+function sprite(name,x,y,dir=1,scale=1){
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(dir*scale,scale);
+ c.drawImage(sheet[name],-32,/^(pila|missile|fire)/.test(name)?-32:-60);c.restore()
+}
+
+
+// Hand-painted pixel-art vista for Super Marcus: Roman Ghent.
+// Logical canvas: 480 × 270. All scenery is drawn in integer pixel rectangles.
+(function (root) {
+  function drawVista(c, camX, camY, time, level) {
+    c.save();
+    c.imageSmoothingEnabled = false;
+    camX = Number(camX) || 0;
+    camY = Number(camY) || 0;
+    time = Number(time) || 0;
+    level = Math.max(0, Number(level) || 0);
+    var shift = (level * 29) % 80;
+    var sky = c.createLinearGradient(0, 0, 0, 270);
+    sky.addColorStop(0, ['#f4a45f','#649dc6','#7c559d','#a04766','#211641'][level]);
+    sky.addColorStop(.44, ['#f7c37a','#ffdf97','#ffaca2','#ff8660','#864979'][level]);
+    sky.addColorStop(1, '#e78c70');
+    c.fillStyle = sky; c.fillRect(0, 0, 480, 270);
+
+    function rect(x, y, w, h, color) {
+      c.fillStyle = color; c.fillRect(Math.floor(x), Math.floor(y), Math.ceil(w), Math.ceil(h));
+    }
+    function cloud(x, y, s, color) {
+      x = Math.floor(x); y = Math.floor(y); s = Math.floor(s);
+      rect(x + 5*s, y, 7*s, 2*s, color); rect(x + 2*s, y + 2*s, 14*s, 3*s, color);
+      rect(x, y + 5*s, 19*s, 2*s, color); rect(x + 4*s, y + 7*s, 11*s, s, color);
+      rect(x + 2*s, y + 8*s, 3*s, s, '#eaa071');
+    }
+    // Fine, stationary haze bands establish the sunset depth.
+    rect(0, 77, 480, 2, '#f9ce8a'); rect(0, 101, 480, 1, '#f9bc7e');
+    if(level===4)for(let k=0;k<65;k++)rect(k*133%480,k*k*41%112,1,1,'#fbebc5');
+    // Sun halo and stepped disc.
+    c.globalAlpha = .16; rect(326, 38, 70, 70, '#fff2b0'); rect(334, 30, 54, 86, '#fff2b0'); c.globalAlpha = 1;
+    rect(339, 42, 42, 4, '#fff0b0'); rect(333, 46, 54, 4, '#fff0b0');
+    rect(329, 50, 62, 24, '#ffe9a1'); rect(333, 74, 54, 8, '#ffe9a1');
+    rect(339, 82, 42, 4, '#ffe9a1'); rect(346, 86, 28, 3, '#ffe9a1');
+    rect(333, 56, 54, 2, '#fff6c1');
+    cloud((35 - camX*.025 + time*2) % 590 - 60, 38, 2, '#f8d49a');
+    cloud((205 - camX*.018 - time) % 570 - 40, 66, 1, '#f9d99f');
+    cloud((425 - camX*.02 + time*.7) % 610 - 50, 26, 1, '#f8d49a');
+
+    // Far hills: broad stepped violet silhouettes, with light ridge pixels.
+    var far = '#8d668c', farLight = '#aa7890', mid = '#695477';
+    for (var i = -1; i < 8; i++) {
+      var hx = Math.floor(i*190 - camX*.10 - shift);
+      rect(hx, 151, 34, 8, far); rect(hx+34, 143, 28, 8, far); rect(hx+62, 135, 22, 8, far);
+      rect(hx+84, 129, 18, 6, farLight); rect(hx+102, 135, 22, 8, far);
+      rect(hx+124, 143, 25, 8, far); rect(hx+149, 151, 40, 8, far);
+      rect(hx+91, 135, 3, 2, '#ddb08e');
+    }
+    // Terraced middle distance and tiny cypress markers.
+    for (i = -1; i < 5; i++) {
+      var mx = Math.floor(i*245 - camX*.20 + shift);
+      rect(mx, 177, 245, 24, mid); rect(mx+16, 171, 124, 6, '#806181');
+      rect(mx+51, 165, 3, 12, '#32485a'); rect(mx+48, 169, 9, 8, '#32485a');
+      rect(mx+184, 162, 4, 15, '#36495a'); rect(mx+180, 168, 12, 9, '#36495a');
+    }
+
+    // Distant city roofs and warm lit windows.
+    var cityShift = Math.floor(-camX*.30);
+    for (i = -1; i < 8; i++) {
+      var bx = i*132 + cityShift;
+      rect(bx, 193, 38, 19, '#8e5861'); rect(bx+4, 187, 30, 6, '#a35f61');
+      rect(bx+10, 182, 3, 11, '#b36b63'); rect(bx+21, 189, 4, 9, '#b36b63');
+      rect(bx+45, 198, 29, 14, '#765363'); rect(bx+51, 193, 16, 5, '#986064');
+      rect(bx+9, 198, 3, 4, '#f6c477'); rect(bx+24, 199, 3, 4, '#f6c477');
+    }
+
+    // Aqueduct: repeated arches against the dusky city, with crisp capstones.
+    var aqx = Math.floor(-camX*.42) % 76;
+    for (i = -1; i < 8; i++) {
+      var ax = aqx + i*76;
+      rect(ax, 174, 76, 8, '#c88768'); rect(ax+2, 173, 72, 3, '#e0a071');
+      rect(ax+4, 182, 7, 42, '#bd795f'); rect(ax+65, 182, 7, 42, '#bd795f');
+      rect(ax+11, 185, 54, 29, '#704e66'); rect(ax+17, 185, 42, 4, '#d18a69');
+      rect(ax+14, 189, 5, 25, '#8d5c61'); rect(ax+57, 189, 5, 25, '#8d5c61');
+      rect(ax+4, 217, 68, 4, '#a96d5e');
+    }
+
+    // Villa compound, parallax at middle depth: warm walls and tiled roofs.
+    var vx = Math.floor(300 - camX*.52 + shift + (level===3 ? 540 : 0));
+    rect(vx-34, 198, 134, 31, '#d59a70'); rect(vx-29, 202, 124, 23, '#e5b27b');
+    rect(vx-25, 193, 118, 5, '#b96d58'); rect(vx-20, 188, 108, 5, '#c77a5d');
+    rect(vx-14, 184, 96, 4, '#d78b62'); rect(vx-8, 180, 84, 4, '#e19a68');
+    rect(vx+2, 176, 64, 4, '#c87959'); rect(vx+9, 172, 50, 4, '#d8875e');
+    rect(vx+18, 168, 32, 4, '#e49a68'); rect(vx+26, 164, 16, 4, '#e9a16d');
+    // Roof tile rhythm.
+    for (i = 0; i < 12; i++) rect(vx-25+i*9, 194, 4, 2, i%2 ? '#e5a170' : '#f0b27a');
+    // Temple portico, four pale columns, deep door and pediment.
+    rect(vx+2, 198, 65, 5, '#f0cf9a'); rect(vx+8, 203, 5, 21, '#f5d6a0');
+    rect(vx+22, 203, 5, 21, '#f5d6a0'); rect(vx+42, 203, 5, 21, '#f5d6a0');
+    rect(vx+57, 203, 5, 21, '#f5d6a0'); rect(vx+5, 224, 59, 4, '#f0cf9a');
+    rect(vx+30, 207, 11, 18, '#76515a'); rect(vx+33, 210, 5, 15, '#503f53');
+    rect(vx-2, 196, 70, 3, '#fff0bd');
+    // Cypress silhouettes around the villa and foreground edge.
+    function cypress(x, base, h, col) {
+      var y = base-h;
+      rect(x+5, y, 3, 5, col); rect(x+3, y+5, 7, 7, col); rect(x+1, y+12, 11, 9, col);
+      rect(x, y+21, 13, Math.max(5,h-21), col); rect(x+5, base-5, 3, 5, '#493d50');
+      rect(x+2, y+15, 2, 12, '#587063');
+    }
+    cypress(vx-42, 229, 48, '#354b50'); cypress(vx+82, 230, 57, '#2d454d');
+    cypress(Math.floor(40-camX*.64), 246, 94, '#263e49');
+    cypress(Math.floor(443-camX*.66), 249, 112, '#253b47');
+
+    // Foreground atmospheric ridge only; no gameplay platform geometry.
+    rect(0, 240, 480, 30, '#38444f'); rect(0, 246, 480, 5, '#475055');
+    rect(0, 258, 480, 2, '#65535a'); rect(12, 240, 31, 4, '#4d5053');
+    rect(157, 241, 53, 3, '#4a4b52'); rect(361, 239, 35, 4, '#4a4b52');
+    c.restore();
+  }
+  root.drawVista = drawVista;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+function hero(){
+ let pose='idle'+(reduced?0:Math.floor(t*4)%4);
+ if(Math.abs(p.vx)>10)pose='run'+Math.floor(p.stride/7)%8;
+ if(p.landed>0&&!reduced)pose='land';
+ if(!p.ground)pose=p.vy<0?'rise':'fall';
+ const throwing=p.cd>.08;
+ if(throwing)pose=(p.ground?'throw':'air')+(p.cd>.19?0:p.cd>.13?1:2);
+ if(p.inv>1.19)pose='hurt';
+ c.save();c.globalAlpha=p.inv>0?.73:1;
+ sprite(pose,p.x,p.y,throwing?p.throwDir:p.dir);c.restore()
+}
+function actors(){
+ const beat=reduced?0:Math.floor(t*9)%8;
+ for(const a of items)if(!a.gone){
+  const y=a.y+(reduced?0:Math.sin(t*4+a.x)*2);
+  sprite('pila'+beat,a.x,y)
+ }
+ for(const e of mobs){
+  const dist=(p.x-e.x)*e.dir;
+  let pose='guard'+Math.floor(e.stride/4)%8;
+  if(Math.abs(p.y-e.y)<30&&dist>=0&&dist<46)pose=dist>21?'raise':'swing';
+  if(e.dead)defeatPose(e,false);
+  else sprite(pose,e.x,e.y,e.dir)
+ }
+ for(const f of flames){
+  if(!reduced)for(let k=1;k<5;k++)rect(f.x+Math.round(Math.sin(t*12+k)*4),f.y-6-k*3,2,3,k%2?'#ff8b23':'#ffe680');
+  sprite('fire'+beat,f.x,f.y)
+ }
+ if(boss?.dead)defeatPose(boss,true);
+ else if(boss){
+  const wind=boss.clock>=1.6&&boss.clock<=2.1,charging=boss.clock>2.1&&boss.clock<2.8;
+  const pose=wind?'wind':charging?'charge'+Math.floor(t*14)%4:'chief'+(reduced?0:Math.floor(t*3)%4);
+  c.save();c.globalAlpha=boss.inv>0?.65:1;sprite(pose,boss.x,boss.y,boss.dir);c.restore();
+  for(let i=0;i<3;i++)rect(boss.x-16+i*11,boss.y-60,9,4,i<boss.hp?'#ff2943':'#43233b');
+  if(wind){
+   rect(boss.x-2,132,5,10,'#de1535');rect(boss.x-2,145,5,4,'#de1535');
+   for(let i=0;i<22;i++)rect(boss.x+boss.dir*i*15,209,8,3,'#ff2442')
+  }
+ }
+ for(const s of shots)sprite('missile',s.x,s.y,s.dir);
+ hero();
+}
+
+function defeatPose(enemy,chief){
+ const age=t-enemy.down,duration=chief?2.1:1.15;
+ if(age>=duration)return;
+ const progress=age/duration;
+ const frame=reduced?4:progress<.11?0:progress<.23?1:progress<.38?2:progress<.52?3:4;
+ c.save();
+ c.globalAlpha=Math.min(1,(1-progress)*5);
+ sprite((chief?'chiefDown':'guardDown')+frame,enemy.x,enemy.y,enemy.dir);
+ if(!reduced&&progress>.43&&progress<.75){
+  for(let i=0;i<5;i++){
+   const k=(progress-.43)*35;
+   rect(enemy.x+(i-2)*(5+k),enemy.y-2-Math.sin(k*.28)*(2+i%3),3,2,'#ffde99')
+  }
+ }
+ c.restore()
+}
+
+"use strict";
+const $=id=>document.getElementById(id),c=document.querySelector("canvas").getContext("2d");
+c.imageSmoothingEnabled=false;
+function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const levels=[
+ ["Ganda","Cape aquilam! · Bereik de adelaar.",[208,180,205,158,183,142,184,158],[3,6],[]],
+ ["Het orakel","Audi oraculum! · Luister naar het orakel.",[218,186,148,191,148,113,160,197,158],[2,5,7],[]],
+ ["Blandijnberg","Exsili! · Spring over het vuur.",[220,185,142,105,159,204,163,129,94],[3,6],[1,4,7]],
+ ["De villa","Serva Blandium! · Red Blandius.",[203,151,192,147,104,161,206,151,108,156],[2,4,6,8],[1,3,7]],
+ ["De veldheer","Cave! · Ontwijk de aanval en werp drie speren.",[213],[],[]]
+];
+let mode="intro",level=0,score=0,baseScore=0,p,plats,mobs,shots,items,flames,particles,goal,spawn,cam,t,boss,checkpoint,oracle,keys={},jump=0,toast=0,ctx,muted=true;
+const oracleLines={
+ 1:[
+  ["Marcus","Quis hic vivit?","Wie woont hier?"],
+  ["Oraculum","Paulum consilii tibi do, Marce …","Ik geef je wat raad, Marcus …"],
+  ["Oraculum","1. Ascensus monte Blandinio periculosus est.","De beklimming van de Blandijnberg is gevaarlijk."],
+  ["Oraculum","Mitte in caput barbari pila!","Werp je speren naar het hoofd van de barbaar!"],
+  ["Oraculum","2. Soli meo obstas! Decede!","Je staat in mijn zon! Ga weg!"]
+ ],
+ 2:[
+  ["Marcus","Tu rursum?","Jij alweer?"],
+  ["Oraculum","Mons altissimus est. Exsili!","De berg is heel hoog. Spring!"]
+ ]
+};
+let conversation=[],lineIndex=0;
+function dialogue(lines){
+ conversation=lines;lineIndex=0;showLine()
+}
+function showLine(){
+ const [who,latin,nl]=conversation[lineIndex];
+ panel("talk",who+" · "+(lineIndex+1)+"/"+conversation.length,latin,nl,lineIndex+1===conversation.length?"Verder spelen":"Volgende →")
+}
+function tone(freq,duration=.11,end=freq){
+ if(muted||!ctx)return;
+ const o=ctx.createOscillator(),v=ctx.createGain(),now=ctx.currentTime;
+ o.type="triangle";o.frequency.value=freq;o.frequency.exponentialRampToValueAtTime(end,now+duration);
+ v.gain.setValueAtTime(.14,now);v.gain.exponentialRampToValueAtTime(.001,now+duration);
+ o.connect(v);v.connect(ctx.destination);o.start();o.stop(now+duration);
+}
+function tell(msg,seconds=2){$("notice").textContent=msg;toast=seconds}
+function burst(x,y,col){
+ if(reduced)return;
+ for(let i=0;i<12;i++)particles.push({x,y,vx:Math.cos(i*2.4)*65,vy:-35+Math.sin(i*2.4)*60,life:.42,col});
+}
+function panel(state,tag,title,desc,btn){
+ mode=state;keys={};jump=0;$("veil").className=state;
+ $("veil").hidden=false;$("tag").textContent=tag;$("title").innerText=title;
+ $("desc").textContent=desc;$("go").textContent=btn;$("pause").textContent=state==="pause"?"Verder":"Pauze";
+ $("go").focus({preventScroll:true});
+}
+function load(n){
+ level=n;cam=0;t=0;toast=0;jump=0;checkpoint=false;oracle=false;
+ mobs=[];items=[];flames=[];particles=[];shots=[];boss=null;
+ const [name,msg,heights,guards,fires]=levels[n];
+ let x=0;
+ plats=heights.map((y,i)=>{
+  const w=n===4?480:i===0?153:i===heights.length-1?145:guards.includes(i)?128:112;
+  const r={x,y,w};x+=w+36+((i*13+n*7)%29);
+  if(i<heights.length-1)items.push({x:r.x+(i?18:108),y:y-14});
+  if(guards.includes(i))mobs.push({x:r.x+76,y,dir:-1,stride:0,home:r});
+  if(fires.includes(i))flames.push({x:r.x+w+16,y:0,base:y});
+  return r;
+ });
+ goal={x:plats.at(-1).x+plats.at(-1).w-42,y:heights.at(-1)};
+ spawn={x:44,y:heights[0]};
+ p={...spawn,vx:0,vy:0,stride:0,dir:1,hp:5,ammo:4,grace:.1,ground:true,inv:0,cd:0};
+ if(n===4){boss={x:406,y:213,dir:-1,hp:3,inv:0,clock:0};items=[{x:238,y:186}]}
+ tell(msg,2.4);
+}
+function start(){
+ if(mode==="play")return;
+ if(mode==="talk"&&++lineIndex<conversation.length){showLine();return}
+ if(mode==="won"){score=baseScore=0;load(0)}
+ if(mode==="lost"){score=baseScore;load(level)}
+ mode="play";$("veil").hidden=true;$("pause").textContent="Pauze";tone(392,.18,784);
+}
+function pause(){
+ if(mode==="pause")start();
+ else if(mode==="play")panel("pause","PAUZE · "+levels[level][0],"Pauze",levels[level][1],"Verder spelen");
+}
+function damage(fall=false){
+ if(mode!=="play"||(!fall&&p.inv>0))return;
+ p.hp--;p.inv=1.35;tone(170,.24,42);
+ if(p.hp<=0){panel("lost","Perdis! Finis ludi! · "+score+" PUNTEN","Herkansing","Probeer dit level opnieuw. Je begint met vijf levens.","Opnieuw spelen");return}
+ if(fall){Object.assign(p,spawn,{vx:0,vy:0,ground:true});cam=Math.max(0,p.x-150)}
+ else {p.vy=-135;p.ground=false}
+}
+function advance(){
+ score+=250;tone(440,.36,1320);baseScore=score;
+ if(level===4)panel("won","VINCIS! · "+score+" PUNTEN","Ganda gered!","Blandius is veilig. Je hebt alle vijf levels uitgespeeld.","Speel opnieuw");
+ else {
+  load(level+1);
+  if(level===4)dialogue([["Vincis! · De veldheer","Ave Marce!","Gegroet, Marcus!"],["De veldheer","Moriturus me salutat!","Hij die gaat sterven, groet mij!"]]);
+  else tell("Vincis! · "+levels[level][1],3)
+ }
+}
+function attack(){
+ if(p.cd>0||boss?.dead)return;
+ if(p.ammo===0){tell("Pila nulla! · Zoek een speer.");return}
+ p.throwDir=p.dir;p.ammo--;p.cd=.28;shots.push({x:p.x,y:p.y-18,dir:p.dir,life:1.2});tone(790,.1,190);
+}
+function step(dt){
+ t+=dt;toast-=dt;p.inv-=dt;p.cd-=dt;
+ if(boss?.dead){
+  p.vy+=740*dt;p.y=Math.min(boss.y,p.y+p.vy*dt);
+  if(p.y===boss.y){p.ground=true;p.vy=0}
+  if(t-boss.down>=2.1)advance();
+  return
+ }
+ const move=Number(!!keys.ArrowRight)-Number(!!keys.ArrowLeft);
+ if(move)p.dir=move;
+ p.vx+=clamp(move*157-p.vx,-dt*1450,dt*1450);
+ if(p.ground)p.grace=.105;else p.grace-=dt;
+ if(jump>0&&p.grace>0){p.vy=-335;p.grace=0;jump=0;p.ground=false;tone(300,.15,820)}
+ jump-=dt;
+ const wasGrounded=p.ground; p.landed=(p.landed||0)-dt;
+ const old=p.y,last=plats.at(-1);
+ if(p.ground)p.stride+=Math.abs(p.vx)*dt;
+ p.x=clamp(p.x+p.vx*dt,9,last.x+last.w-9);p.vy+=740*dt;p.y+=p.vy*dt;p.ground=false;
+ for(const r of plats)if(p.x>r.x-5&&p.x<r.x+r.w+5&&old<=r.y&&p.y>=r.y&&p.vy>=0){
+  if(!wasGrounded)p.landed=.075;
+  p.y=r.y;p.vy=0;p.ground=true;
+  if(!checkpoint&&level<4&&r===plats[Math.floor(plats.length/2)]){
+   checkpoint=true;spawn={x:r.x+13,y:r.y};tell("Checkpoint · Hier hervat je na een val.");tone(640,.16,980)
+  }
+  if(oracleLines[level]&&!oracle&&r===plats[1]){oracle=true;dialogue(oracleLines[level]);return}
+ }
+ cam=clamp(p.x-156,0,last.x+last.w-480);
+ if(p.y>286){damage(true);return}
+ const near=(a,b,w,h)=>Math.abs(a.x-b.x)<w&&Math.abs(a.y-b.y)<h;
+ for(const a of items)if(!a.gone&&near(p,a,16,30)){a.gone=true;p.ammo+=2;score+=25;tone(720,.13,1440);burst(a.x,a.y,"#fff685")}
+ for(const f of flames){f.y=f.base+18-60*Math.sin(t*2.7+f.x);if(near({x:p.x,y:p.y-13},f,13,19))damage()}
+ if(mode!=="play")return;
+ if(boss){
+  boss.inv-=dt;boss.clock=(boss.clock+dt)%3;
+  if(boss.clock<1.6)boss.dir=p.x<boss.x?-1:1;
+  if(boss.clock>2.1&&boss.clock<2.8)boss.x=clamp(boss.x+boss.dir*330*dt,25,455);
+  if(near(p,boss,22,32))damage();
+  if(mode!=="play")return;
+  if(p.ammo===0&&!items.some(a=>!a.gone))items=[{x:p.x<240?390:75,y:189}];
+ }
+ for(const s of shots){
+  s.x+=s.dir*330*dt;s.life-=dt;
+  for(const e of mobs)if(!e.dead&&s.life>0&&near(s,e,17,32)){e.dead=true;e.down=t;tell("Et tu, Marcus?",1.4);s.life=0;score+=100;burst(e.x,e.y-16,"#ffcf65");tone(160)}
+  if(boss&&s.life>0&&near(s,boss,24,44)&&boss.inv>0){s.life=0;tell("Wacht tot de veldheer weer zichtbaar is.",1)}
+  if(boss&&s.life>0&&boss.inv<=0&&near(s,boss,24,44)){
+   s.life=0;boss.hp--;boss.inv=1.5;score+=150;tone(130,.2,65);burst(boss.x,188,"#ffd47d");
+   tell("Et tu, Marcus?",1.9);
+   if(!boss.hp){boss.dead=true;boss.down=t;shots=[];particles=[];p.vx=0;p.cd=0;return}
+  }
+ }
+ shots=shots.filter(s=>s.life>0);
+ for(const e of mobs)if(!e.dead){
+  e.stride+=(32+level*5)*dt;
+  e.x+=e.dir*(32+level*5)*dt;
+  if(e.x<e.home.x+14||e.x>e.home.x+e.home.w-14)e.dir*=-1;
+  if(near(p,e,18,29)){
+   if(p.vy>0&&old<=e.y-16){p.vy=-230;e.dead=true;e.down=t;tell("Et tu, Marce?",1.4);p.ammo++;score+=150;burst(e.x,e.y-20,"#ffdfaa");tone(320,.15,650)}
+   else damage();
+  }
+ }
+ for(const q of particles){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=200*dt;q.life-=dt}
+ particles=particles.filter(q=>q.life>0);
+ if(mode==="play"&&!boss&&near(p,goal,19,30))advance();
+}
+function stone(r){
+ const {x,y,w}=r;
+ rect(x+6,y+6,w-12,274-y,"#331e39");
+ for(let j=0;j<20&&y+j*13<270;j++){
+  for(let k=0;k<w-13;k+=22){
+   const X=x+7+k,Y=y+9+j*13,W=Math.min(21,w-13-k);
+   rect(X,Y,W,12,["#78424c","#67374a","#87484a","#542f46"][(k/22+j*7)%4]);
+   rect(X,Y,W,2,"#a46152");rect(X,Y+2,2,7,"#94504d")
+  }
+ }
+ for(const edge of [x+4,x+w-18]){
+  rect(edge,y+6,14,270-y,"#412339");rect(edge+2,y+7,9,270-y,"#ad5a44");
+  rect(edge+2,y+7,3,270-y,"#ed955a");
+  for(let i=y+12;i<270;i+=18)rect(edge,i,13,2,"#713748")
+ }
+ rect(x,y,w,9,"#3d2136");rect(x,y,w,3,"#ffe6a1");rect(x+1,y+3,w-2,4,"#ce7144");
+ for(let i=15;i<w;i+=20)rect(x+i,y,1,7,"#834041");
+ if(r!==plats[0]&&plats.indexOf(r)%3===1){
+  const u=x+w-14,v=y-22;
+  rect(u-2,v,4,22,'#533443');rect(u-3,v,6,3,'#e39b51');
+  for(let k=0;k<6;k++)rect(u-3+Math.floor(k/2)+(reduced?0:Math.round(Math.sin(t*9+k*.4))),v-2*k,7-k,2,k<3?'#fff095':'#ff6234')
+ }
+ for(let i=0;i<3;i++){
+  const X=x+w-25+i*5;
+  for(let j=0;j<[12,6,21][i];j+=4){rect(X,y+j,2,5,"#254545");rect(X-2+(reduced?0:Math.round(Math.sin(t*2+j*.2))),y+j,3,2,"#89a653")}
+ }
+}
+// Half-wing reflected around the shaft. The head faces right.
+const wing = [
+ "##",
+ "#wh##",
+ ".#whh##",
+ ".#gwwhh###",
+ "###ggwwhhh###",
+ ".#whhggwwwhhh###",
+ "..##gwhgggwwhhhh##",
+ "..#whggwhgggwwwhhg#",
+ "...##hwggwhggggwhg#",
+ "....#gghwggwhhgggg#",
+ ".....##hhhwggwhhhg#",
+ "......#gggghhggghg#",
+ ".......##whgghhggg#",
+ ".........##hhgghg#",
+ "...........##ggg#",
+ ".............###"
+];
+const eagle = [
+ "....#####..",
+ "...#wwwhh#.",
+ "...#wh#gg##",
+ "...#hhhg#h#",
+ "..#gwhhg#.#",
+ ".#ghwwhhg#.",
+ ".#ghhhghg#.",
+ "..#hghgh#..",
+ "..#ghghg#..",
+ "...#ggg#...",
+ "..#h#g#h#..",
+ ".#hg###gh#.",
+ ".###...###."
+];
+function aquila(x,y,lit){
+ const ink="#381d30", h=lit?"#ffca37":"#ada1c5", g=lit?"#b65b18":"#64527b";
+ const colors={"#":ink,w:lit?"#fff6ab":"#e6dff3",h,g};
+ rect(x-2,y-46,5,46,ink);rect(x-1,y-45,2,44,g);rect(x-1,y-45,1,44,h);
+ for(const side of [-1,1]){
+  for(let i=0;i<16;i++){
+   const shift=reduced?0:Math.round(Math.sin(t*4-i*.38)*i*.12);
+   const u=x+side*(6+Math.floor(i/5))+shift;
+   rect(u-2,y-41+i,5,1,ink);
+   rect(u-1,y-41+i,3,1,i===12?h:lit?"#d52539":"#65578a");
+  }
+  wing.forEach((row,j)=>{for(let i=0;i<row.length;i++)
+   if(row[i]!==".")rect(x+side*(20-i),y-61+j,1,1,colors[row[i]])});
+ }
+ eagle.forEach((row,j)=>{for(let i=0;i<row.length;i++)
+  if(row[i]!==".")rect(x-5+i,y-57+j,1,1,colors[row[i]])});
+ rect(x-10,y-45,21,5,ink);rect(x-9,y-44,19,3,g);rect(x-9,y-44,19,1,h);
+ for(const dy of [39,30,8]){
+  rect(x-3,y-dy,7,5,ink);rect(x-2,y-dy+1,5,3,g);rect(x-2,y-dy+1,4,1,h);
+ }
+ if(lit){
+  rect(x-1,y-37,3,1,"#fff6ab");
+  if(!reduced&&t%3<.45){
+   rect(x+11,y-59,1,7,"#fffbd9");rect(x+8,y-56,7,1,"#fffbd9");
+  }
+ }
+}
+function paint(){
+ const intro=mode==="intro", clock=reduced?0:t;
+ drawVista(c,reduced?0:cam,0,clock,level);
+ if(intro){
+  stone({x:264,y:226,w:230});aquila(418,226,true);sprite('idle'+(reduced?0:Math.floor(performance.now()/280)%4),348,226,1,3)
+ }else{
+  c.save();c.translate(-Math.round(cam),0);
+  for(const r of plats)if(r.x+r.w>=cam&&r.x<cam+480)stone(r);
+  if(!boss){const mid=plats[Math.floor(plats.length/2)];aquila(mid.x+9,mid.y,checkpoint);if(level===3)sprite('lord'+Math.floor(clock*3)%4,goal.x,goal.y,-1);else aquila(goal.x,goal.y,true)}
+  if(oracleLines[level]&&(!oracle||mode==="talk"))sprite('oracle'+Math.floor(clock*4)%4,plats[1].x+55,plats[1].y);
+  actors();
+  for(const q of particles)rect(q.x,q.y,2,2,q.col);
+  c.restore();
+ }
+ $("hud").style.visibility=mode==="play"?"visible":"hidden";
+ $("stats").textContent="♥ "+p.hp+"   ➶ "+p.ammo+"   ★ "+score;
+ $("place").textContent=(level+1)+"/5 · "+levels[level][0];
+ $("notice").hidden=toast<=0||mode!=="play";
+}
+function press(k){
+ if(mode==="talk"&&k==="KeyA"){start();return}
+ if(mode!=="play"||keys[k])return;
+ keys[k]=true;
+ if(["KeyA","ArrowUp","Space"].includes(k))jump=.145;
+ if(k==="KeyB")attack()
+}
+window.onkeydown=e=>{
+ if(e.key==="Escape"&&!e.repeat)pause();
+ if(e.key==="Enter"&&mode!=="play"&&document.activeElement===document.body)start();
+ if(!["KeyA","KeyB","ArrowLeft","ArrowRight","ArrowUp","Space"].includes(e.code))return;
+ if(e.code==="Space"&&document.activeElement.tagName==="BUTTON")return;
+ e.preventDefault();if(!e.repeat)press(e.code)
+};
+window.onkeyup=e=>keys[e.code]=false;
+window.onblur=()=>{keys={};if(mode==="play")pause()};
+for(const b of document.querySelectorAll("[data-key]")){
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);press(b.dataset.key)};
+ b.onlostpointercapture=()=>keys[b.dataset.key]=false;
+}
+$("sound").onclick=()=>{ctx??=new AudioContext();ctx.resume();muted=!muted;$("sound").textContent=muted?"Geluid uit":"Geluid aan";tone(640)};
+$("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $("box").requestFullscreen()}catch{tell("Volledig scherm is niet beschikbaar.")}};
+document.onfullscreenchange=()=>$("full").textContent=document.fullscreenElement?"Verklein":"Volledig scherm";
+$("go").onclick=start;$("pause").onclick=pause;
+$("reset").onclick=()=>{score=baseScore;load(level);mode="pause";start()};
+load(0);panel("intro","GANDA  ·  300 NA CHRISTUS","SUPER\nMARCUS","Cape aquilam! Serva Blandium! Cave barbaros!","▶  Start spel");
+let prev=0,acc=0;
+function frame(now){
+ acc+=Math.min(.055,(now-prev)/1000);prev=now;
+ while(acc>=1/120){if(mode==="play")step(1/120);acc-=1/120}
+ paint();requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);
+
+
+</script></html>

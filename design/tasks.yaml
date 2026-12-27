@@ -1,0 +1,239 @@
+version: 1
+entry: README.md
+status: planning
+rules: "Director selects one task at a time. Assign explicit write paths before implementation. Return evidence for each check. No recursive delegation."
+tasks:
+  - id: P1
+    status: done
+    evidence: platform/evidence/P1.md
+    write: [platform/jump/]
+    owner: learning-design
+    read: [goals.md, review-v2.md, interface.md, evaluation.md]
+    depends_on: []
+    deliverable: "Revised JS jump exercise and three workspace states at school laptop size"
+    checks: [T1, T6]
+  - id: P2
+    status: done
+    evidence: platform/evidence/P2.md
+    write: [platform/storage/, platform/contracts/]
+    owner: persistence
+    read: [architecture.md, interface.md, evaluation.md]
+    depends_on: [P1]
+    deliverable: "Portable synthetic project and tested recovery flow"
+    checks: [T2]
+  - id: P3
+    status: done
+    evidence: platform/evidence/P3.md
+    write: [platform/runtime/, platform/export/, platform/contracts/]
+    owner: runtime
+    read: [architecture.md, goals.md, evaluation.md]
+    depends_on: [P1]
+    deliverable: "Isolated jump runtime, offline HTML and editable website folder"
+    checks: [T1, T3]
+  - id: P4
+    status: done
+    evidence: platform/evidence/P4.md
+    write: [platform/arcade/]
+    owner: arcade
+    read: [architecture.md, interface.md, review-v2.md, evaluation.md, ../arcade/selector.md, ../arcade/catalog.json]
+    depends_on: [P2, P3]
+    deliverable: "Two approved synthetic releases and accessible library"
+    checks: [T4, T6]
+  - id: P5
+    status: done
+    evidence: platform/evidence/P5.md
+    write: [platform/reflection/]
+    owner: learning-design
+    read: [goals.md, architecture.md, evaluation.md]
+    depends_on: [P2, P3]
+    deliverable: "Original and remastered comparison with private reflection"
+    checks: [T4, T5]
+  - id: P6
+    status: done
+    evidence: platform/evidence/P6.md
+    write: [platform/studio/, platform/jump/]
+    owner: studio
+    read: [interface.md, architecture.md, review-v2.md, evaluation.md]
+    depends_on: [P1, P2, P3]
+    deliverable: "Home, project opener, three persistent workspaces, accessible JS snippets, undo and responsive editing"
+    checks: [T1, T2, T6]
+  - id: P7
+    status: done
+    evidence: platform/evidence/P7.md
+    write: [platform/assets/]
+    owner: creative-tools
+    read: [architecture.md, interface.md, evaluation.md]
+    depends_on: [P6]
+    deliverable: "Sprite, animation and tile editors with stable references, collision layer and undoable asset edits"
+    checks: [T2, T3, T6]
+  - id: P8
+    status: done
+    evidence: platform/evidence/P8.md
+    write: [platform/website/, platform/export/]
+    owner: web-authoring
+    read: [architecture.md, interface.md, review-v2.md, evaluation.md]
+    depends_on: [P7]
+    deliverable: "HTML and CSS editing, isolated preview, single file, website folder and public/private export inspection"
+    checks: [T2, T3, T4, T6]
+  - id: P9
+    status: done
+    evidence: platform/evidence/P9.md
+    write: [platform/lessons/, platform/exhibition/]
+    owner: teaching
+    read: [goals.md, architecture.md, evaluation.md, ../arcade/selector.md]
+    depends_on: [P4, P5, P8]
+    deliverable: "Dutch curriculum, teacher review using synthetic projects, exhibition builder and MakeCode lesson comparisons"
+    checks: [T1, T2, T4, T5, T6]
+  - id: P10
+    status: blocked
+    reason: "Preparation and computer checks pass (platform/evidence/P10.md). The pilot needs a class and school devices. Next: run the device check, teach the two pilot lessons and fill in the decision in platform/pilot/index.html."
+    write: [platform/pilot/]
+    owner: director
+    read: [README.md, evaluation.md, ../arcade/README.md, ../arcade/selector.md]
+    depends_on: [P9]
+    deliverable: "Cross-device classroom pilot, isolated selector checks S1–S7, accessibility evidence and release decision"
+    checks: [T1, T2, T3, T4, T5, T6]
+  - id: P11
+    status: blocked
+    reason: "On hold by the teacher since 2026-12-24; do not propose until they resume it. Software checks pass (platform/evidence/P11.md). T8 needs a physical Meowbit. Next: run the five board steps in platform/portable/README.md with ruimteredding.uf2 and report the results."
+    write: [platform/portable/, platform/contracts/]
+    owner: runtime
+    read: [architecture.md, ../pocket/README.md]
+    depends_on: [P1]
+    deliverable: "Twin output spike before freezing the project schema. One room, shared input trace, Web HTML, Arcade TypeScript and Meowbit UF2."
+    checks: [T7, T8]
+  - id: P12
+    status: done
+    evidence: platform/evidence/P12.md
+    write: [platform/skills/, platform/studio/, platform/lessons/, platform/portable/]
+    owner: teaching
+    read: [exercise-roadmap.md, goals.md, interface.md]
+    depends_on: [P9]
+    deliverable: "Milestone 1 of the skill route: skills 1-7 with example, exercise and own game, snap-together blocks and code with marked places. Reviewed by the teacher."
+    checks: [T1, T2, T3, T6]
+  - id: P13
+    status: done
+    evidence: platform/evidence/P13.md
+    write: [platform/skills/, platform/studio/, platform/lessons/, platform/portable/, platform/runtime/, platform/contracts/, platform/export/, platform/arcade/, platform/assets/, platform/storage/]
+    owner: teaching
+    read: [exercise-roadmap.md, goals.md, interface.md]
+    depends_on: [P12]
+    deliverable: "Milestone 2 of the skill route: skills 8-12 (touch, score, win, enemy, lives) with programmable game rules. No explanation fields in the own game, no shared-computer option."
+    checks: [T1, T2, T3, T4, T5, T6, S7]
+  - id: P14
+    status: done
+    evidence: platform/evidence/P14.md
+    write: [platform/skills/, platform/studio/, platform/lessons/, platform/portable/, platform/runtime/, platform/contracts/, platform/export/, platform/arcade/, platform/assets/, platform/storage/]
+    owner: teaching
+    read: [exercise-roadmap.md, goals.md, interface.md]
+    depends_on: [P13]
+    deliverable: "Milestone 3 of the skill route: skills 13-17 (choice): jump on an enemy, moving enemy, dangerous tiles, moving danger, throwing. New engine rules onUpdate, onTile, onHit and throw."
+    checks: [T1, T2, T3, T4, T5, T6, S7]
+  - id: P15
+    status: done
+    evidence: platform/evidence/P15.md
+    write: [platform/skills/, platform/studio/, platform/lessons/, platform/portable/, platform/runtime/, platform/contracts/, platform/export/, platform/arcade/, platform/assets/, platform/storage/]
+    owner: teaching
+    read: [exercise-roadmap.md, goals.md, interface.md]
+    depends_on: [P14]
+    deliverable: "Milestone 4 of the skill route: skills 18-28, the MakeCode originals as examples and editable copies, 16-pixel scrolling projects with levels, gallery, sound and effects. Waiting for teacher review."
+    checks: [T1, T2, T3, T4, T5, T6, S7]
+  - id: P16
+    status: done
+    evidence: platform/evidence/P16.md
+    write: [platform/skills/, platform/studio/, platform/lessons/, platform/portable/, platform/runtime/, platform/contracts/, platform/export/, platform/arcade/, platform/assets/, platform/storage/]
+    owner: teaching
+    read: [exercise-roadmap.md, goals.md, interface.md]
+    depends_on: [P15]
+    deliverable: "Block categories, colours and wording match the Dutch MakeCode Arcade. The JavaScript and the route from blocks to code are unchanged. Waiting for teacher review."
+    checks: [T1, T2, T3, T4, T5, T6, S7]
+  - id: P17
+    status: done
+    evidence: platform/evidence/P17.md
+    write: [platform/skills/, platform/studio/, platform/lessons/, platform/portable/, platform/runtime/, platform/contracts/, platform/export/, platform/arcade/, platform/assets/, platform/storage/]
+    owner: teaching
+    read: [exercise-roadmap.md, goals.md, interface.md]
+    depends_on: [P16]
+    deliverable: "Repair exercises from the original (skill 29) and a full audit of flow, texts, landing page and arcade, with all findings fixed. Waiting for teacher review."
+    checks: [T1, T2, T3, T4, T5, T6, S7]
+  - id: P18
+    status: done
+    evidence: platform/evidence/P18.md
+    write: [platform/cover/, platform/studio/, platform/skills/, platform/contracts/, platform/exhibition/, platform/arcade/, platform/lessons/, platform/export/, platform/assets/]
+    owner: teaching
+    read: [dvd-cover/README.md, goals.md, interface.md]
+    depends_on: [P17]
+    deliverable: "Cover designer in Mijn game with a guided image prompt, picture import, comparison, print and box art in the class arcade. Waiting for teacher review."
+    checks: [T1, T2, T3, T4, T5, T6, S7]
+  - id: P19
+    status: done
+    evidence: platform/evidence/P19.md
+    write: [platform/studio/, platform/pilot/]
+    owner: teaching
+    read: [interface.md]
+    depends_on: [P18]
+    deliverable: "Landing page in line with Blockly, JavaScript, HTML and Delphi. Waiting for teacher review."
+    checks: [T6]
+  - id: P20
+    status: done
+    evidence: platform/evidence/P20.md
+    write: [platform/studio/, platform/lessons/, platform/skills/, platform/export/, platform/pilot/]
+    owner: teaching
+    read: [interface.md]
+    depends_on: [P19]
+    deliverable: "Audit findings of 2026-12-26 fixed: lessons open the right skill, jump test errors, comparison without a jump, hand-in wording. Waiting for teacher review."
+    checks: [T1, T5, T6]
+  - id: P21
+    status: done
+    evidence: platform/evidence/P21.md
+    write: [platform/studio/, platform/lessons/, platform/skills/, platform/export/, platform/pilot/]
+    owner: teaching
+    read: [interface.md]
+    depends_on: [P20]
+    deliverable: "Education audit fixed: success messages say only what was checked, lesson 1 tests a drawing, Next follows the lesson. Waiting for teacher review."
+    checks: [T1, T5, T6]
+  - id: P22
+    status: done
+    evidence: platform/evidence/P22.md
+    write: [platform/studio/, platform/lessons/, platform/skills/, platform/assets/, platform/export/, platform/pilot/]
+    owner: teaching
+    read: [interface.md]
+    depends_on: [P21]
+    deliverable: "Lesson 1 about sprite size: predict, make narrower, test. Painter shows the stored size. Waiting for teacher review."
+    checks: [T1, T5, T6]
+  - id: P23
+    status: done
+    evidence: platform/evidence/P23.md
+    write: [platform/studio/, platform/lessons/, platform/skills/, platform/assets/, platform/export/, platform/pilot/]
+    owner: teaching
+    read: [interface.md]
+    depends_on: [P22]
+    deliverable: "Prediction before the test, larger drawing grid on small laptops, own hero tested at a gap. Waiting for teacher review."
+    checks: [T1, T5, T6]
+  - id: P24
+    status: done
+    evidence: platform/evidence/P24.md
+    write: [platform/studio/, platform/lessons/, platform/skills/, platform/portable/, platform/contracts/, platform/export/, platform/pilot/]
+    owner: teaching
+    read: [interface.md]
+    depends_on: [P23]
+    deliverable: "Two core skills, choices (if, else if, else) and loops (for, while), from blocks to whole typed lines, plus lesson 4. Waiting for teacher review."
+    checks: [T1, T5, T6]
+  - id: P25
+    status: done
+    evidence: platform/evidence/P25.md
+    write: [platform/studio/, platform/lessons/, platform/skills/, platform/portable/, platform/contracts/, platform/export/, platform/pilot/]
+    owner: teaching
+    read: [interface.md]
+    depends_on: [P24]
+    deliverable: "Mijn game opens with blocks, JavaScript as second option, switching both ways without loss. Waiting for teacher review."
+    checks: [T1, T5, T6]
+  - id: P26
+    status: done
+    evidence: platform/evidence/P26.md
+    write: [platform/studio/, platform/lessons/, platform/skills/, platform/pilot/]
+    owner: teaching
+    read: [interface.md]
+    depends_on: [P25]
+    deliverable: "Own variables as blocks in Mijn game; all 31 skills in one route with three extra lessons. Waiting for teacher review."
+    checks: [T1, T5, T6]

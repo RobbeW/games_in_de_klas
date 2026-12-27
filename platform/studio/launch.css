@@ -1,0 +1,15 @@
+/* Openingsbeeld. Gebruikt de tokens van style.css. Enkel een titel, bewust zonder ondertitel (DESIGN.md). */
+.launch { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; padding: 1.5rem; background: radial-gradient(ellipse at 50% 33%, rgb(255 255 255 / .12), transparent 64%), var(--brand-purple); color: #FFF; text-align: center; transition: opacity 240ms var(--ease-standard); }
+.launch.leaving { opacity: 0; pointer-events: none; }
+.launch-emblem { width: 9rem; height: 9rem; margin-bottom: 1rem; } .launch-emblem svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.launch-emblem [style], .launch .hx, .launch .hy { transform-box: fill-box; transform-origin: center; }
+.launch-title { font-size: clamp(1.85rem, 6vw, 2.6rem); font-weight: 700; line-height: 1.2; animation: launch-rise var(--motion-slow) 340ms var(--ease-out) both; }
+.launch .up { animation: launch-rise 400ms var(--d) var(--ease-out) both; } .launch .pop { animation: launch-pop 380ms var(--d) var(--ease-out) both; } .launch .dot { animation: launch-fade var(--motion-fast) var(--d) var(--ease-out) both; }
+/* De sprong volgt een parabool: opzij gelijkmatig, omhoog en omlaag in negen meetpunten. */
+.launch .hx { animation: launch-x 420ms 260ms linear both, launch-fade var(--motion-fast) 110ms var(--ease-out) both; } .launch .hy { animation: launch-y 420ms 260ms linear both; }
+@keyframes launch-fade { from { opacity: 0; } } @keyframes launch-rise { from { opacity: 0; transform: translateY(var(--motion-distance)); } } @keyframes launch-pop { from { opacity: 0; transform: scale(.9); } } @keyframes launch-x { from { transform: translateX(-29px); } }
+@keyframes launch-y { 0% { transform: translateY(8px); } 12.5% { transform: translateY(1.75px); } 25% { transform: translateY(-3px); } 37.5% { transform: translateY(-6.25px); } 50% { transform: translateY(-8px); } 62.5% { transform: translateY(-8.25px); } 75% { transform: translateY(-7px); } 87.5% { transform: translateY(-4.25px); } 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .launch .up, .launch .pop, .launch-title { animation-name: launch-fade; } .launch .hx { animation: launch-fade 420ms 260ms var(--ease-out) both; } .launch .hy { animation: none; } }
+@media (min-width: 1600px) and (min-height: 900px) { .launch-emblem { width: 12rem; height: 12rem; } .launch-title { font-size: 3.25rem; } }
+@media (forced-colors: active) { .launch-emblem { forced-color-adjust: none; } .launch { forced-color-adjust: none; } }
+@media print { .launch { display: none; } }

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nakijken · Games in de Klas</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="../studio/style.css">
+<link rel="stylesheet" href="../export/export.css">
+<link rel="stylesheet" href="../lessons/lessons.css">
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header id="site"><div class="brand"><svg width="32" height="20" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5200FF" d="M2 0h4v1h-4zM10 0h4v1h-4zM1 1h14v1h-14zM0 2h4v1h-4zM5 2h6v1h-6zM13 2h3v1h-3zM0 3h3v1h-3zM6 3h5v1h-5zM13 3h3v1h-3zM0 4h4v1h-4zM5 4h3v1h-3zM10 4h6v1h-6zM0 5h8v1h-8zM10 5h6v1h-6zM0 6h16v1h-16zM0 7h5v1h-5zM11 7h5v1h-5zM0 8h4v1h-4zM12 8h4v1h-4zM1 9h2v1h-2zM13 9h2v1h-2z"/><path fill="#C9BFFF" d="M11 2h2v1h-2zM11 3h2v1h-2zM8 4h2v1h-2zM8 5h2v1h-2z"/></svg><strong>Games in de Klas</strong></div>
+<nav aria-label="Hoofdmenu"><a class="navlink" href="../lessons/index.html">Lessen</a><a class="navlink" href="../lessons/nakijken.html" aria-current="page">Nakijken</a><a class="navlink" href="../exhibition/index.html">Tentoonstelling</a><a class="navlink" href="../studio/index.html">Start</a></nav></header>
+<main id="inhoud" class="sheet" tabindex="-1">
+  <h1>Projecten nakijken</h1>
+  <p>Open de projectbestanden (.gik) van je leerlingen. Alles blijft in dit venster: er wordt niets verstuurd of bewaard.</p>
+  <div class="actions"><button type="button" class="primary" id="open">Open projectbestanden</button><button type="button" id="save" disabled>Download nakijkblad (.txt)</button><input type="file" id="files" accept=".gik,application/zip" multiple hidden></div>
+  <p class="notice" id="notice" role="status"></p>
+  <div class="desk" id="desk"><ul class="pupils" id="pupils" aria-label="Projecten"></ul><div id="review"></div></div>
+</main>
+<noscript>Zet JavaScript aan om projecten na te kijken.</noscript>
+<script src="../contracts/portable-room.js"></script><script src="../contracts/example-room.js"></script><script src="../contracts/project.js"></script><script src="../storage/gik.js"></script><script src="../runtime/bundle.js"></script><script src="../runtime/preview.js"></script><script src="../website/check.js"></script><script src="../reflection/model.js"></script><script src="../studio/lessons.js"></script><script src="../portable/engine.js"></script><script src="../skills/kit.js"></script><script src="../skills/logic.js"></script><script src="../skills/data.js"></script><script src="../cover/model.js"></script><script src="data.js"></script><script src="review.js"></script>
+</body>
+</html>

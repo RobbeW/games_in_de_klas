@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toestelcheck · Games in de Klas</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="../studio/style.css">
+<link rel="stylesheet" href="../lessons/lessons.css">
+<link rel="stylesheet" href="pilot.css">
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header id="site"><div class="brand"><svg width="32" height="20" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5200FF" d="M2 0h4v1h-4zM10 0h4v1h-4zM1 1h14v1h-14zM0 2h4v1h-4zM5 2h6v1h-6zM13 2h3v1h-3zM0 3h3v1h-3zM6 3h5v1h-5zM13 3h3v1h-3zM0 4h4v1h-4zM5 4h3v1h-3zM10 4h6v1h-6zM0 5h8v1h-8zM10 5h6v1h-6zM0 6h16v1h-16zM0 7h5v1h-5zM11 7h5v1h-5zM0 8h4v1h-4zM12 8h4v1h-4zM1 9h2v1h-2zM13 9h2v1h-2z"/><path fill="#C9BFFF" d="M11 2h2v1h-2zM11 3h2v1h-2zM8 4h2v1h-2zM8 5h2v1h-2z"/></svg><strong>Games in de Klas</strong></div>
+<nav aria-label="Hoofdmenu"><a class="navlink" href="index.html">Proefles</a><a class="navlink" href="toestel.html" aria-current="page">Toestelcheck</a><a class="navlink" href="../studio/index.html">Start</a></nav></header>
+<main id="inhoud" class="sheet" tabindex="-1">
+  <h1>Werkt dit toestel?</h1>
+  <p>Doe deze check één keer per soort toestel en browser, ongeveer vijf minuten. Er wordt niets verstuurd.</p>
+  <label class="field" for="name">Toestel, zonder naam van een leerling</label><input type="text" id="name" maxlength="60" autocomplete="off" placeholder="Bijvoorbeeld: laptop lokaal 12">
+  <section class="card"><h2>1. Automatisch</h2><p>De knop test of code veilig draait, een eindeloze lus stopt en projecten bewaard blijven.</p><div class="actions"><button type="button" class="primary" id="auto">Start de test</button></div><p class="log" id="busy" role="status"></p><ul class="checks" id="auto-list"></ul></section>
+  <section class="card"><h2>2. Zelf proberen</h2><ul class="checks" id="hand-list"></ul></section>
+  <section class="card"><h2>3. Verslag</h2><p id="total" role="status"></p><label class="field" for="report">Verslag van dit toestel</label><textarea id="report" class="answer" rows="14" readonly></textarea><div class="actions"><button type="button" id="save">Download verslag (.txt)</button><button type="button" id="wipe">Wis testgegevens</button></div><p class="log" id="done" role="status"></p></section>
+</main>
+<noscript>Zet JavaScript aan. Zonder JavaScript werkt Games in de Klas niet op dit toestel.</noscript>
+<script src="../contracts/portable-room.js"></script><script src="../contracts/example-room.js"></script><script src="../contracts/project.js"></script><script src="../storage/gik.js"></script><script src="../runtime/bundle.js"></script><script src="../runtime/preview.js"></script><script src="toestel.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* Klasarcade. Donkere kant van de huisstijl, met de tokens van de Studio. */
+:root { --brand-purple: #5200FF; --brand-purple-dark: #3700B3; --night: #160033; --panel: #23084D; --line: #8E7BB8; --soft: #C9BFFF; --warn: #FFDDB3; --motion-fast: 150ms; --motion-medium: 260ms; --motion-slow: 520ms; --motion-exit: 150ms; --motion-stagger: 40ms; --motion-feedback-delay: 300ms; --motion-feedback-min: 500ms; --motion-distance: 8px; --motion-press-scale-icon: 0.95; --motion-press-scale: 0.97; --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-standard: cubic-bezier(0.2, 0, 0, 1); --mono: "Roboto Mono", Consolas, "Liberation Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; margin: 0; background: var(--night); color: #FFF; font: 1rem/1.5 Roboto, "Segoe UI", system-ui, sans-serif; overflow-wrap: anywhere; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; } ul { list-style: none; }
+h1 { font-size: 1.75rem; line-height: 1.2; text-wrap: balance; } h2 { font-size: 1.25rem; line-height: 1.3; text-wrap: balance; } h1:focus { outline: none; }
+button, .link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: #FFF; font-family: inherit; font-size: .9375rem; font-weight: 500; line-height: 1.3; text-decoration: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-standard); }
+button:active, .link:active { transform: scale(var(--motion-press-scale)); }
+@media (hover: hover) and (pointer: fine) { button:hover, .link:hover { background: var(--brand-purple-dark); } .play:hover { background: #E5DEFF !important; } .versions button[aria-pressed=true]:hover { background: #FFF; } }
+:focus-visible { outline: 3px solid #FFF; outline-offset: 3px; }
+.skip { position: absolute; left: 8px; top: -8rem; z-index: 2; padding: 10px 14px; background: #FFF; color: var(--brand-purple-dark); } .skip:focus { top: 8px; }
+#kop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px max(16px, calc((100% - 1328px) / 2)); border-bottom: 1px solid var(--brand-purple-dark); }
+#kop .brand { display: flex; align-items: center; gap: 8px; } .playing #kop { display: none; }
+.library { max-width: 1360px; margin: 0 auto; padding: 20px 16px 32px; } .library > * + * { margin-top: 16px; }
+.shelf-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .found { color: var(--soft); }
+.search { width: min(100%, 300px); } .search label { display: block; font-weight: 600; font-size: .9375rem; }
+input[type=search] { width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: #FFF; font: inherit; } input::placeholder { color: var(--soft); opacity: 1; }
+.shelf { display: grid; gap: 24px; align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.game { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; width: 100%; height: 100%; padding: 8px 8px 12px; border-color: #4B2C83; border-radius: 14px; text-align: left; }
+.game { position: relative; } .game[aria-pressed=true] { border-color: #FFF; background: var(--brand-purple-dark); } .game[aria-pressed=true] { box-shadow: 0 0 0 2px #FFF; }
+.cover { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; background: var(--night); overflow: hidden; } .cover canvas, .cover img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; } .cover img { object-fit: contain; image-rendering: auto; } .cover-name { max-height: 100%; padding: 8px; font-weight: 700; text-align: center; overflow: hidden; }
+.name, .by, h1, h2, .maker { hyphens: auto; hyphenate-limit-chars: 14 5 5; } .name { margin-top: 10px; font-weight: 700; line-height: 1.3; } .by { color: var(--soft); font-size: .875rem; font-weight: 400; }
+.detail .cover { height: min(210px, 24dvh); aspect-ratio: auto; } .detail .cover canvas { object-fit: contain; }
+.slot { grid-column: 1 / -1; } .detail { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); } .detail > * + * { margin-top: 12px; } .maker { color: var(--soft); }
+.versions { display: flex; flex-wrap: wrap; gap: 8px; } .versions button { background: var(--night); } .versions button[aria-pressed=true] { border-color: #FFF; background: #FFF; color: var(--night); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px 16px; } .controls div { display: flex; align-items: center; gap: 6px; } kbd { display: inline-block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); font: 500 .875rem/1.5 var(--mono); white-space: nowrap; }
+.play { width: 100%; min-height: 52px; border-color: #FFF; border-radius: 999px; background: #FFF; color: var(--night); font-size: 1.0625rem; font-weight: 700; }
+.warn { padding: 10px 12px; border: 1px solid var(--warn); border-radius: 10px; color: var(--warn); } .keys { color: var(--soft); font-size: .875rem; } .empty { padding: 32px 0; } .empty > * + * { margin-top: 12px; }
+.player { display: flex; flex-direction: column; gap: 10px; height: 100dvh; min-height: 480px; padding: 10px 16px; background: var(--night); }
+.player-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .player-bar h1 { font-size: 1.25rem; line-height: 1.3; flex: 1; min-width: 160px; text-align: center; } .actions { display: flex; gap: 8px; }
+.state { text-align: center; } .state:empty { display: none; } .stage { flex: 1; min-height: 0; } .stage iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 10px; } .player .controls { justify-content: center; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1024px) { .shelf { grid-template-columns: minmax(0, 1fr) 340px; } .detail { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow: auto; } }
+@media (min-width: 1440px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .shelf { grid-template-columns: minmax(0, 1fr) 380px; } }
+@media (max-width: 640px) { .player-bar { gap: 8px; } .player-bar button { padding-inline: 10px; font-size: .875rem; } .player-bar h1 { order: 3; flex-basis: 100%; } }
+@media (max-width: 1023px) { .keys { display: none; } }
+/* Op een aanraakscherm staan de knoppen in het spel zelf. */
+@media (pointer: coarse) { .player .controls { display: none; } }
+@media (prefers-reduced-motion: reduce) { button, .link { transition: none; } button:active, .link:active { transform: none; } }
+@media (forced-colors: active) { [aria-pressed=true] { border: 4px solid Highlight !important; } }
+
+@media (max-width: 359px) { .brand svg { width: 24px; height: 15px; } } /* anders breekt de kop op een smalle telefoon */

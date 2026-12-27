@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veilig uitvoeren · Games in de Klas</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>Game Studio</strong><span class="muted">Proefpagina: deze pagina bewaart niets</span></header>
+<main>
+  <section aria-labelledby="code-title">
+    <h1 id="code-title">Jouw code</h1>
+    <div class="row">
+      <div class="tabs" role="group" aria-label="Bestand"><button type="button" data-file="game.js" aria-pressed="true">game.js</button><button type="button" data-file="index.html" aria-pressed="false">index.html</button><button type="button" data-file="style.css" aria-pressed="false">style.css</button></div>
+    </div>
+    <label for="code" class="hidden">Inhoud van het gekozen bestand</label>
+    <textarea id="code" spellcheck="false" autocapitalize="off" wrap="off"></textarea>
+    <div class="row"><button type="button" id="run" class="primary">Voer uit</button><button type="button" id="stop" disabled>Stop</button><button type="button" id="check">Controleer sprong</button></div>
+    <p id="message" role="status"></p>
+    <p id="height" class="muted"></p>
+    <h2>Neem je game mee</h2>
+    <div class="row"><button type="button" id="single">Download los HTML-bestand</button><button type="button" id="folder">Download websitemap</button></div>
+    <p class="muted">Het losse bestand is klaar om te spelen. In de websitemap pas je zelf HTML en CSS aan.</p>
+  </section>
+  <section aria-labelledby="view-title"><h2 id="view-title">Voorbeeld</h2><div id="preview"></div></section>
+</main>
+<noscript>Zet JavaScript aan om deze pagina te gebruiken.</noscript>
+<script src="../jump/parser.js"></script><script src="../jump/sim.js"></script>
+<script src="../contracts/portable-room.js"></script><script src="../contracts/example-room.js"></script><script src="../contracts/project.js"></script>
+<script src="../storage/gik.js"></script><script src="bundle.js"></script><script src="preview.js"></script><script src="../export/export.js"></script><script src="app.js"></script>
+</body>
+</html>

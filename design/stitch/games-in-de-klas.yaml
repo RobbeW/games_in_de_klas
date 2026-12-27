@@ -1,0 +1,166 @@
+project: "Games in de Klas"
+brief: |
+  Design one connected educational web application with four distinct, high-fidelity screens.
+  Generate ALL FOUR desktop frames in the same Stitch project before creating any variants.
+  Place the frames in order, side by side, on one design canvas. Each is a separate destination.
+  Keep a single component library and a single art direction across the entire journey.
+  Write all visible interface copy in natural Flemish Dutch. English instructions and frame names
+  are for the designer only. Keep the Dutch labels supplied below.
+  Prepare editable Figma-ready layouts with Auto Layout, named layers, shared color and type styles,
+  reusable component variants and live text. Keep illustrations separate from UI text.
+audience: |
+  Students aged 12–14 in Flanders and their teachers. Students learn Microsoft MakeCode Arcade
+  through Super Marcus, build their own game, then use AI to investigate one improvement.
+  The class celebrates the finished games in a shared arcade. Use fictional aliases.
+  No accounts, advertising, leaderboards or AI assistant in introductory lessons.
+
+design_system:
+  direction: |
+    Begin with the quiet editorial clarity of JavaScript in de Klas, Blockly in de Klas,
+    Project Delphi and HTML in de Klas. Carry their compact signature, split introduction,
+    hands-on example and learning path into this project. Make the studio feel like a practical
+    creative tool. In the player and library, invert the same surfaces to deep purple and bring
+    the pixel art forward. Keep typography, icons, spacing and control geometry recognizable.
+  frames: "1440 × 900 desktop. Allow vertical scrolling on Home. Fit the other three screens to the viewport."
+  colors:
+    primary: "#5200FF"
+    primary_dark: "#3700B3"
+    accent: "#FFFFFF"
+    paper: "#F8F7F3"
+    panel: "#FFFFFF"
+    ink: "#160033"
+    secondary_text: "#625B70"
+    divider: "#E2DDEA"
+  typography: "Roboto with system sans fallback. Body 16/24, labels 14/20 medium, restrained bold headings, tabular numerals. Reserve pixel lettering for short arcade titles."
+  geometry: "8 px spacing grid, 10–16 px corner radii, thin dividers, shadows only on floating overlays. Use pills sparingly for primary actions only."
+  identity: |
+    Draw one small stepped pixel flag on a platform and reuse its silhouette everywhere.
+    Purple on paper, white on dark purple. Keep the original RW favicon unaltered if supplied.
+    No green UI accent, decorative badges, stock photos, generic controller covers or neon haze.
+  shared_components:
+    - "Brand lockup, flag, navigation, icon buttons, primary and secondary actions."
+    - "Segmented selector, labelled inputs, keyboard keycaps, accessible dialog and focus ring."
+    - "Game viewport with interchangeable scenes, controller strip, sprite thumbnail and cover tile."
+  art_continuity: |
+    Draw crisp original 8-bit pixel illustrations on a 160 × 120 pixel grid with 4:3 framing.
+    Use nearest-neighbor enlargement and an 8-bit arcade aesthetic. Never stretch or blur the artwork.
+    Super Marcus appears on Home, in Studio and in Player. Reuse the exact same scene and character:
+    a Roman soldier with a red helmet crest on a sandstone ledge, a floating spear above a gap,
+    three cypresses, a distant hilltop villa and a flag at the right edge. Change only the action.
+    The student project Ruimteredding uses one distinctive white-suited astronaut with a golden visor,
+    moon rocks, energy crystals and a stranded ship. Reuse this art in Studio, Player and Library.
+    Rich game colors stay inside illustrations. Keep all UI in the shared palette.
+  interaction: |
+    Provide visible keyboard focus with 3:1 contrast, 4.5:1 body text contrast and 3:1 input edges.
+    Use white actions on purple and outlined white surfaces on paper. Show selected and pressed
+    states with flat fills and a straight indicator inset from the corners. No inset shadows.
+    Touch targets at least 44 × 44 px. Never rely on color alone. Mouse hover lifts 1 px.
+    Press scales to 0.97, or 0.95 for icon buttons, over 150 ms. Keyboard feedback is immediate.
+    Reduced motion uses fades only. No flashing or auto-scrolling. Keep controls responsive.
+
+screens:
+  - id: home
+    frame: "01 — Home"
+    composition: |
+      Warm paper background, centered 1184 px content column. White header with fine bottom rule.
+      Left: purple flag and two-line lockup “Games in de Klas” / “AI in de Klas · Robbe Wulgaert”.
+      Right: “Opdracht”, “Leerlijn”, “Voor leerkrachten”, “Familie”, “NL / ENG”, “Start leerplatform”.
+      Use two balanced hero columns with generous whitespace. On the left set the following headline
+      across two lines at 48/54 bold, followed by the lead, two actions and a small reassurance.
+    headline: "Bouw je eigen game met blokken"
+    lead: "Laat Marcus springen, teken je eigen held en bouw een wereld die je klasgenoten kunnen spelen."
+    actions: ["Start leerplatform", "Bekijk de klasarcade"]
+    reassurance: "Je werkt in je browser. Je hebt geen account nodig."
+    demonstration: |
+      On the right, one outlined white panel titled “Hoe hoog springt Marcus?”. Show Marcus about
+      to jump. Reuse the studio block shapes for “wanneer A wordt ingedrukt” and
+      “stel snelheid y in op −150”. Add “Test de sprong”. Its second state shows Marcus over the gap.
+    below_fold: |
+      Start “Van speler tot spelmaker” at the first fold. Link five numbered steps with a thin
+      platform path: Ontdek, Programmeer, Creëer, Verbeter met AI, Publiceer.
+      Add a short teacher section with “Open het bordboek” and a quiet family footer linking
+      JavaScript in de Klas, Blockly in de Klas, Project Delphi and HTML in de Klas.
+    mobile: "390 px. Collapse navigation into Menu. Stack title, actions, example and vertical learning path."
+
+  - id: studio
+    frame: "02 — Game Studio"
+    composition: |
+      Light full-height workspace. Keep instructions, block editor and playable preview visible together.
+      A 64 px toolbar contains the flag, “Game Studio”, editable title “Mijn ruimteavontuur”,
+      “Opgeslagen”, undo, redo, “Opslaan” and “Exporteer”. Below, show “Les 3 van 12 · Springen”
+      and “Raak de speer zonder in de kloof te vallen.” Add a selector for “Super Marcus” (active)
+      and “Mijn game”. Keep the example and personal project independent.
+    toolbox: |
+      Left rail 208 px. Pair simple icons with Speler, Beweging, Besturing, Wereld and Logica.
+      Select Beweging. Below “Later in de lesreeks” show locked Vijanden and Levels.
+    canvas: |
+      Flexible center with a subtle dot grid and tabs “Blokken”, “Sprites”, “Level”.
+      Select Blokken. Show tangible interlocking Blockly-style pieces with sockets, nested cavities
+      and editable numeric fields. Use purple, deep blue and aubergine blocks with white labels.
+      First stack: “bij start” → “beweeg Marcus met snelheid 100” → “stel zwaartekracht in op 350”.
+      Second stack: “wanneer A wordt ingedrukt” containing “als Marcus op de grond staat”
+      wrapping “stel snelheid y in op −150”. Leave space to drag blocks. Zoom controls at the bottom.
+    simulator: |
+      Right pane 368 px. Reuse the Marcus scene at 320 × 240 with “Test”, “Opnieuw” and
+      “Volledig scherm”. Below, “Probeer −180. Wat verandert er?” and “Open in MakeCode Arcade”.
+      Treat the external editor link as a concept. Avoid claims of automatic project synchronization.
+      Show sprite thumbnails for Marcus, spear and flag, followed by “Zelf tekenen”.
+    variants: |
+      “Mijn game” opens the student's astronaut in a 16 × 16 sprite grid, palette and live preview.
+      “Exporteer” opens a dialog with “Speelbaar HTML-bestand” and “Projectmap met bronbestanden”.
+      At 1280 × 720 retain blocks and preview. At 390 px switch between Opdracht, Bouwen and Testen.
+
+  - id: player
+    frame: "03 — Fullscreen player"
+    composition: |
+      Fill the window with deep ink purple. Quiet stepped pixel clouds at the outer edges.
+      Put “Terug naar de studio” on the left, “Super Marcus” in short white pixel type at center,
+      sound and “Volledig scherm” on the right. Center the shared game viewport at 960 × 720 when
+      space permits. Fit smaller windows at 4:3 with a slim purple frame and white pixel corners.
+      Show Marcus mid-jump, five hearts, spear count 04 and “Level 1”. Keep the landing ledge clear.
+      Below the game arrange “← → Bewegen”, “A Springen”, “B Werpen”, “Esc Pauze” as keycaps
+      with labels and a separate “Opnieuw” action. No sidebars. The game is the brightest surface.
+    variants: |
+      Pause opens a dark purple dialog “Spel gepauzeerd” with focus on “Verder spelen” and
+      a secondary “Opnieuw beginnen”. From the library use “Terug naar de klasarcade” and the
+      selected game's art, title and controls. In standalone index.html mode omit the back link,
+      show the mission, controls and “Start spel” before play. Never start automatically.
+      Touch landscape: directions left and A/B right outside the viewport. Portrait: controls below.
+
+  - id: library
+    frame: "04 — Class arcade"
+    composition: |
+      Ink-purple background, calm pixel skyline, shared white flag and “Games in de Klas” at top left.
+      Top right “Terug naar start” and “Volledig scherm”. White pixel heading “Klasarcade”,
+      subtitle “1A · 6 spellen”. Right-align “Zoek een spel” and class selector “1A”.
+      Allocate 60% to a three-column, two-row gallery and 40% to a persistent detail panel.
+      Show all six covers. Give each a distinct 4:3 illustrated scene, title and maker alias.
+    covers:
+      - "Super Marcus · Voorbeeld — Roman hilltop villa"
+      - "Ruimteredding · Nova — astronaut above a lunar crater"
+      - "Junglesprong · Kiki — rope bridge over a waterfall"
+      - "De laatste ridder · PixelVos — knight at a castle gate"
+      - "Diepzee · Maanvis — tiny submarine near glowing coral"
+      - "De klokkentoren · Echo — rooftops and giant brass gears"
+    selection: |
+      Select Ruimteredding with a flat purple title strip, straight white indicator and focus ring.
+      Show the same astronaut and stranded ship enlarged on the right. Add “Ruimteredding”,
+      “Gemaakt door Nova” and “Verzamel drie energiekristallen en bereik het schip.”
+      Only for games with both versions show “Origineel” and “Verbeterd met AI”. Select Origineel.
+      One prominent white button “Speel nu” with deep-purple text. Footer key hints:
+      “Pijltjes kiezen · Enter spelen · Esc terug”.
+    variants: |
+      Empty search: “Geen spel gevonden” and “Wis zoekopdracht”. Loading error:
+      “Het spel kon niet laden.” and “Probeer opnieuw”. At 390 px use two columns and expandable
+      details. Allow two-line titles. Support schoolboard touch controls without hover.
+
+prototype_links:
+  - "Home → Start leerplatform → Studio. Test de sprong changes only the example."
+  - "Home → Bekijk de klasarcade → Library. Terug naar start returns to Home."
+  - "Studio → Volledig scherm → Player with the current project. Return restores the workspace."
+  - "Library → select cover → update details in place. Speel nu → Player with selected game and version."
+  - "Player → Esc → pause. Back to Library restores the previous game selection and keyboard focus."
+delivery: |
+  Check that all four primary frames exist and use the same flag, viewport, illustrations and controls.
+  Add secondary states and responsive sizes as variants of their parent frames. Keep the four main
+  screens fully populated and free of annotations, placeholder images and lorem ipsum.

@@ -1,0 +1,223 @@
+project: "Games in de Klas"
+revision: 2
+brief: |
+  Create ONE connected high-fidelity educational web app for students aged 12–14 in Flanders.
+  They have already studied Blockly, JavaScript and HTML. They now read, change, debug and write
+  real JavaScript, draw a hero, build a world, design an HTML page and exhibit their game.
+  Super Marcus is the teacher's MakeCode Arcade example. Ruimteredding is Nova's own project.
+  Preserve the previous design's compact header, split home page, right-hand simulator and dark
+  class arcade. Replace the blocks-first Studio with an editable JavaScript workbench.
+  Use natural Flemish Dutch for all visible copy, including feedback, empty states and dialogs.
+  Keep JavaScript identifiers, file names and syntax intact. No login, ads, rankings or generic dashboard.
+
+deliverables:
+  order: [home, projects, studio, website, ai_review, player, arcade]
+  instruction: |
+    Generate seven distinct linked desktop frames in one project. First complete every main frame,
+    then add the listed variants as states of their parent. If space is limited, prioritize Studio,
+    Projects and Website. Keep the same component instances, project names and artwork throughout.
+    Use separate editable text, art and control layers, shared variables, Auto Layout and named
+    Figma components. Show populated working states. Never paste the brief into the UI.
+  sizes: |
+    Start with 1440 × 900. Also show Studio at 1280 × 720 and Projects at 390 × 844.
+    Home may scroll. Size workspaces to the available viewport with flexible panes and reachable
+    controls. Never force a 1024 px minimum height or clip content to fit. At narrow widths switch
+    Studio to Opdracht / Bouwen / Testen while preserving drafts. Support 200% zoom.
+
+design_system:
+  palette:
+    primary: "#5200FF"
+    primary_dark: "#3700B3"
+    accent: "#FFFFFF"
+    paper: "#F8F7F3"
+    panel: "#FFFFFF"
+    ink: "#160033"
+    secondary_text: "#625B70"
+    divider: "#E2DDEA"
+  visual_language: |
+    The light surfaces belong to the same family as JS in de Klas, Blockly in de Klas, Project Delphi
+    and HTML in de Klas. Use an ink-purple backdrop for Player and Arcade. Carry the stepped pixel flag
+    from the header into the game world. Use purple on paper and white on dark surfaces. If provided,
+    preserve the original RW favicon. No green UI accent, neon haze or decorative status pills.
+    Roboto with system fallback, 16/24 body, 14/20 labels, 16/24 monospace code, tabular figures.
+    Reserve pixel lettering for short game titles. Use an 8 px grid, 10–16 px radii, thin dividers,
+    floating shadows only for overlays and pill shapes only for contextual primary actions.
+  components: |
+    Reuse the brand lockup, project toolbar, file tabs, task panel, code editor, feedback list,
+    game viewport, keycaps, cover tile, dialogs and save indicator. Make primary and secondary actions
+    distinct. Use flat selected fills with a straight inset indicator bar and a separate focus ring.
+  artwork: |
+    Use crisp 160 × 120 logical pixel scenes enlarged in 4:3 without blur or stretching.
+    Marcus has a red helmet crest. Keep the same sandstone ledge, gap, spear, three cypresses,
+    hilltop villa and flag in Home, Studio and Player. Change his pose, not the level geometry.
+    Nova's astronaut has a white suit and gold visor. Reuse the moon rocks, three cyan crystals
+    and stranded ship across the personal project, website, player and arcade.
+    Art must contain NO painted scores, hearts, stage names, text or controls. Draw exactly one
+    separate live HUD layer during play. Use actual sprite thumbnails rather than generic symbols.
+  accessibility: |
+    Minimum 4.5:1 body contrast, 3:1 control edges and focus, 44 px touch targets. Pair icons
+    with labels. Never depend on drag, hover or color alone. Support keyboard navigation and
+    focus restoration. Fine-pointer lift 1 px, press scale 0.97 for 150 ms, immediate key feedback.
+    Reduced motion uses fades only. No flashing or auto-scrolling.
+
+screens:
+  - id: home
+    frame: "01 Home"
+    layout: |
+      Center a 1184 px column on warm paper. White header with the flag and two-line signature
+      “Games in de Klas” / “AI in de Klas · Robbe Wulgaert”. Links “Leerlijn”, “Voor leerkrachten”,
+      “Familie” and primary “Start leerplatform”. On mobile collapse links into Menu.
+      Split hero. Left, a 48/54 bold heading “Bouw je eigen game met JavaScript”.
+      “Onderzoek Super Marcus, teken je eigen held en maak een spel voor je klasgenoten.”
+      Actions “Start leerplatform” and “Bekijk de klasarcade”. “Je hebt geen account nodig.”
+      Right, a white demonstration panel “Hoe hoog springt Marcus?” with the shared scene,
+      a real code line player.vy = -150; and an editable number. “Test de sprong” changes the
+      trajectory. Offer “Probeer −180” and “Herstel”. Keep code text selectable.
+      Below, “Van speler tot spelmaker” connects Ontdek, Programmeer, Creëer, Verbeter met AI,
+      Publiceer. Avoid a fixed lesson count. End with a teacher introduction and family links.
+
+  - id: projects
+    frame: "02 Open or resume a project"
+    layout: |
+      Title “Waar wil je aan werken?” Highlight “Ga verder” with “Ruimteredding”,
+      “Lokaal bewaard om 10.34” and “Springen · Oefening 4 van 5”. Present “Nieuw project”
+      and “Open projectbestand” as distinct alternatives. Explain “Op een andere computer?
+      Open je .gik-bestand.” Provide a shared-device option to hide local project details.
+      Show “Projectbestand downloaden” separately from browser recovery. Explain that this
+      private file contains code, artwork, answers and progress. Never imply cloud sync.
+    variants:
+      - "First visit without a recent project. Emphasize creation and file import."
+      - "Open Ruimteredding.gik on another computer. Show a preview and Hervat oefening."
+      - "Invalid file: ‘Dit bestand kan niet worden geopend. Kies een ander .gik-bestand.’ Preserve the current draft."
+      - "Conflicting revision: offer ‘Open als kopie’ without overwriting existing work."
+
+  - id: studio
+    frame: "03 Game Studio — JavaScript exercise"
+    layout: |
+      This is the main learning screen. No large dotted canvas, Blockly stacks or empty dashboard.
+      Compact toolbar: flag, “Game Studio”, “Project: Ruimteredding”, “Lokaal bewaard om 10.34”,
+      undo, redo, “Projectbestand downloaden” and “Exporteer”. Below, separate workspace selector
+      “Voorbeeld / Oefening / Mijn game”. Select Oefening. Label the active file “Super Marcus · oefening.js”.
+      Keep instructions, actual code, preview and results visible together on a 1280 × 720 laptop.
+      Left 248 px: “Springen · 4 van 5”, “Herstel de dubbele sprong” and
+      “Marcus mag alleen springen als hij op de grond staat. Zoek de fout en test je oplossing.”
+      Show “Toon een hint”, “Herstel oefening” and collapsible “Instructies”. Small visual cards
+      insert editable JS at the caret by click, keyboard or drag. Each insertion supports undo.
+      Center flexible pane: line numbers, syntax highlighting, visible caret and the exact code below.
+      Highlight the faulty condition on line 4. Use a short inline message “Controleer je voorwaarde.”
+      Right 352 px: 320 × 240 preview, “Test”, “Stop”, “Volledig scherm”, then the three test results.
+      Place “Controleer” near the code. Give the editor most of the available width.
+    code: |
+      player.gravity = 350;
+
+      game.onPress("A", () => {
+        if (player.onGround() || player.vy < 0) {
+          player.vy = -150;
+        }
+      });
+    feedback: |
+      Show two passes and one failure using icons and text.
+      “Gelukt · Springen vanaf de grond”
+      “Nog niet · Opnieuw springen tijdens het stijgen”
+      “Gelukt · Springen na de landing”
+      “Druk tijdens het stijgen nog eens op A. Wat gebeurt er?”
+    variants:
+      - "Voorbeeld: resettable Marcus demo. Predict, change -150 to -180, run and compare jump heights."
+      - "Corrected exercise: use if (player.onGround()) and show three passes. Offer ‘Pas toe in mijn game’ with a diff and confirmation."
+      - "Mijn game: independent Ruimteredding draft. Tabs Programmeer, Sprites, Wereld, Website. Show astronaut, game.js and a personal challenge. No AI panel yet."
+      - "Sprites: 16 × 16 pencil grid, palette, undo and actual-size preview. Wereld: tile palette, spawn, platforms, collision overlay and goal."
+      - "After editing: ‘Nieuwere wijzigingen op dit toestel’. Failed storage: ‘Lokaal bewaren lukt niet. Download nu je project.’ Keep edits visible."
+
+  - id: website
+    frame: "04 Website editor and export"
+    layout: |
+      Reuse the Studio toolbar in Mijn game with Website active. Left, editable index.html and
+      style.css tabs with syntax highlighting. Right, show the resulting personalized 8-bit page
+      for Ruimteredding with title, mission, one 4:3 playable viewport and accessible controls.
+      Select the heading in the editor and highlight the matching preview element.
+      Prompt “Geef je game een titel en leg uit hoe je speelt.” Include “Bekijk op volledig scherm”.
+    html: |
+      <h1>Ruimteredding</h1>
+      <p>Verzamel drie energiekristallen en bereik het schip.</p>
+      <canvas id="game" width="160" height="120"></canvas>
+      <p>Beweeg met de pijltjes. Spring met A.</p>
+    export_dialog: |
+      Title “Wat wil je bewaren?” Separate private “Projectbestand (.gik)” for continuing lessons
+      from “Speelbaar HTML-bestand” for offline play, “Websitemap (.zip)” with editable source
+      and “Arcadepakket” with approved game, cover, controls and alias. Show a public preview.
+      State “Je antwoorden, versies en reflecties blijven privé.” No automatic publication.
+
+  - id: ai_review
+    frame: "05 Final chapter — AI workshop"
+    layout: |
+      Only available after the student creates a working game. Start with “Bewaar mijn originele versie”.
+      Show a locked snapshot “Ruimteredding · Origineel” and separate editable “Proefversie”.
+      Title “Verbetert deze sprong mijn game?” Show the learner's question and one proposed
+      change from player.vy = -150; to player.vy = -180; as a readable, labelled code diff.
+      Compare both runs from the same ledge. “Test beide versies”, “Neem over”, “Verwerp”,
+      “Herstel origineel”. Include “Wat veranderde er?” and “Waarom kies je deze versie?”
+      The student can reject the suggestion and complete the reflection. No automatic edits.
+      Keep reasoning private. Show “Verbeterd met AI” publicly only for a separately approved release.
+
+  - id: player
+    frame: "06 Fullscreen player"
+    layout: |
+      Deep ink-purple surface. “Terug naar de studio”, centered pixel title “Super Marcus”,
+      sound and “Volledig scherm”. Fit the exact Studio scene into the available space at 4:3,
+      up to 960 × 720. A single live HUD shows five hearts, “Speer 04” and “Level 1”.
+      Keep one clear row of keycaps “← → Bewegen”, “A Springen”, “B Werpen”, “Esc Pauze”
+      and “Opnieuw”. Keep touch controls outside the game. Begin only on user input.
+    variants:
+      - "Paused: ‘Spel gepauzeerd’, focus ‘Verder spelen’, secondary ‘Opnieuw beginnen’."
+      - "From Arcade: ‘Terug naar de klasarcade’, selected game, release, actual controls and artwork."
+      - "Standalone HTML: student's title, mission, controls and ‘Start spel’. Omit Studio navigation."
+
+  - id: arcade
+    frame: "07 Klasarcade"
+    layout: |
+      Keep the dark gallery and persistent detail panel. Flag and “Games in de Klas”, “Terug naar start”,
+      “Volledig scherm”, pixel title “Klasarcade”, “1A · 6 spellen”, search by title or alias and class filter.
+      Left 60%: three columns, two rows of distinct illustrated 4:3 covers with title and alias.
+      Right 40%: selected astronaut scene, “Ruimteredding”, “Gemaakt door Nova” and
+      “Verzamel drie energiekristallen en bereik het schip.” Show Origineel selected and
+      Verbeterd met AI only when both public releases exist. One large white “Speel nu” action.
+      Footer “Pijltjes kiezen · Enter spelen · Esc terug”. Touch and keyboard must both work.
+    covers:
+      - "Super Marcus · Voorbeeld — Roman villa"
+      - "Ruimteredding · Nova — lunar crater"
+      - "Junglesprong · Kiki — rope bridge"
+      - "De laatste ridder · PixelVos — castle gate"
+      - "Diepzee · Maanvis — submarine"
+      - "De klokkentoren · Echo — brass gears"
+    variants:
+      - "24 games with scrollable gallery, persistent details and restored scroll position."
+      - "No results: ‘Geen spel gevonden’ and ‘Wis zoekopdracht’. Empty class: ‘Nog geen spellen in deze klas.’"
+      - "Failed launch: ‘Het spel kon niet laden.’ Keep the library available. Offer ‘Probeer opnieuw’."
+      - "Phone: two columns with expandable details. Schoolboard: large controls and readable selection."
+
+prototype_links:
+  - [home, "Start leerplatform", projects]
+  - [home, "Bekijk de klasarcade", arcade]
+  - [projects, "Ga verder", studio]
+  - [studio, "Mijn game → Website", website]
+  - [studio, "Laatste hoofdstuk → Bewaar mijn originele versie", ai_review]
+  - [studio, "Volledig scherm", player]
+  - [website, "Bekijk op volledig scherm", player]
+  - [arcade, "Speel nu", player]
+  - [arcade, "Terug naar start", home]
+  - [player, "Terug naar de studio", studio]
+  - [player, "Terug naar Website", website]
+  - [player, "Terug naar de klasarcade", arcade]
+  - [ai_review, "Terug naar mijn game", studio]
+  - [website, "Programmeer", studio]
+  - [studio, "Projecten", projects]
+
+handoff: |
+  Link actual frames. Player shows only the return action for its origin. Preserve draft, cursor,
+  selected cover, release and focus on return. Do not invent file paths to missing screens.
+  If exporting HTML, include local styles, fonts or system fallbacks, icons and artwork. Avoid CDNs
+  and remote image swaps. Use real controls, valid relative links and prefers-reduced-motion.
+  A mock-up can illustrate states. Identify simulated saving, tests, game physics and downloads
+  in separate handoff notes. Never claim these capabilities have been implemented or verified.
+  Before delivery check for seven frames, legible code, one HUD, correct Dutch labels, short-screen
+  controls, an explicit recovery path and distinct private and public exports.

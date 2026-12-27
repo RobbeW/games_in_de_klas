@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Marcus · Remastered</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 46%,#351456,#10051f 76%);color:white;font:16px system-ui;min-height:100dvh;display:grid;place-items:center}
+main{width:min(1120px,96vw,calc((100dvh - 154px)*1.7778));min-width:min(96vw,480px)}
+header,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:12px 0}
+header strong{letter-spacing:.13em;font-size:13px}header b{font-size:12px;color:#edc080;letter-spacing:.16em}
+button{color:white;background:#2d1746;border:1px solid #80619e;font:600 14px system-ui;min-height:44px;padding:0 15px;border-radius:12px;cursor:pointer;touch-action:none;user-select:none}
+button:active{transform:scale(.97);background:#5200ff}button:focus-visible{outline:3px solid #ffd783;outline-offset:3px}
+#stage{position:relative;isolation:isolate;border-radius:14px;overflow:hidden;outline:1px solid #977899}
+canvas{display:block;width:100%;image-rendering:pixelated}
+#veil{position:absolute;inset:0;display:grid;align-content:center;justify-items:start;padding-left:6%;background:linear-gradient(90deg,#180e32ed,#21103e99 40%,transparent 78%)}
+#veil[hidden]{display:none}
+h1{font:900 clamp(28px,min(7.5vw,12vh),98px)/.86 Georgia,serif;color:#fff4ce;text-shadow:0 .045em #97382d,0 .085em #321532;margin:.17em 0;letter-spacing:-.05em}
+#tag{font:bold clamp(10px,1.25vw,15px) monospace;letter-spacing:.19em;color:#ffda90}
+p{margin:1em 0;max-width:36ch;line-height:1.45;font-size:clamp(12px,1.5vw,18px)}
+#go{background:#fff;color:#260748;border:0;padding:0 24px;font-size:16px}
+#hud{position:absolute;top:3%;left:2%;right:2%;display:flex;justify-content:space-between;pointer-events:none}
+#hud span,#notice{background:#170d30ee;padding:.45em .75em;font:bold clamp(10px,1.45vw,17px) monospace;border-radius:8px}
+#stats{color:#ffdc91}#notice{position:absolute;left:50%;transform:translateX(-50%);bottom:5%;text-align:center;width:max-content;max-width:94%}
+footer{color:#e1d3f0;font-size:14px}kbd{background:#39224e;border:1px solid #795f92;border-radius:5px;padding:3px 6px;color:white}
+.touch{display:none}main:fullscreen{background:#10051f;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}main:fullscreen>*{width:min(98vw,calc((100dvh - 145px)*1.7778))}
+@media(pointer:coarse),(max-width:700px){.touch{display:flex}.keys,header b{display:none}header strong{font-size:10px}button{padding:0 10px}footer{gap:4px}p{margin:.5em 0;max-width:27ch}#veil{padding-left:4%}header,footer{padding:6px 0}.row{gap:5px}}
+@media(max-height:500px) and (orientation:landscape){main,main:fullscreen>*{width:min(100vw,calc((100dvh - 60px)*1.7778));min-width:0}header{display:none}.touch{display:flex}.keys{display:none}h1{font-size:10vh}}
+@media(max-width:480px){#desc{font-size:11px;max-width:23ch}#go{min-height:44px;font-size:13px}h1{font-size:26px}#tag{font-size:9px}#hud span{padding:4px}#notice{font-size:10px}}
+#veil.talk{background:linear-gradient(90deg,#140c2bf5,#251538cf 66%,#25153855);padding:4%;align-content:center}
+#veil.talk h1{font-size:clamp(17px,3.8vw,42px);line-height:1.1;letter-spacing:0;max-width:29ch;text-shadow:none}
+#veil.talk p{max-width:48ch;margin:.5em 0 1em}
+#veil.talk #tag{font-size:clamp(10px,1.3vw,16px)}
+@media(max-width:480px){#veil.talk p{font-size:12px}#veil.talk h1{max-width:28ch}}
+</style>
+<main id="box">
+<header><strong>⚑ &nbsp; GAMES IN DE KLAS</strong><b>SUPER MARCUS · REMASTERED</b><div class="row"><button id="sound">Geluid uit</button><button id="full">Volledig scherm</button></div></header>
+<div id="stage"><canvas width="480" height="270" aria-label="Super Marcus, platformspel in Romeins Gent"></canvas>
+<div id="hud"><span id="stats"></span><span id="place"></span></div><div id="notice" role="status" hidden></div>
+<div id="veil"><div id="tag"></div><h1 id="title"></h1><p id="desc"></p><button id="go">Start spel</button></div></div>
+<footer><div class="keys"><kbd>←</kbd> <kbd>→</kbd> Bewegen &nbsp; <kbd>A</kbd> Springen &nbsp; <kbd>B</kbd> Werpen &nbsp; <kbd>Esc</kbd> Pauze</div>
+<div class="row touch"><button data-key="ArrowLeft" aria-label="Links">◀</button><button data-key="ArrowRight" aria-label="Rechts">▶</button></div>
+<div class="row"><button id="pause">Pauze</button><button id="reset">Herstart</button></div>
+<div class="row touch"><button data-key="KeyA">A ↑</button><button data-key="KeyB">B ➵</button></div></footer>
+</main>
+<script>/*BUNDLE*/</script></html>

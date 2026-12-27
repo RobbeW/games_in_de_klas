@@ -1,0 +1,54 @@
+/* Sprites en Wereld. Gebruikt de tokens en basisknoppen van ../studio/style.css. */
+.modes { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding: 0 16px; }
+.modes button { position: relative; border: 0; border-radius: 0; background: transparent; color: var(--muted); transition: none; }
+.modes button[aria-pressed=true] { background: var(--soft); color: var(--ink); }
+.modes button[aria-pressed=true]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; background: var(--brand-purple); }
+#assets { padding: 12px 16px 24px; container: tekenen / inline-size; }
+#assets > * + *, .a-draw > * + *, .a-paint > * + *, .a-side > * + *, #a-frames > * + * { margin-top: 10px; }
+#assets .actions { justify-content: flex-start; }
+.a-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.a-list { display: flex; flex-wrap: wrap; gap: 8px; max-height: 164px; overflow: auto; padding: 4px; margin-inline: -4px; }
+.a-pick { display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; }
+.a-pick span:only-child { padding-left: 6px; }
+.a-pick, .a-tools button, .a-side .wide, .a-colors button { position: relative; }
+.a-pick[aria-pressed=true], .a-tools [aria-pressed=true], .a-side .wide[aria-pressed=true] { border-color: var(--brand-purple); background: var(--soft); }
+.a-pick[aria-pressed=true]::after, .a-tools [aria-pressed=true]::after, .a-side .wide[aria-pressed=true]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; background: var(--brand-purple); }
+.a-thumb { flex: none; width: 32px; height: 32px; border-radius: 6px; background: var(--ink); image-rendering: pixelated; }
+.a-work { display: grid; grid-template: "draw paint" auto "draw side" 1fr / minmax(0, auto) minmax(230px, 1fr); gap: 16px 20px; align-items: start; }
+.a-draw { grid-area: draw; } .a-paint { grid-area: paint; } .a-side { grid-area: side; }
+#a-grid { width: 448px; max-width: 100%; }
+.a-draw, .a-side, .a-paint { min-width: 0; }
+.a-tools, .a-frames { display: flex; flex-wrap: wrap; gap: 8px; }
+.a-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.a-colors button { padding: 0; border: 1px solid var(--edge); background: var(--c); }
+/* Een kleur kan geen andere vulling krijgen: een balk met witte rand blijft op elke kleur zichtbaar. */
+.a-colors [aria-pressed=true] { border-color: var(--ink); }
+.a-colors [aria-pressed=true]::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 4px; height: 12px; border: 3px solid #FFF; background: var(--brand-purple); }
+.a-board { display: block; width: 100%; height: auto; border: 1px solid var(--edge); border-radius: 4px; image-rendering: pixelated; touch-action: none; cursor: crosshair; }
+#a-map { max-width: 600px; }
+.a-cell { min-height: 1.5em; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.a-note { padding: 10px 12px; border: 1px solid var(--warn); border-radius: 10px; background: var(--warn-soft); color: var(--warn-ink); font-size: .9375rem; }
+.a-note:empty { display: none; }
+.a-keys, .a-side .muted { font-size: .875rem; }
+#a-real { display: block; width: 64px; height: 64px; border-radius: 6px; image-rendering: pixelated; }
+#assets select { min-height: 44px; width: 100%; padding: 8px 10px; border: 1px solid var(--edge); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; }
+.a-options { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.a-rules { max-width: 600px; padding-top: 8px; }
+.a-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0 16px; align-items: end; }
+.a-side .wide { margin-top: 10px; }
+/* Op een gewoon scherm wordt het raster verkleind getoond. Zonder vloeiend schalen vallen er rasterlijnen weg. */
+@media (max-resolution: 1.25dppx) { .a-board { image-rendering: auto; } }
+@media (max-width: 620px) { .a-list { max-height: 216px; } .modes { padding-inline: 4px; } .modes button { padding-inline: 9px; font-size: .875rem; } }
+/* Te smal voor raster en kleuren naast elkaar: dan houdt het raster de volle breedte en komen de kleuren eronder. Dat hangt af van het vak, niet van het scherm. */
+@container tekenen (max-width: 599px) { .a-work { grid-template: "draw" auto "paint" auto "side" auto / minmax(0, 1fr); } }
+/* Op een laptop past het hele raster onder de werkbalk. */
+@media (min-width: 1024px) { #a-grid { width: clamp(300px, calc(100dvh - 356px), 448px); } #a-map { max-width: clamp(440px, calc((100dvh - 352px) * 4 / 3), 600px); } .a-list { max-height: 112px; } }
+.a-rules .field { margin-top: 12px; }
+/* Een level groter dan het scherm: het raster houdt zijn maat en het venster schuift. */
+.a-scroll { max-width: 100%; max-height: min(60dvh, 520px); overflow: auto; border: 1px solid var(--edge); border-radius: 4px; }
+.a-scroll #a-map { max-width: none; border: 0; border-radius: 0; }
+.a-pan { margin-bottom: 8px; } .a-pan button { min-width: 44px; }
+.a-sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px 20px; align-items: start; }
+.a-sizes > div > * + * { margin-top: 8px; }
+.a-shelf > * + * { margin-top: 10px; } .a-shelf .a-list { max-height: 240px; }
+@media (max-width: 359px) { .modes { padding-inline: 0; } .modes button { min-width: 46px; padding-inline: 5px; font-size: .8125rem; } }

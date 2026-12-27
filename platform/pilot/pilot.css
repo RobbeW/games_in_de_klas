@@ -1,0 +1,9 @@
+/* Proefles en Toestelcheck. Bouwt verder op ../lessons/lessons.css. */
+.checks { display: grid; gap: 12px; padding: 0 !important; list-style: none; } .actions + .log:not(:empty), .log + .checks, .card > h2 + .checks { margin-top: 12px; } .checks:empty { display: none; } .sheet .checks li { max-width: none; margin: 0; }
+.check { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); } .check.ja { border-color: var(--ok, #1E6B3A); } .check.nee { border-color: var(--warn); background: var(--warn-soft); } .check > * + * { margin-top: 8px; } .fix:empty { display: none; }
+.check-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; } .check-head h3 { margin: 0; }
+#report { font-family: ui-monospace, Consolas, monospace; font-size: 1rem; }
+.grid-scroll { overflow-x: auto; } .sheet table { width: 100%; min-width: 620px; border-collapse: collapse; } .sheet th, .sheet td { padding: 8px 10px; border: 1px solid var(--edge); text-align: left; vertical-align: top; } .sheet td { font-weight: 400; white-space: normal; } .sheet th { font-weight: 600; } .sheet th { background: var(--soft); } td.leeg { height: 44px; }
+.vakjes { padding: 0 !important; list-style: none; } .smal td:first-child, #observe th:first-child { white-space: nowrap; }
+.lijn { display: block; min-height: 32px; border-bottom: 1px solid var(--edge); }
+@media print { #site, .skip, .toc, .niet-printen { display: none !important; } body { background: #FFF; } .sheet { padding: 0; max-width: none; } .card { border: 0; padding: 0; } .blad { break-before: page; } .grid-scroll { overflow: visible; } .sheet table { min-width: 0; font-size: .8125rem; } .card:not(.blad), tr, li { break-inside: avoid; } h2, h3 { break-after: avoid; } .sheet th, .sheet td { padding: 5px 8px; } #observe td.leeg { height: 32px; } .lead { font-size: 1rem; } .sheet h1 { font-size: 1.5rem; } }

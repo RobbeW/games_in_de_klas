@@ -1,0 +1,17 @@
+{
+  "win": [
+    { "t": 200, "button": "right", "down": true }, { "t": 420, "button": "a", "down": true }, { "t": 500, "button": "a", "down": false },
+    { "t": 700, "button": "a", "down": true }, { "t": 780, "button": "a", "down": false },
+    { "t": 2550, "button": "right", "down": false }, { "t": 2650, "button": "left", "down": true }, { "t": 3150, "button": "left", "down": false },
+    { "t": 3300, "button": "right", "down": true }, { "t": 4300, "button": "right", "down": false }
+  ],
+  "lose": [
+    { "t": 200, "button": "right", "down": true }, { "t": 2200, "button": "right", "down": false }
+  ],
+  "jump": [
+    { "t": 300, "button": "a", "down": true }, { "t": 380, "button": "a", "down": false },
+    { "t": 600, "button": "a", "down": true }, { "t": 680, "button": "a", "down": false },
+    { "t": 1500, "button": "a", "down": true }, { "t": 1580, "button": "a", "down": false },
+    { "t": 2600, "button": "right", "down": false }
+  ]
+}

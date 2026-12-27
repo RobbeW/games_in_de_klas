@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Springen · Games in de Klas</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-pane="opdracht">
+<a class="skip" href="#werkblad">Naar de werkruimte</a>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <svg width="32" height="20" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5200FF" d="M2 0h4v1h-4zM10 0h4v1h-4zM1 1h14v1h-14zM0 2h4v1h-4zM5 2h6v1h-6zM13 2h3v1h-3zM0 3h3v1h-3zM6 3h5v1h-5zM13 3h3v1h-3zM0 4h4v1h-4zM5 4h3v1h-3zM10 4h6v1h-6zM0 5h8v1h-8zM10 5h6v1h-6zM0 6h16v1h-16zM0 7h5v1h-5zM11 7h5v1h-5zM0 8h4v1h-4zM12 8h4v1h-4zM1 9h2v1h-2zM13 9h2v1h-2z"/><path fill="#C9BFFF" d="M11 2h2v1h-2zM11 3h2v1h-2zM8 4h2v1h-2zM8 5h2v1h-2z"/></svg>
+      <strong>Game Studio</strong>
+    </div>
+    <p class="project">Project: <strong id="project">Naamloze game</strong></p>
+    <p class="unsaved"><strong>Niet bewaard.</strong> Sluit of herlaad je deze pagina, dan verdwijnt je werk.</p>
+  </div>
+  <div class="tabbar">
+    <div role="tablist" aria-label="Werkruimte" id="tabs">
+      <button role="tab" id="tab-voorbeeld" aria-controls="werkblad" data-ws="voorbeeld">Voorbeeld</button>
+      <button role="tab" id="tab-oefening" aria-controls="werkblad" data-ws="oefening">Oefening</button>
+      <button role="tab" id="tab-mijn-game" aria-controls="werkblad" data-ws="mijn-game">Mijn game</button>
+    </div>
+    <button type="button" class="quiet" id="toggle-task" aria-expanded="true" aria-controls="opdracht">Verberg opdracht</button>
+  </div>
+  <div class="panes" role="group" aria-label="Deel van het scherm">
+    <button type="button" data-pane="opdracht">Opdracht</button>
+    <button type="button" data-pane="bouwen">Bouwen</button>
+    <button type="button" data-pane="testen">Testen</button>
+  </div>
+</header>
+
+<main id="werkblad" role="tabpanel" tabindex="-1">
+  <section id="opdracht" aria-label="Opdracht"></section>
+
+  <section id="bouwen" aria-label="Code">
+    <div class="editorbar">
+      <label for="code" id="file"></label>
+      <div class="actions">
+        <button type="button" id="restore" hidden>Zet mijn vorige code terug</button>
+        <button type="button" class="primary" id="check"></button>
+      </div>
+    </div>
+    <div class="editor" id="editor">
+      <div class="gutter" id="gutter" aria-hidden="true"></div>
+      <div class="page">
+        <div class="mark" id="mark" hidden></div>
+        <textarea id="code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="note"></textarea>
+        <p class="note" id="note" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="testen" aria-label="Test">
+    <div class="stage" id="stage" tabindex="0" role="group" aria-label="Speelveld. Start het spel en druk op A om te springen.">
+      <canvas id="canvas" width="640" height="480" aria-hidden="true"></canvas>
+    </div>
+    <div class="controls">
+      <button type="button" class="primary" id="play">Speel</button>
+      <button type="button" id="stop" disabled>Stop</button>
+      <button type="button" class="key" id="a" disabled aria-label="A, spring"><kbd>A</kbd> Spring</button>
+    </div>
+    <p class="log" id="log" role="status"></p>
+    <div id="results"></div>
+  </section>
+</main>
+
+<dialog id="copy" aria-labelledby="copy-title" aria-describedby="copy-text">
+  <h2 id="copy-title">Sprong kopiëren naar Mijn game?</h2>
+  <p id="copy-text"></p>
+  <div class="diff">
+    <section><h3>Mijn game nu</h3><pre id="before" tabindex="0" aria-label="Mijn game nu"></pre></section>
+    <section><h3>Mijn game na het kopiëren</h3><pre id="after" tabindex="0" aria-label="Mijn game na het kopiëren"></pre></section>
+  </div>
+  <div class="actions">
+    <button type="button" id="cancel" autofocus>Annuleer</button>
+    <button type="button" class="primary" id="confirm">Kopieer naar Mijn game</button>
+  </div>
+</dialog>
+<noscript>Zet JavaScript aan om deze oefening te gebruiken.</noscript>
+<script src="parser.js"></script>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projecten · Games in de Klas</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="20" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5200FF" d="M2 0h4v1h-4zM10 0h4v1h-4zM1 1h14v1h-14zM0 2h4v1h-4zM5 2h6v1h-6zM13 2h3v1h-3zM0 3h3v1h-3zM6 3h5v1h-5zM13 3h3v1h-3zM0 4h4v1h-4zM5 4h3v1h-3zM10 4h6v1h-6zM0 5h8v1h-8zM10 5h6v1h-6zM0 6h16v1h-16zM0 7h5v1h-5zM11 7h5v1h-5zM0 8h4v1h-4zM12 8h4v1h-4zM1 9h2v1h-2zM13 9h2v1h-2z"/><path fill="#C9BFFF" d="M11 2h2v1h-2zM11 3h2v1h-2zM8 4h2v1h-2zM8 5h2v1h-2z"/></svg><strong>Game Studio</strong></div>
+  <p id="project" hidden></p>
+  <div id="save" hidden><p id="status" role="status"></p><button type="button" id="retry" hidden>Probeer opnieuw</button><button type="button" id="download" class="primary">Projectbestand downloaden</button><button type="button" id="leave">Projecten</button></div>
+</header>
+<main>
+  <p id="notice" class="notice" role="status"></p>
+  <section id="opener" aria-labelledby="opener-title">
+    <h1 id="opener-title" tabindex="-1">Waar wil je aan werken?</h1>
+    <div id="recent"></div>
+    <div class="cards">
+      <section class="card"><h2>Nieuw project</h2><p>Begin met de sprongoefening en bouw je eigen game.</p><button type="button" id="new">Nieuw project starten</button></section>
+      <section class="card"><h2>Open projectbestand</h2><p>Werk je op een andere computer? Kies je .gik-bestand.</p><button type="button" id="open">Kies .gik-bestand</button><input type="file" id="file" accept=".gik,application/zip" hidden></section>
+    </div>
+  </section>
+  <section id="editor" hidden aria-label="Project">
+    <div role="tablist" aria-label="Werkruimte" id="tabs"><button role="tab" id="tab-voorbeeld" aria-controls="panel" data-ws="voorbeeld">Voorbeeld</button><button role="tab" id="tab-oefening" aria-controls="panel" data-ws="oefening">Oefening</button><button role="tab" id="tab-mijn-game" aria-controls="panel" data-ws="mijn-game">Mijn game</button></div>
+    <div id="panel" role="tabpanel"></div>
+  </section>
+</main>
+<dialog id="ask" aria-labelledby="ask-title" aria-describedby="ask-text"><h2 id="ask-title"></h2><p id="ask-text"></p><div class="row end"><button type="button" id="ask-no" autofocus>Annuleer</button><button type="button" id="ask-yes" class="primary"></button></div></dialog>
+<noscript>Zet JavaScript aan om je project te openen.</noscript>
+<script src="../jump/parser.js"></script><script src="../jump/sim.js"></script>
+<script src="../contracts/portable-room.js"></script><script src="../contracts/example-room.js"></script><script src="../contracts/project.js"></script>
+<script src="gik.js"></script><script src="store.js"></script><script src="app.js"></script>
+</body>
+</html>

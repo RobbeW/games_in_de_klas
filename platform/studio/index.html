@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games in de Klas</title>
+<meta name="description" content="Leerlingen van 12 tot 14 jaar bouwen hun eigen game, eerst met blokken en daarna met JavaScript. Zonder account of installatie.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="launch.css">
+<link rel="stylesheet" href="../assets/assets.css">
+<link rel="stylesheet" href="../export/export.css">
+<link rel="stylesheet" href="../reflection/reflection.css">
+<link rel="stylesheet" href="../skills/skills.css">
+<link rel="stylesheet" href="../cover/cover.css">
+</head>
+<body data-view="start" data-pane="opdracht">
+<script src="launch.js"></script>
+<a class="skip" href="#hoofd">Naar de inhoud</a>
+
+<header id="site">
+  <div class="brand"><svg width="32" height="20" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5200FF" d="M2 0h4v1h-4zM10 0h4v1h-4zM1 1h14v1h-14zM0 2h4v1h-4zM5 2h6v1h-6zM13 2h3v1h-3zM0 3h3v1h-3zM6 3h5v1h-5zM13 3h3v1h-3zM0 4h4v1h-4zM5 4h3v1h-3zM10 4h6v1h-6zM0 5h8v1h-8zM10 5h6v1h-6zM0 6h16v1h-16zM0 7h5v1h-5zM11 7h5v1h-5zM0 8h4v1h-4zM12 8h4v1h-4zM1 9h2v1h-2zM13 9h2v1h-2z"/><path fill="#C9BFFF" d="M11 2h2v1h-2zM11 3h2v1h-2zM8 4h2v1h-2zM8 5h2v1h-2z"/></svg><strong>Games in de Klas</strong></div>
+  <nav aria-label="Hoofdmenu"><a class="navlink" href="../arcade/index.html">Klasarcade</a><button type="button" class="quiet jump" data-to="leerlijn">Leerlijn</button><button type="button" class="quiet jump" data-to="leerkrachten">Leerkrachten</button><button type="button" id="to-start" class="quiet">Start</button><button type="button" id="to-projects" class="primary">Start leerplatform</button></nav>
+</header>
+
+<header id="top" hidden>
+  <div class="bar">
+    <div class="brand"><svg width="32" height="20" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5200FF" d="M2 0h4v1h-4zM10 0h4v1h-4zM1 1h14v1h-14zM0 2h4v1h-4zM5 2h6v1h-6zM13 2h3v1h-3zM0 3h3v1h-3zM6 3h5v1h-5zM13 3h3v1h-3zM0 4h4v1h-4zM5 4h3v1h-3zM10 4h6v1h-6zM0 5h8v1h-8zM10 5h6v1h-6zM0 6h16v1h-16zM0 7h5v1h-5zM11 7h5v1h-5zM0 8h4v1h-4zM12 8h4v1h-4zM1 9h2v1h-2zM13 9h2v1h-2z"/><path fill="#C9BFFF" d="M11 2h2v1h-2zM11 3h2v1h-2zM8 4h2v1h-2zM8 5h2v1h-2z"/></svg><strong>Game Studio</strong></div>
+    <p class="project">Project: <strong id="project"></strong></p>
+    <p id="status" role="status"></p>
+    <div class="actions"><button type="button" id="retry" hidden>Probeer opnieuw</button><button type="button" id="download"><span class="long">Projectbestand </span>downloaden</button><button type="button" id="leave">Projecten</button><button type="button" id="export" class="primary">Exporteer</button></div>
+  </div>
+  <div class="tabbar">
+    <div class="tabgroup"><button type="button" id="skill" aria-haspopup="dialog"></button>
+    <div role="tablist" aria-label="Werkruimte" id="tabs">
+      <button role="tab" id="tab-voorbeeld" aria-controls="werkblad" data-ws="voorbeeld">Voorbeeld</button>
+      <button role="tab" id="tab-oefening" aria-controls="werkblad" data-ws="oefening">Oefening</button>
+      <button role="tab" id="tab-mijn-game" aria-controls="werkblad" data-ws="mijn-game">Mijn game</button>
+    </div></div>
+    <button type="button" class="quiet" id="toggle-task" aria-expanded="true" aria-controls="opdracht">Verberg opdracht</button>
+  </div>
+  <div class="panes" role="group" aria-label="Deel van het scherm">
+    <button type="button" data-pane="opdracht">Opdracht</button><button type="button" data-pane="bouwen">Bouwen</button><button type="button" data-pane="testen">Testen</button>
+  </div>
+</header>
+
+<main id="hoofd" tabindex="-1">
+<p id="notice" class="notice" role="status"></p>
+
+<div id="start">
+  <section class="hero">
+    <div><h1 tabindex="-1">Bouw je eigen game met JavaScript</h1>
+      <p class="intro">Teken je eigen held en bouw je game met blokken. Daarna pas je de code aan en maak je eigen levels.</p>
+      <button type="button" class="primary" id="begin">Start leerplatform</button>
+      <p class="muted">Je hebt geen account of installatie nodig. Je werk blijft op dit toestel.</p></div>
+    <section class="card" aria-labelledby="try-title">
+      <h2 id="try-title">Haalt Marcus de overkant?</h2>
+      <canvas id="try-canvas" width="640" height="480" aria-hidden="true"></canvas>
+      <form id="try-form" novalidate><label for="try-vy"><code>player.vy =</code></label><input id="try-vy" type="text" inputmode="text" value="-120" autocomplete="off" spellcheck="false" aria-describedby="try-result"><button type="submit">Test de sprong</button></form>
+      <p id="try-result" role="status">Verander het getal en test de sprong.</p>
+    </section>
+  </section>
+  <section class="steps-home" aria-labelledby="steps-title"><h2 id="steps-title">Van speler tot spelmaker</h2>
+    <ol><li><canvas data-step="marcus" aria-hidden="true"></canvas><h3>Voorbeeld</h3><p>Bekijk hoe Super Marcus werkt en voorspel wat er verandert.</p></li><li><canvas data-step="astromo" aria-hidden="true"></canvas><h3>Oefening</h3><p>Bouw het na met blokken op de maan. Pas daarna de code aan.</p></li><li><canvas data-step="eigen" aria-hidden="true"></canvas><h3>Mijn game</h3><p>Gebruik het in je eigen game, op jouw manier.</p></li></ol></section>
+  <section class="home" id="leerlijn" aria-labelledby="leerlijn-title"><h2 id="leerlijn-title" tabindex="-1">Drie leerlijnen</h2>
+    <p>Oefen computationeel denken, bouw een STEaM-project of vergelijk hoe AI leert uit voorbeelden en beloningen.</p>
+    <!-- Zelfde boom als op de andere sites van Robbe Wulgaert. Bron: https://robbew.github.io/Blockly/, blok generated:tree. -->
+    <div class="tree"><a class="tree-node root" href="https://robbew.github.io/aiindeklas/leerlijn" target="_blank" rel="noopener"><strong>Robbe Wulgaert</strong><span>Drie leerlijnen</span></a>
+      <div class="branches"><div class="branch"><h3><a href="https://robbew.github.io/aiindeklas/computationeel-denken" target="_blank" rel="noopener">Computationeel denken</a></h3><ul>
+        <li><a class="tree-node" href="https://robbew.github.io/Blockly/" target="_blank" rel="noopener"><strong>Blockly</strong><span>Raakt je figuurtje uit het doolhof? Klik de blokken in elkaar en je ziet meteen waar je redenering spaak loopt.</span></a></li>
+        <li><div class="tree-node planned"><strong>Arduino in de Klas</strong><span>In ontwikkeling · Nog even geduld! Straks programmeer je hier je eerste elektronische schakelingen.</span></div></li>
+        <li><a class="tree-node" href="https://robbew.github.io/jsindeklas/" target="_blank" rel="noopener"><strong>JavaScript</strong><span>Dezelfde logica als bij je blokken, maar nu typ je alles zelf. Haakje vergeten? De foutmelding zet je weer op weg.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/htmlindeklas/" target="_blank" rel="noopener"><strong>HTML</strong><span>Bouw je eerste webpagina en zie ze verschijnen terwijl je typt.</span></a></li>
+        <li><div class="tree-node current" aria-current="page"><strong>Games in de Klas</strong><span>Bouw je eigen game én de website die erbij hoort.</span></div></li>
+        <li><a class="tree-node" href="https://robbew.github.io/delphi/" target="_blank" rel="noopener"><strong>Project Delphi</strong><span>Python leer je door het te doen. Hier wachten meer dan 200 oefeningen die je meteen laten weten of je code klopt.</span></a></li>
+        <li><a class="tree-node" href="https://dodona.be/nl/courses/2641/" target="_blank" rel="noopener"><strong>Dodona</strong><span>Klaar voor het echte werk? Op Dodona los je Python-oefeningen op, terwijl je leerkracht over je schouder meekijkt.</span></a></li></ul></div>
+      <div class="branch"><h3><a href="https://robbew.github.io/aiindeklas/steam-projecten" target="_blank" rel="noopener">STEaM-projecten</a></h3><ul>
+        <li><a class="tree-node" href="https://robbew.github.io/smartplants/" target="_blank" rel="noopener"><strong>Smart Plants</strong><span>Hoe weet je of een plant dorst heeft? Meten is weten! Steek een sensor in de potgrond en bouw je eigen plantmeter met Arduino.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/robothand/" target="_blank" rel="noopener"><strong>Robothand</strong><span>Buig je vinger en de robothand buigt mee. Daarvoor bouw je eerst zelf een handschoen vol sensoren.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/projectwind/" target="_blank" rel="noopener"><strong>Project Wind</strong><span>Welke windmolen wekt de meeste energie op? Bouw er zelf een, zet hem in de wind en reken het na met een micro:bit.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/slimme_vuilnisbak/" target="_blank" rel="noopener"><strong>Slimme Vuilnisbak</strong><span>Plastic of papier? Leer een vuilnisbak afval herkennen aan de hand van foto’s. Zo ontdek je meteen hoe supervised learning werkt.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/projectfijnstof/" target="_blank" rel="noopener"><strong>Project Fijnstof</strong><span>Hoe gezond is de lucht aan de schoolpoort? Ga zelf op onderzoek met een fijnstofsensor en verdedig je resultaten met een poster.</span></a></li></ul></div>
+      <div class="branch"><h3><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid" target="_blank" rel="noopener">AI-geletterdheid</a></h3><ul>
+        <li><a class="tree-node" href="https://robbew.github.io/projectsocialmedia/" target="_blank" rel="noopener"><strong>Sociale media</strong><span>Waarom krijg jij net die post te zien? Scrol door een feed, bekijk je dataspoor en reken het zelf na.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/aiindeklas/zelflerende-games/" target="_blank" rel="noopener"><strong>Zelflerende Games</strong><span>Kan jij een computer Flappy Bird leren spelen? Doe het eerst zelf voor. Daarna oefent hij verder met beloningen en straffen. Dat heet reinforcement learning.</span></a></li>
+        <li><a class="tree-node" href="https://robbew.github.io/slimme_vuilnisbak/" target="_blank" rel="noopener"><strong>Slimme Vuilnisbak</strong><span>Plastic of papier? Leer een vuilnisbak afval herkennen aan de hand van foto’s. Zo ontdek je meteen hoe supervised learning werkt.</span></a></li>
+        <li><div class="tree-node topics"><strong>Taaltechnologie</strong><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid/sentimentanalyse" target="_blank" rel="noopener">Sentimentanalyse</a><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid/stemklonen" target="_blank" rel="noopener">Stemklonen</a></div></li>
+        <li><div class="tree-node topics"><strong>Klassieke talen</strong><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid/romeinse-keizers" target="_blank" rel="noopener">Romeinse keizers</a><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid/tacitus" target="_blank" rel="noopener">Tacitus</a><a href="https://robbew.github.io/aiindeklas/ai-geletterdheid/aeneas" target="_blank" rel="noopener">Aeneas</a></div></li></ul></div></div></div></section>
+  <section class="home" id="leerkrachten" aria-labelledby="teachers-title"><h2 id="teachers-title" tabindex="-1">Voor leerkrachten</h2>
+    <p>Leerlingen werken op hun eigen tempo. Jij kijkt hun projectbestanden na en kiest welke games in de klasarcade komen.</p>
+    <ul class="teachers"><li><h3><a href="../lessons/index.html">Lessen</a></h3><p>Lesplan per vaardigheid, met doelen en vragen voor de klas.</p></li><li><h3><a href="../lessons/nakijken.html">Nakijken</a></h3><p>Open projectbestanden en bekijk per doel wat een leerling toonde.</p></li><li><h3><a href="../exhibition/index.html">Tentoonstelling</a></h3><p>Keur games goed en maak er één klasarcade van.</p></li><li><h3><a href="../pilot/index.html">Proefles</a></h3><p>Test je toestellen en probeer twee lessen met één klas.</p></li></ul></section>
+  <section class="home" aria-labelledby="privacy-title"><h2 id="privacy-title">Privacy en licentie</h2>
+    <h3>Privacy</h3>
+    <p>Games in de Klas gebruikt geen cookies voor advertenties en houdt geen bezoekcijfers bij. Projecten blijven in de browser op dit toestel. Een bestand downloaden of exporteren gebeurt alleen als je dat zelf doet.</p>
+    <h3>Licentie</h3>
+    <p>Het oorspronkelijke projectmateriaal van Robbe Wulgaert mag gratis worden gebruikt, gekopieerd en aangepast voor onderwijs, op voorwaarde dat “Robbe Wulgaert – AI in de Klas” duidelijk zichtbaar wordt vermeld, waar redelijkerwijs mogelijk met een link naar het oorspronkelijke project. Commerciële verkoop, betaalde verspreiding, sublicentiëring of herverpakking als commercieel product is niet toegestaan zonder voorafgaande schriftelijke toestemming. Voor ander gebruik buiten onderwijs is ook voorafgaande schriftelijke toestemming nodig. Componenten van derden blijven onder hun eigen licenties vallen.</p>
+    <p><a href="../LICENSE.md" target="_blank" rel="noopener">Lees de volledige licentievoorwaarden (Engels)</a></p></section>
+  <footer class="maker"><div><strong>Games in de Klas</strong><p>AI in de Klas · Robbe Wulgaert</p></div><nav aria-label="Andere sites"><a href="https://www.robbewulgaert.be" target="_blank" rel="noopener">robbewulgaert.be</a><a href="https://robbew.github.io/aiindeklas/" target="_blank" rel="noopener">AI in de Klas</a><a href="https://robbew.github.io/Blockly/" target="_blank" rel="noopener">Blockly in de Klas</a><a href="https://robbew.github.io/jsindeklas/" target="_blank" rel="noopener">JS in de Klas</a><a href="https://robbew.github.io/delphi/" target="_blank" rel="noopener">Project Delphi</a></nav></footer>
+</div>
+
+<div id="projects" hidden>
+  <h1 tabindex="-1">Waar wil je aan werken?</h1>
+  <div class="project-grid">
+    <div id="recent"></div>
+    <div class="side">
+      <section class="card new"><h2>Nieuw project</h2><p>Leer stap voor stap van Super Marcus en bouw ondertussen je eigen game.</p><button type="button" id="new">Nieuw project starten</button></section>
+      <section class="card file"><h2>Open projectbestand</h2><p>Werk je op een andere computer? Open je .gik-bestand.</p><button type="button" id="open">Kies .gik-bestand</button><input type="file" id="file" accept=".gik,application/zip" hidden></section>
+      <section class="card examples" id="examples"><h2>Bouw verder op een voorbeeld</h2></section>
+    </div>
+  </div>
+</div>
+
+<div id="werkblad" role="tabpanel" hidden>
+  <section id="opdracht" aria-label="Opdracht"></section>
+  <section id="bouwen" aria-label="Bouwen">
+    <div class="modes" id="modes" role="group" aria-label="Wat wil je maken?"><button type="button" data-mode="code">Programmeer</button><button type="button" data-mode="sprites">Sprites</button><button type="button" data-mode="wereld">Wereld</button><button type="button" data-mode="website">Website</button><button type="button" data-mode="hoes">Hoes</button></div>
+    <div id="assets" role="region" hidden></div>
+    <div id="cover" role="region" aria-label="Hoes" hidden></div>
+    <div class="editorbar">
+      <div class="files" id="files" role="group" aria-label="Bestand"></div><div class="files" id="ways" role="group" aria-label="Bouw met" hidden><button type="button" data-way="blokken">Blokken</button><button type="button" data-way="code">JavaScript</button></div>
+      <label for="code" id="file-name"></label>
+      <div class="actions"><button type="button" id="undo" aria-keyshortcuts="Control+Z">Ongedaan maken</button><button type="button" id="redo" aria-keyshortcuts="Control+Y">Opnieuw</button></div>
+    </div>
+    <div class="bench" id="bench"><div class="toolbox" id="toolbox" role="group" aria-label="Blokken"></div><div class="flyout" id="flyout" role="group" hidden></div>
+    <div class="editor" id="editor"><div class="gutter" id="gutter" aria-hidden="true"></div><div class="page"><div class="mark" id="mark" hidden></div><pre class="tint" id="tint" aria-hidden="true"></pre><textarea id="code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="note"></textarea><p class="note" id="note" role="status"></p></div></div>
+    <div class="snap" id="snap" hidden></div><div class="marked" id="marked" hidden></div><div class="beeld" id="beeld" role="img" hidden></div>
+    </div>
+    <section class="asjs" id="asjs" aria-labelledby="asjs-title" hidden><h2 id="asjs-title">Jouw blokken in JavaScript</h2><pre id="asjs-code" tabindex="0" aria-labelledby="asjs-title"></pre></section>
+  </section>
+  <section id="testen" aria-label="Test">
+    <div class="actions run"><button type="button" class="primary" id="run">Voer uit</button><button type="button" id="stop" disabled>Stop</button><button type="button" id="check"></button><button type="button" id="wide" aria-pressed="false">Groot venster</button></div>
+    <p class="log" id="log" role="status"></p>
+    <div id="preview" hidden></div>
+    <canvas id="canvas" width="640" height="480" aria-hidden="true"></canvas>
+    <div id="results"></div>
+  </section>
+</div>
+</main>
+
+<dialog id="copy" aria-labelledby="copy-title" aria-describedby="copy-text">
+  <h2 id="copy-title">Sprong kopiëren naar Mijn game?</h2><p id="copy-text"></p>
+  <div class="diff" id="copy-lines"><section><h3>Mijn game nu</h3><pre id="before" tabindex="0" aria-label="Mijn game nu"></pre></section><section><h3>Mijn game na het kopiëren</h3><pre id="after" tabindex="0" aria-label="Mijn game na het kopiëren"></pre></section></div>
+  <div id="copy-blocks" role="region" aria-label="Deze blokken komen in Mijn game" tabindex="0" hidden></div>
+  <div class="actions"><button type="button" id="cancel" autofocus>Annuleer</button><button type="button" class="primary" id="confirm">Kopieer naar Mijn game</button></div>
+</dialog>
+<dialog id="export-dialog" class="export" aria-labelledby="export-title"></dialog>
+<dialog id="compare-dialog" class="export compare" aria-labelledby="compare-title"></dialog>
+<dialog id="route" aria-labelledby="route-title"></dialog>
+<dialog id="name" aria-labelledby="name-title"><form id="name-form" novalidate><h2 id="name-title"></h2><label class="field" for="name-text">Naam van de variabele</label><input id="name-text" type="text" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="name-code name-error"><p id="name-code" class="mono" role="status"></p><p id="name-error" class="error" role="alert"></p><div class="actions"><button type="button" id="name-cancel">Annuleer</button><button type="submit" class="primary">Bewaar</button></div></form></dialog>
+<dialog id="ask" aria-labelledby="ask-title" aria-describedby="ask-text"><h2 id="ask-title"></h2><p id="ask-text"></p><div class="actions" id="ask-actions"></div></dialog>
+<noscript>Zet JavaScript aan om de Studio te gebruiken.</noscript>
+<script src="../jump/parser.js"></script><script src="../jump/sim.js"></script>
+<script src="../contracts/portable-room.js"></script><script src="../contracts/example-room.js"></script><script src="../contracts/project.js"></script>
+<script src="../storage/gik.js"></script><script src="../storage/store.js"></script><script src="../runtime/bundle.js"></script><script src="../runtime/preview.js"></script>
+<script src="../export/export.js"></script><script src="../export/inspect.js"></script><script src="../website/check.js"></script><script src="../export/dialog.js"></script><script src="../reflection/model.js"></script><script src="../reflection/compare.js"></script><script src="../assets/model.js"></script><script src="../assets/panel.js"></script><script src="../portable/engine.js"></script><script src="lessons.js"></script><script src="../skills/kit.js"></script><script src="../skills/logic.js"></script><script src="../skills/data.js"></script><script src="../skills/voorbeelden.js"></script><script src="../lessons/data.js"></script><script src="../skills/snap.js"></script><script src="../skills/marked.js"></script><script src="../arcade/scene.js"></script><script src="../cover/model.js"></script><script src="../cover/draw.js"></script><script src="../cover/panel.js"></script><script src="art.js"></script><script src="eigen.js"></script><script src="editor.js"></script><script src="blocks.js"></script><script src="home.js"></script><script src="workspace.js"></script><script src="app.js"></script>
+</body>
+</html>
