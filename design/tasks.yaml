@@ -264,3 +264,12 @@ tasks:
     depends_on: [P28]
     deliverable: "Search tags, structured data, robots.txt, sitemap.xml, llms.txt, resources.json and preview images. Waiting for teacher review."
     checks: [T6]
+  - id: P30
+    status: done
+    evidence: platform/evidence/P30.md
+    write: [platform/skills/, platform/studio/]
+    owner: teaching
+    read: [interface.md]
+    depends_on: [P29]
+    deliverable: "Dragging a block back to the menu deletes it, by mouse and touch. Waiting for teacher review."
+    checks: [T6]

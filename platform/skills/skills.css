@@ -13,7 +13,10 @@
 .bench:has(.snap:not([hidden])) { flex: 1 0 auto; }
 .s-bar { padding: 6px 8px; border-bottom: 1px solid var(--border); gap: 6px; } .s-bar button { padding-inline: 12px; }
 .s-stage { position: relative; flex: 1; min-height: max(210px, min(400px, var(--tall, 0px))); overflow: auto; background: radial-gradient(circle, #CFCBD8 1px, transparent 1.2px) 0 0 / 20px 20px, var(--bg); }
-.s-stage.s-out { background: var(--bad-soft); }
+/* Een blok terug naar het menu slepen verwijdert het. */
+.s-bin { position: absolute; z-index: 2; border: 2px dashed var(--edge); border-radius: 10px 0 0 10px; background: #E9E8EE; color: var(--ink); font-weight: 600; pointer-events: none; } .s-bin span { position: sticky; top: 45vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: min(100%, 160px); }
+.s-bin.s-over { border: 2px solid var(--bad); background: var(--bad-soft); color: var(--bad); } .s-bin[hidden], .s-ghost[hidden] { display: none; }
+.s-ghost { position: fixed; z-index: 50; left: 0; top: 0; pointer-events: none; filter: drop-shadow(0 4px 8px rgb(22 0 51 / .3)); } .s-ghost svg { display: block; overflow: visible; } .s-ghost text { user-select: none; } .s-ghost.s-over { opacity: .75; } .s-going { opacity: 0; }
 .s-stage svg { position: absolute; left: 0; top: 0; min-width: 100%; min-height: 100%; }
 .s-stage g { cursor: grab; touch-action: none; outline: none; } .s-stage svg.moving g { cursor: grabbing; } .s-stage text { pointer-events: none; user-select: none; }
 .s-stage g[aria-pressed=true] > path:first-child { stroke: var(--ink); stroke-width: 3; }
@@ -38,7 +41,7 @@
 /* Gemarkeerde plaatsen in Mijn game: zelfde letters als de editor, enkel de achtergrond is zichtbaar. */
 .tint { position: absolute; inset: 0; margin: 0; padding: 12px; overflow: hidden; color: transparent; font-size: 1rem; line-height: 1.5rem; tab-size: 2; white-space: pre; overflow-wrap: normal; pointer-events: none; user-select: none; } .tint span { display: block; width: max-content; } .tint mark { color: transparent; background: #DDD0FF; border-radius: 4px; box-shadow: 0 0 0 2px #DDD0FF; }
 @media (max-width: 1023px) { .tabbar .tabgroup { flex-wrap: wrap; width: 100%; } #skill { width: 100%; margin: 0; } .s-stage { min-height: max(320px, min(400px, var(--tall, 0px))); } }
-@media (max-width: 640px) { .snap { border-radius: 0 0 10px 10px; } .asjs { margin-inline: 12px; } .s-bar button { padding-inline: 10px; font-size: .875rem; } }
+@media (max-width: 640px) { .s-bin { border-radius: 10px 10px 0 0; } .s-bin span { position: static; flex-direction: row; height: 100%; } .snap { border-radius: 0 0 10px 10px; } .asjs { margin-inline: 12px; } .s-bar button { padding-inline: 10px; font-size: .875rem; } }
 @media (forced-colors: active) { .s-stage svg { forced-color-adjust: none; } .v-row input[type=text] { border-color: Highlight; } }
 /* Voorbeelden op de projectpagina. */
 .examples { display: grid; gap: 16px; } .example { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: start; } .example canvas { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 8px; image-rendering: pixelated; background: var(--soft); } .example h3 { margin: 0; font-size: 1.125rem; } .example p { margin: 4px 0 12px; }

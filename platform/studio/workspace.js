@@ -19,7 +19,7 @@
   /* ---------- Editor ---------- */
   function changed(text) { edit(q => { if (q.workspace === "oefening") q.exercises[q.exercise].draft = text; else if (q.workspace === "mijn-game") { if (kind() === "blokken") { q.blocks.draft = text; q.code[file] = K.write(K.load(text)).text; } else q.code[file] = text; } }); if (site()) { clearNote(); return later(); } if (view || scene || busy) { halt(); log("Je werk is gewijzigd. Voer opnieuw uit."); } clearNote(); if (ws() === "mijn-game" && $("check").hidden === hops()) { $("check").hidden = !hops(); paintTask(); } paintResults(); }
   const steps = ({ undo, redo }) => { $("undo").disabled = !undo; $("redo").disabled = !redo; };
-  const snap = root.GikSnap.mount($("snap"), { colors: L.CATEGORIES, onHistory: steps, onChange(text) { changed(text); paintJs(); }, onVars: () => paintCards(), askName: (...a) => root.GikAskName(...a), ask: (...a) => root.GikAsk(...a) }), marked = root.GikMarked.mount($("marked"), { onChange: changed });
+  const snap = root.GikSnap.mount($("snap"), { bin: $("toolbox"), colors: L.CATEGORIES, onHistory: steps, onChange(text) { changed(text); paintJs(); }, onVars: () => paintCards(), askName: (...a) => root.GikAskName(...a), ask: (...a) => root.GikAsk(...a) }), marked = root.GikMarked.mount($("marked"), { onChange: changed });
   const paintJs = () => { const t = K.write(blocksNow()).text; const pre = $("asjs-code"), old = pre.textContent.split("\n"); if (pre.textContent === t) return; pre.textContent = t; const n = t.split("\n").findIndex((l, i) => l !== old[i]); pre.scrollTop = Math.max(0, n - 2) * parseFloat(getComputedStyle(pre).lineHeight); }; // de regel die veranderde, blijft in beeld
   const editor = root.GikEditor.create(code, {
     onChange: changed,
